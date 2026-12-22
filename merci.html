@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<script>if(location.protocol==='http:'&&/jobcomedyclub\.com$/.test(location.hostname))location.replace('https:'+location.href.slice(5));</script>
+<title>Merci ! — JOB COMEDY CLUB</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Oswald:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root{--rouge:#c8102e}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:#161616;font-family:'DM Sans',Arial,sans-serif;line-height:1.55}
+  main{max-width:560px;margin:0 auto;padding:22px 18px 40px}
+  .logo{display:flex;align-items:center;gap:18px;margin:10px 0 24px;text-decoration:none;color:#161616}
+  .logo .job{border:6px solid var(--rouge);border-radius:8px;padding:0 14px;transform:rotate(-6deg);font-family:'Oswald',sans-serif;font-weight:700;font-size:58px;line-height:1.05;color:var(--rouge);letter-spacing:.06em}
+  .logo .cc{font-family:'Special Elite',monospace;font-size:26px;line-height:1.1}
+  .ok{border:2px solid #1e8e3e;background:#eef8f0;border-radius:12px;padding:18px}
+  .ok h1{margin:0 0 6px;color:#1e8e3e;font-size:22px}
+  .ok p{margin:0}
+  .seance{display:none;margin-top:18px;border:4px solid var(--rouge);border-radius:12px;text-align:center;padding:18px 14px}
+  .seance .lbl{font-size:13px;letter-spacing:2px;color:var(--rouge);font-weight:700;text-transform:uppercase}
+  .seance .th{font-size:32px;line-height:1.15;font-weight:800;color:var(--rouge);margin:6px 0 4px;text-transform:uppercase}
+  .seance .ad{font-size:17px;font-weight:700}
+  .seance .qd{font-size:18px;margin-top:10px}
+  .seance .sp{margin-top:8px;font-weight:700}
+  .seance .pas{margin-top:12px;background:#fde8e8;border-radius:8px;padding:8px 10px;font-size:15px;color:#a3001b;font-weight:700}
+  .spam{margin-top:18px;border:3px solid #d00000;background:#fff0f0;border-radius:12px;padding:16px;color:#d00000;font-size:18px;font-weight:700;line-height:1.4}
+  .spam small{display:block;margin-top:6px;font-size:15px;font-weight:400;color:#a3001b}
+  .test{display:none;margin-top:14px;font-size:13px;color:#8a5a00}
+  .share{margin-top:22px;border:1px solid #ddd;border-radius:12px;padding:16px}
+  .share h2{margin:0 0 6px;color:var(--rouge);font-size:19px}
+  .share button{background:var(--rouge);color:#fff;border:0;border-radius:4px;padding:13px 22px;font:700 16px 'DM Sans',Arial,sans-serif;width:100%}
+  .sh-links{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+  .small{font-size:14px;color:#555}
+  a{color:var(--rouge);font-weight:700}
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="https://jobcomedyclub.com/" aria-label="JOB COMEDY CLUB"><span class="job">JOB</span><span class="cc">comedy<br>club</span></a>
+  <div class="ok">
+    <h1>Paiement reçu, merci !</h1>
+    <p>Vos billets numérotés arrivent par mail dans quelques minutes. <b>C'est ce mail avec vos billets que vous présenterez à l'entrée</b>, sur votre téléphone ou imprimé.</p>
+  </div>
+  <div class="seance" id="seance"></div>
+  <div class="spam">⚠️ Attention : le mail avec vos billets risque d'arriver dans vos SPAMS (courriers indésirables).<small>Vérifiez votre dossier Spams / Indésirables (et l'onglet « Promotions » sur Gmail). Pas de mail d'ici 15 minutes ? Écrivez à contact@onvousrappellera.fr ou appelez le 06 10 70 30 90.</small></div>
+  <p class="test" id="test">Paiement de test (séance interne).</p>
+  <div class="share">
+    <h2>Faites-en profiter votre réseau</h2>
+    <p>Vous connaissez des recruteurs, des managers ou des candidats qui en ont besoin ? Envoyez-leur la soirée :</p>
+    <button type="button" id="sh-btn">Partager la soirée</button>
+    <div class="sh-links">
+      <a id="sh-wa" target="_blank" rel="noopener">WhatsApp</a>
+      <a id="sh-li" target="_blank" rel="noopener">LinkedIn</a>
+      <a id="sh-fb" target="_blank" rel="noopener">Facebook</a>
+      <a id="sh-mail">Mail</a>
+    </div>
+  </div>
+  <p>Prévoyez de rester avec nous : la soirée se prolonge au bar.</p>
+  <p class="small">Besoin d’une facture ? Écrivez à <a href="mailto:contact@onvousrappellera.fr?subject=Demande%20de%20facture">contact@onvousrappellera.fr</a> avec le nom de votre entreprise et votre adresse de facturation.</p>
+  <p class="small">Une question ? Appelez-nous au 06 10 70 30 90 ou écrivez à <a href="mailto:contact@onvousrappellera.fr">contact@onvousrappellera.fr</a>.</p>
+  <p class="small"><a href="https://jobcomedyclub.com/">jobcomedyclub.com</a></p>
+</main>
+<script>
+/* 22/12/2026 (Thierry) : page affichée après paiement d'une réservation JOB COMEDY CLUB (?s=code de séance) */
+(function(){
+  var g=function(i){return document.getElementById(i);}, q=new URLSearchParams(location.search), s=q.get('s')||'', L='https://jobcomedyclub.com/';
+  function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  if(q.get('test')) g('test').style.display='block';
+  function partage(quand){
+    var txt='JOB COMEDY CLUB, la soirée emploi au théâtre'+quand+'. J\'ai pris mes places, venez !', u=encodeURIComponent(L), t=encodeURIComponent(txt);
+    g('sh-wa').href='https://wa.me/?text='+t+'%20'+u;
+    g('sh-li').href='https://www.linkedin.com/sharing/share-offsite/?url='+u;
+    g('sh-fb').href='https://www.facebook.com/sharer/sharer.php?u='+u;
+    g('sh-mail').href='mailto:?subject='+encodeURIComponent('JOB COMEDY CLUB')+'&body='+t+'%0A'+u;
+    g('sh-btn').onclick=function(){ if(navigator.share){ navigator.share({title:'JOB COMEDY CLUB',text:txt,url:L}).catch(function(){}); } else window.open(g('sh-wa').href,'_blank'); };
+  }
+  partage('');
+  if(!s) return;
+  fetch('https://onvousrappellera.fr/seances.json?j='+Date.now()).then(function(r){return r.json();}).then(function(d){
+    var S=d.seances||[], x=S.filter(function(z){return z.code===s;})[0]; if(!x) return;
+    var tc=/CH[ÔO]MEURS/i.test(String(x.precision||'')), th=x.theatre==='Le 9'?'Cabaret Le 9':x.theatre, auj=new Date().toISOString().slice(0,10);
+    var autres=S.filter(function(z){return z.ville===x.ville&&z.date>=auj&&z.theatre&&(z.theatre==='Le 9'?'Cabaret Le 9':z.theatre)!==th;}).map(function(z){return z.theatre;}).filter(function(v,i,a){return a.indexOf(v)===i;});
+    g('seance').innerHTML='<div class="lbl">Votre théâtre</div><div class="th">'+esc(th)+'</div><div class="ad">📍 '+esc(x.adresse)+'</div><div class="qd"><b>'+esc(x.jour)+' · lever de rideau '+esc(x.heure)+'</b></div><div class="sp">Au programme : '+(tc?'TOUS CHÔMEURS ?':'ON VOUS RAPPELLERA')+'</div>'+(autres.length?'<div class="pas">⚠️ Ne vous trompez pas de salle : ce n\'est PAS au '+esc(autres.join(' ni au '))+'.</div>':'');
+    g('seance').style.display='block';
+    partage(', à '+x.ville+' le '+String(x.jour).replace(/^\S+\s/,'').replace(/\s\d{4}$/,''));
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>
