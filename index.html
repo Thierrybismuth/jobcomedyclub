@@ -344,7 +344,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
     S=LISTE.filter(function(s){return s.code===c.dataset.c;})[0]; if(!S) return; window.JCC_S=S;
     var p=SPEC[typeDe(S)];
     g('pop-contenu').innerHTML=p.html; /* 21/12/2026 (Thierry) : pop-ups sans diaporama (TOUS CHÔMEURS ? et ON VOUS RAPPELLERA), la vidéo suffit */
-    var mh=/^(\d+)h(.*)$/.exec(S.heure||''), HS=mh?(mh[1]-1)+'h'+mh[2]:''; /* 22/12/2026 (Thierry) : passages sur scène 1 heure avant le lever de rideau, à chaque séance */
+    var mh=/^(\d+)h(.*)$/.exec(S.heure||''), HS=S.code==='BOR-0128-21'?'20h30':mh?(mh[1]-1)+'h'+mh[2]:''; /* Bordeaux 21h : scène à 20h30 (2 séances le même soir). */ /* 22/12/2026 (Thierry) : passages sur scène 1 heure avant le lever de rideau, à chaque séance */
     g('pop-seance').innerHTML='<b>'+esc(p.nom)+' — '+esc(S.ville)+'</b><br>'+esc(S.jour)+' · lever de rideau '+esc(S.heure)+(HS?'<br>passages sur scène à partir de '+esc(HS):'')+'<br>'+esc(S.theatre)+' — '+esc(S.adresse);
     g('pop-seance').hidden=false; g('f-cad').checked=false; g('f-cad').disabled=false; modeCad();
     g('msg').className='msg'; g('btn').disabled=false; majR();
