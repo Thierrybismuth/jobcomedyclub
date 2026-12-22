@@ -1,10 +1,471 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JOB COMEDY CLUB</title>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<script>location.replace('https://thierrybismuth.com/jobcomedyclub.html'+location.search+location.hash);</script>
-<meta http-equiv="refresh" content="0;url=https://thierrybismuth.com/jobcomedyclub.html">
-</head><body style="font-family:sans-serif;background:#fff;text-align:center;padding:40px">
-<p><a href="https://thierrybismuth.com/jobcomedyclub.html">JOB COMEDY CLUB — ouvrir la page</a></p>
-</body></html>
+<title>JOB COMEDY CLUB — La soirée emploi au théâtre</title>
+<meta name="description" content="Une soirée emploi au théâtre : employeurs et candidats montent sur scène, une pièce sur l'entreprise et l'emploi, un débrief, puis networking au bar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=DM+Serif+Display&family=Montserrat:wght@800;900&family=Oswald:wght@500;700&family=Special+Elite&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--noir:#1a1a1a;--rouge:#C8102E;--jaune:#f5c842;--gris:#F6F3EC;--muted:#5f5f5f}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:#fff;color:var(--noir);font-size:17px;line-height:1.55}
+a{color:var(--rouge)}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header{padding:34px 0 26px;border-bottom:4px solid var(--rouge)}
+.logo{display:flex;align-items:center;gap:clamp(14px,4vw,26px);margin:6px 0 4px}.logo .job{border:clamp(5px,1.3vw,9px) solid var(--rouge);border-radius:8px;padding:0 clamp(12px,3vw,22px);transform:rotate(-6deg);font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(64px,19vw,140px);line-height:1.05;color:var(--rouge);letter-spacing:.06em}.logo .cc{font-family:'Special Elite',monospace;font-size:clamp(24px,7vw,46px);line-height:1.05;color:var(--noir)}
+.tag{font-family:'Special Elite',monospace;font-size:clamp(18px,4.6vw,25px);margin-top:16px}.tag .pro{color:var(--rouge)}
+.sous-tag{color:var(--muted);margin-top:6px}
+.cta{display:inline-block;margin-top:20px;background:var(--rouge);color:#fff;text-decoration:none;font-weight:800;padding:15px 24px;border-radius:4px}
+section{padding:38px 0}
+h2{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(28px,6vw,40px);line-height:1.15;margin-bottom:16px}
+/* Le principe */
+.etiq{background:var(--gris);border-left:5px solid var(--jaune);padding:18px 20px;margin-bottom:22px}
+.etiq b{display:block;font-family:'Oswald',sans-serif;font-weight:700;font-size:1.05rem;margin-bottom:8px}
+.etiq ul{list-style:none}
+.etiq li{background:#fff;border:2px dashed #bbb;border-radius:8px;padding:8px 12px;margin:6px 0;font-weight:600}
+.etiq p{margin-top:8px;color:var(--muted);font-size:.95rem}
+.prog{list-style:none;border-top:2px solid var(--noir)}
+.prog li{display:grid;grid-template-columns:4.6em 1fr;gap:10px;padding:14px 0;border-bottom:1px solid #ddd}
+.prog .h{font-family:'Oswald',sans-serif;font-weight:700;color:var(--rouge);font-size:1.25rem}
+.prog .t{font-weight:800}
+.prog p{margin-top:4px}
+.note{font-size:.88rem;color:var(--muted);margin-top:10px}
+.intro{max-width:680px;margin-bottom:12px;font-size:1.08rem}
+.qui{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.qui div{border:2px solid var(--noir);border-radius:6px;padding:14px 16px}
+.qui b{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.1rem}
+.qui p{margin-top:6px;font-size:.98rem}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:4px 0 10px;font-size:.95rem}
+.chk input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--rouge)}
+/* Planning */
+.villes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.villes button,.dates button{font-family:inherit;font-size:1rem;font-weight:700;border:2px solid var(--noir);background:#fff;color:var(--noir);border-radius:999px;padding:10px 18px;cursor:pointer}
+.villes button.on,.dates button.on{background:var(--noir);color:#fff}
+.dates{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.dates button{border-radius:6px;text-align:left}
+.etape{font-weight:800;margin:8px 0 10px}
+.spec{border:2px solid var(--noir);border-radius:6px;padding:16px;margin-bottom:12px;cursor:pointer;background:#fff;display:flex;gap:14px;align-items:center}
+.spec:hover{border-color:var(--rouge)}
+.spec img{width:96px;height:auto;flex:none;border-radius:3px}
+.spec .nom{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.15rem}
+.spec .inf{font-size:.92rem;color:var(--muted)}
+.spec .voir{color:var(--rouge);font-weight:800;font-size:.95rem;margin-top:4px}
+/* 21/12/2026 (Thierry) : planning en tableau — ville bien visible, ses dates et le spectacle de chaque date sous un même coup d'oeil */
+.vchoix{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+.vchoix button{font-family:'Oswald',sans-serif;font-size:1.25rem;font-weight:700;text-transform:uppercase;letter-spacing:.02em;border:3px solid var(--noir);background:#fff;color:var(--noir);border-radius:8px;padding:12px 20px;cursor:pointer;line-height:1.1}
+.vchoix button small{display:block;font-family:inherit;font-size:.72rem;font-weight:600;text-transform:none;letter-spacing:0;color:var(--muted);margin-top:3px}
+.vchoix button.on{background:var(--rouge);border-color:var(--rouge);color:#fff}.vchoix button.on small{color:#fff}
+.tabv{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:26px}
+.cv{border:3px solid var(--noir);border-radius:10px;background:#fff;overflow:hidden}
+.cv h3{background:var(--noir);color:#fff;font-family:'Oswald',sans-serif;font-size:1.6rem;text-transform:uppercase;letter-spacing:.03em;padding:12px 16px;margin:0}
+.sl{display:flex;gap:14px;align-items:center;padding:14px 16px;border-top:1px solid #ddd;cursor:pointer}
+.cv h3+.sl{border-top:0}
+.sl:hover{background:var(--gris)}
+.cal{flex:none;width:64px;text-align:center;border:2px solid var(--rouge);border-radius:8px;overflow:hidden;line-height:1}
+.cal .j{display:block;background:var(--rouge);color:#fff;font-size:.72rem;font-weight:800;text-transform:uppercase;padding:4px 0}
+.cal .n{display:block;font-family:'Oswald',sans-serif;font-size:1.9rem;font-weight:700;padding:4px 0 0}
+.cal .m{display:block;font-size:.72rem;font-weight:800;text-transform:uppercase;padding:2px 0 5px}
+.sl .nom{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.15rem;line-height:1.15}
+.sl .inf{font-size:.9rem;color:var(--muted)}
+.sl .voir{color:var(--rouge);font-weight:800;font-size:.95rem;margin-top:3px}
+.tout{list-style:none;border-top:2px solid var(--noir);margin-bottom:26px}.tout li{padding:10px 0;border-bottom:1px solid #ddd;cursor:pointer}.tout li span{color:var(--muted);font-size:.92rem}.tout li:hover b{color:var(--rouge)}
+.vide{color:var(--muted)}
+/* Pop-up */
+#pop{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;z-index:20;overflow-y:auto;padding:16px}
+#pop.on{display:block}
+.boite{background:#fff;max-width:720px;margin:0 auto;border-radius:8px;padding:22px 20px 26px;position:relative}
+.fermer{position:absolute;top:8px;right:10px;border:0;background:none;font-size:2rem;line-height:1;cursor:pointer;color:var(--noir)}
+.boite h3{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.5rem;margin:6px 30px 10px 0}
+.boite .pitch p{margin-bottom:10px}
+.boite .pitch ul{margin:0 0 10px 20px}
+.boite video,.boite .photo{width:100%;height:auto;display:block;border-radius:4px;margin:6px 0 14px;background:#fff}
+.ovr{color:var(--rouge);font-weight:900}
+.tc-titre{display:flex;align-items:center;gap:.25em;font-family:'Montserrat',sans-serif;font-weight:900;margin:4px 0 12px;font-size:9px}
+.tc-an{writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.35em;font-size:.9em}
+.tc-bloc{display:flex;flex-direction:column;align-items:flex-start}
+.tc-tous{font-size:4.1em;line-height:.9;letter-spacing:.22em}
+.tc-ch{background:var(--jaune);font-size:1.45em;letter-spacing:.2em;padding:.12em .45em;margin-top:.15em;white-space:nowrap}
+/* 21/12/2026 (Thierry) : billet open à offrir — annonce courte (version Noël jusqu'au 24/12 inclus), achat dans le module de réservation (case « Je fais un cadeau ») */
+.offrir{border:2px dashed var(--rouge);border-radius:10px;padding:18px 18px 20px;margin:30px 0;background:#fff}
+.offrir h2{font-size:1.5rem;margin:0 0 8px}.offrir p{margin:0 0 12px}
+.offrir .go-cad{background:var(--rouge);color:#fff;border:0;font-weight:800;font-size:1.05rem;padding:13px 20px;border-radius:6px;cursor:pointer}
+.offrir.noel{border:3px solid #1f7a3a;padding-top:34px;position:relative;overflow:hidden}
+.offrir.noel:before{content:"";position:absolute;left:0;right:0;top:0;height:22px;background:radial-gradient(circle at 12px 14px,#e63946 5px,transparent 6px) 0 0/96px 22px,radial-gradient(circle at 36px 14px,#f5c842 5px,transparent 6px) 0 0/96px 22px,radial-gradient(circle at 60px 14px,#1f7a3a 5px,transparent 6px) 0 0/96px 22px,radial-gradient(circle at 84px 14px,#2a6fdb 5px,transparent 6px) 0 0/96px 22px,linear-gradient(#7a5a2a,#7a5a2a) 0 7px/100% 2px no-repeat}
+.offrir.noel h2{color:#1f7a3a}.offrir.noel .go-cad{background:#1f7a3a}
+.noel .hors-noel,.offrir:not(.noel) .noel-only{display:none}
+.cad-chk{border:2px solid var(--rouge);border-radius:6px;padding:12px 14px;font-weight:800;font-size:1.05rem;margin-bottom:12px}
+.cad-info{background:var(--gris);padding:10px 12px;border-radius:6px;font-size:.95rem;margin:0 0 12px}
+.seance{background:var(--gris);padding:12px 14px;border-left:4px solid var(--rouge);margin:14px 0}
+/* Réservation */
+.resa h4{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.5rem;margin:18px 0 10px}
+.tarif{margin-bottom:14px;border:2px solid var(--rouge);border-radius:6px;padding:12px 14px;margin-bottom:14px}
+.tarif .prix{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.7rem}
+.tarifs{display:grid;gap:8px;margin-bottom:14px}[hidden]{display:none!important}.tarifs .tarif{display:block;cursor:pointer;margin:0}.tarifs .tarif small{color:var(--muted)}.tarifs .tarif:has(input:checked){background:#fdf1f0}
+.code{margin:4px 0 6px;font-size:.85rem}.code summary{cursor:pointer;color:var(--muted)}.code input{margin-top:6px;width:100%;padding:10px;border:1px solid #bbb;border-radius:4px;font-size:1rem}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:.88rem;font-weight:700;margin-bottom:4px}
+.field input,.field select{width:100%;padding:12px;border:1px solid #bbb;border-radius:4px;font-size:1rem;font-family:inherit;background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.total{font-weight:800;font-size:1.1rem;margin:12px 0}
+.go{background:var(--rouge);color:#fff;border:0;font-weight:800;font-size:1.1rem;padding:16px;border-radius:4px;width:100%;cursor:pointer}
+.go:disabled{opacity:.6}
+.msg{margin-top:12px;padding:12px;display:none}
+.msg.ok{display:block;background:#eef7ee;border-left:4px solid #2e7d32}
+.msg.ko{display:block;background:#fdecea;border-left:4px solid #c62828}
+footer{margin-top:30px;padding:24px 18px 34px;border-top:1px solid #e5e5e5;text-align:center;color:var(--muted)}
+
+.pc{border-top:4px solid var(--jaune);padding:26px 0 10px}
+.pc .haut{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:22px;align-items:start}
+@media(max-width:640px){.pc .haut{grid-template-columns:1fr}}
+.pc .aff{width:100%;height:auto;display:block;border:1px solid #ddd;cursor:zoom-in}
+.pc video{width:100%;height:auto;display:block;margin:6px 0 14px;border-radius:4px}
+.hero{display:block;width:100%;max-height:230px;object-fit:contain;margin:6px auto 10px;border-radius:6px}details.toutes{margin-top:18px}details.toutes summary{cursor:pointer;font-weight:700;color:var(--rouge)}
+.postits{display:flex;justify-content:center;gap:10px;margin:14px 0 18px}.postits span{flex:1 1 0;min-height:96px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 8px;background:#ffe14d;font-family:'Caveat',cursive;font-weight:700;font-size:1.2rem;line-height:1.1;color:#161616;box-shadow:2px 4px 8px rgba(0,0,0,.18)}.postits span:nth-child(1){transform:rotate(-3deg)}.postits span:nth-child(2){transform:rotate(2deg)}.postits span:nth-child(3){transform:rotate(-1.5deg)}
+.prix-tete{margin:4px 0 14px;font-size:1.02rem}.prix-tete b{color:var(--rouge)}#avis-jcc{border:1px solid #ddd;border-radius:8px;padding:14px;text-align:center;margin:16px 0}#avis-jcc .m{font-size:2.4rem;font-weight:800}#avis-jcc .q{font-style:italic;margin-top:8px}#avis-jcc .a{font-size:.85rem;color:var(--muted)}#avis-jcc .e{color:#f5b800}
+.rangee{display:flex;gap:6px;margin:4px 0 20px;align-items:flex-start}.rangee img{min-width:0;width:100%;height:auto;display:block;border-radius:5px;cursor:zoom-in}
+.pc .gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+@media(max-width:640px){.pc .gal{grid-template-columns:1fr}}
+.pc .gal img{width:100%;height:auto;display:block;cursor:zoom-in}
+.pc .pitch p{margin-bottom:10px}
+.pc .pitch ul{margin:0 0 10px 20px}
+.pc h3{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.5rem;margin:0 0 8px}
+.pc .resa-btn{display:inline-block;background:var(--rouge);color:#fff;text-decoration:none;font-weight:800;padding:13px 20px;border-radius:4px;margin-top:6px}
+.galw{margin:12px 0}.galt{font-weight:800;color:var(--rouge);padding:10px 0;font-size:1.05rem}
+.boite .gal{display:grid;grid-template-columns:1fr;gap:10px}.boite .gal img{width:100%;height:auto;display:block;cursor:zoom-in}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:30;cursor:zoom-out}
+#zoom.on{display:flex}#zoom img{max-width:96vw;max-height:94vh}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo" role="img" aria-label="JOB COMEDY CLUB"><div class="job">JOB</div><div class="cc">comedy<br>club</div></div>
+  <p class="tag">Et si votre prochaine soirée théâtre changeait votre vie <span class="pro">(pro)</span> ?</p>
+  <p class="sous-tag">Une soirée emploi au théâtre : des employeurs et des candidats sur scène, une pièce qui parle d'entreprise, puis un verre pour se fixer des rendez-vous.</p>
+  <div class="rangee"><img style="flex:1.333" src="https://jobcomedyclub.com/images/jobcomedyclub/ovr-lyon-salle.jpg" alt="Une salle pleine pour une soirée JOB COMEDY CLUB"><img style="flex:1.416" src="https://jobcomedyclub.com/images/touschomeurs/citations/6.jpg" alt="TOUS CHÔMEURS ?"><img style="flex:1.499" src="https://onvousrappellera.fr/assets/troupes/troupe-paris-esprit-d-equipe.jpg" alt="Une troupe d'ON VOUS RAPPELLERA"></div>
+  <p class="prix-tete">Place <b id="prix-tete">25 €</b> · <b>15 €</b> demandeurs d'emploi et étudiants</p>
+  <a class="cta" href="#planning">Choisir ma ville &rarr;</a>
+</header>
+
+<section>
+  <h2>Une soirée pas comme les autres</h2>
+  <p class="intro">Recruteurs, candidats, salariés curieux : tout le monde se retrouve dans la même salle. Avant le spectacle, ceux qui recrutent et ceux qui cherchent montent sur scène. Puis on rit, on réfléchit, et on finit au bar à échanger ses coordonnées.</p>
+  <p class="intro">Une façon plus agréable de se rencontrer qu'un salon de l'emploi, un stand ou une visio.</p>
+</section>
+<div class="rangee"><img style="flex:1.333" src="https://jobcomedyclub.com/images/jobcomedyclub/soiree-tous-chomeurs-salle.jpg" alt="TOUS CHÔMEURS ? devant une salle pleine" loading="lazy"><img style="flex:0.963" src="https://jobcomedyclub.com/images/jobcomedyclub/ovr-scene-delphine-pascal.jpg" alt="ON VOUS RAPPELLERA, sur scène" loading="lazy"><img style="flex:1.416" src="https://jobcomedyclub.com/images/touschomeurs/citations/37.jpg" alt="TOUS CHÔMEURS ?" loading="lazy"></div>
+
+<section>
+  <h2>Le déroulé</h2>
+  <div class="etiq">
+    <b>À l'entrée : votre badge</b>
+    <ul>
+      <li>Je recrute un/une…</li>
+      <li>Je cherche un poste de…</li>
+      <li>Je viens juste voir la pièce</li>
+    </ul>
+    <p>Avec une ligne pour vous présenter.</p>
+  </div>
+  <ul class="prog">
+    <li><span class="h">1</span><div><span class="t">Accueil</span><p>On vous remet votre badge : chacun sait tout de suite à qui parler.</p></div></li>
+    <li><span class="h">2</span><div><span class="t">Montez sur scène, avant le spectacle</span>
+      <p>Vous recrutez ? 3 minutes pour présenter vos offres d'emploi à toute la salle, interviewé sur scène.</p>
+      <p>Vous cherchez un emploi ? Une minute pour vous présenter aux employeurs présents. Pensez à apporter quelques CV.</p></div></li>
+    <li><span class="h">3</span><div><span class="t">Le spectacle</span><p>Un spectacle qui parle d'entreprise, de recrutement, de management et/ou d'entrepreneuriat, écrit par un professionnel du recrutement. Vous allez rire, et il va vous faire réfléchir.</p></div></li>
+    <li><span class="h">4</span><div><span class="t">Le débrief</span><p>Les conseils pour trouver un job, recruter ou entreprendre.</p></div></li>
+    <li><span class="h">5</span><div><span class="t">Networking au bar</span><p>On prolonge au bar entre recruteurs et professionnels ouverts au marché, et on se fixe des rendez-vous.</p></div></li>
+  </ul>
+  <p class="note"><b>Les horaires changent selon la ville et le théâtre</b> : l'heure d'arrivée et le lever de rideau de chaque soirée sont indiqués quand vous choisissez votre date.</p>
+</section>
+<div class="rangee"><img style="flex:0.563" src="https://jobcomedyclub.com/images/jobcomedyclub/soiree-ovr-scene-psy.jpg" alt="ON VOUS RAPPELLERA, chez le psy" loading="lazy"><img style="flex:1.416" src="https://jobcomedyclub.com/images/touschomeurs/citations/26.jpg" alt="TOUS CHÔMEURS ?" loading="lazy"><img style="flex:1.5" src="https://jobcomedyclub.com/images/jobcomedyclub/ovr-scene-pascal-johana.jpg" alt="ON VOUS RAPPELLERA, Pascal recrute Johana" loading="lazy"></div>
+
+<section>
+  <h2>La soirée en 1 min 30</h2>
+  <div class="rangee"><video controls playsinline preload="metadata" style="flex:0.8;min-width:0;width:100%;height:auto;margin:0;border-radius:5px" poster="https://jobcomedyclub.com/videos/jobcomedyclub/jcc-video-promo-affiche.jpg"><source src="https://jobcomedyclub.com/videos/jobcomedyclub/jcc-video-promo.mp4?v=2" type="video/mp4"></video><img style="flex:1.416" src="https://jobcomedyclub.com/images/touschomeurs/citations/18.jpg" alt="TOUS CHÔMEURS ?" loading="lazy"><img style="flex:1.328" src="https://jobcomedyclub.com/images/jobcomedyclub/soiree-scene-duo-bureau.jpg" alt="ON VOUS RAPPELLERA, sur scène devant le public" loading="lazy"></div>
+</section>
+<section>
+  <h2>Pour qui ?</h2>
+  <div class="qui">
+    <div><b>Vous recrutez ?</b><p>Prenez votre place avec le badge « Je recrute un/une… » et cochez « monter sur scène » : vos 3 minutes pour présenter vos offres sont offertes. 10 créneaux par soirée.</p></div>
+    <div><b>Vous cherchez un emploi ?</b><p>Une belle soirée, les conseils de la pièce et des employeurs à rencontrer, dans la même salle.</p></div>
+    <div><b>Vous venez entre collègues ou avec des amis ?</b><p>Une bonne idée de sortie : on rit, et on repart avec matière à réfléchir sur nos façons de travailler et de recruter.</p></div>
+  </div>
+</section>
+<section>
+  <style>/* 19/12/2026 (Thierry) : diaporama des avis — flèches + glisser en plus du défilement auto, 4 avis suivants en carrés à droite */.avd{display:flex;gap:10px;align-items:center;margin-top:.9rem}.avd-main{flex:1 1 auto;min-width:0;position:relative;padding:0 30px}.avd-cur{transition:opacity .25s;min-height:7.5em;display:flex;flex-direction:column;justify-content:center}.avd-b{position:absolute;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:1px solid #ccc;background:#fff;color:#222;font-size:1.25rem;line-height:1;padding:0 0 3px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15);font-family:Arial,sans-serif}.avd-p{left:0}.avd-n{right:0}.avd-mini{flex:0 0 190px;display:grid;grid-template-columns:1fr 1fr;gap:6px}.avd-sq{aspect-ratio:1/1;border:1px solid #e3e3e3;border-radius:6px;padding:6px;background:#fafafa;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;gap:2px;text-align:left;font-style:normal}.avd-sq:hover{border-color:#999}.avd-sq .s{color:#f5b800;font-size:.68rem;letter-spacing:.02em;line-height:1}.avd-sq .t{flex:1;font-style:italic;font-size:.62rem;line-height:1.25;color:#444;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}.avd-sq .p{font-size:.6rem;font-weight:700;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:520px){.avd{gap:6px}.avd-main{padding:0 24px}.avd-b{width:24px;height:24px;font-size:1.05rem}.avd-mini{flex-basis:104px;gap:4px}.avd-sq{padding:4px}.avd-sq{justify-content:space-between}.avd-sq .t{display:none}.avd-sq .s{font-size:.5rem;letter-spacing:0}.avd-sq .p{font-size:.6rem}}</style>
+<script>
+function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  var plus=T.length>1; box.innerHTML='<div class="avd"><div class="avd-main">'+(plus?'<button type="button" class="avd-b avd-p" aria-label="Avis précédent">&lsaquo;</button><button type="button" class="avd-b avd-n" aria-label="Avis suivant">&rsaquo;</button>':'')+'<div class="avd-cur"></div></div>'+(plus?'<div class="avd-mini"></div>':'')+'</div>';
+  var cur=box.querySelector('.avd-cur'), mini=box.querySelector('.avd-mini');
+  function show(){ var a=T[i]; cur.style.opacity=0; setTimeout(function(){ cur.innerHTML=rend(a); cur.style.opacity=1; },200);
+    if(mini){ var h=''; for(var k=1;k<=Math.min(4,T.length-1);k++){ var j=(i+k)%T.length,b=T[j]; h+='<div class="avd-sq" role="button" tabindex="0" data-j="'+j+'"><span class="s">'+(b.n===5?'★★★★★':'★★★★')+'</span><span class="t">« '+e(b.t)+' »</span><span class="p">'+e(b.p)+'</span></div>'; } mini.innerHTML=h; } }
+  function arm(){ clearInterval(tm); if(plus) tm=setInterval(function(){ i=(i+1)%T.length; show(); },6000); }
+  function go(n){ i=(n%T.length+T.length)%T.length; show(); arm(); }
+  box.addEventListener('click',function(ev){ var t=ev.target.closest('.avd-p,.avd-n,.avd-sq'); if(!t) return; if(t.classList.contains('avd-p')) go(i-1); else if(t.classList.contains('avd-n')) go(i+1); else go(+t.getAttribute('data-j')); });
+  box.addEventListener('keydown',function(ev){ var t=ev.target.closest('.avd-sq'); if(t&&(ev.key==='Enter'||ev.key===' ')){ ev.preventDefault(); go(+t.getAttribute('data-j')); } });
+  cur.addEventListener('touchstart',function(ev){ x0=ev.touches[0].clientX; },{passive:true});
+  cur.addEventListener('touchend',function(ev){ if(x0===null||!plus) return; var dx=ev.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>40) go(i+(dx<0?1:-1)); });
+  show(); arm(); }
+</script>
+<div id="avis-jcc" hidden><div><span class="m" id="avj-m"></span> / 5</div><div class="a" id="avj-n"></div><div class="q" id="avj-q"></div></div>
+</section>
+<div class="rangee"><img style="flex:1.333" src="https://jobcomedyclub.com/images/jobcomedyclub/ovr-lyon-troupe.jpg" alt="La troupe d'ON VOUS RAPPELLERA à Lyon" loading="lazy"><img style="flex:1.416" src="https://jobcomedyclub.com/images/touschomeurs/citations/12.jpg" alt="TOUS CHÔMEURS ?" loading="lazy"><img style="flex:0.748" src="https://onvousrappellera.fr/assets/ovr/scene-employeurs.jpg" alt="Les employeurs sur scène" loading="lazy"></div>
+
+<section id="planning">
+  <h2>Choisissez votre soirée</h2>
+  <p class="etape">Votre ville</p>
+  <div class="vchoix" id="villes"><span class="vide">Chargement…</span></div>
+  <div class="tabv" id="tableau"></div>
+</section>
+<section id="offrir" class="offrir">
+  <h2><span class="noel-only">🎄 Offrez un billet open pour Noël</span><span class="hors-noel">🎁 Offrez un billet open</span></h2>
+  <p class="noel-only">Valable sur la soirée de son choix, dans toutes nos villes, sur toutes nos dates 2027. Vous recevez aussitôt un joli document à imprimer et à glisser sous le sapin, et un mail à lui transmettre.</p>
+  <p class="hors-noel">Vous voulez offrir un billet open à un membre de votre réseau qui cherche un job, ou pour un anniversaire ? Il ou elle pourra l'utiliser à n'importe quelle représentation, dans toutes nos villes. Vous pourrez télécharger un petit document à mettre sous enveloppe et à lui offrir, et un mail à lui transmettre.</p>
+  <p><b>Cochez l'option « Je fais un cadeau » lors de votre réservation.</b></p>
+  <button class="go-cad" id="o-go" type="button">Je fais un cadeau &rarr;</button>
+</section>
+</div>
+
+<footer>Une question ? Écrivez à <a href="mailto:contact@onvousrappellera.fr">contact@onvousrappellera.fr</a> ou appelez le 06 10 70 30 90.</footer>
+
+<div id="zoom"><img alt=""></div>
+<div id="pop" role="dialog" aria-modal="true">
+  <div class="boite">
+    <button class="fermer" type="button" aria-label="Fermer">&times;</button>
+    <div id="pop-contenu"></div>
+    <div class="seance" id="pop-seance"></div>
+    <div class="resa">
+      <h4 id="r-titre">Réservez vos places</h4>
+      <div id="z-badge">
+        <div class="field"><label for="f-etiq">Votre badge</label>
+          <select id="f-etiq">
+            <option value="">— Choisissez —</option>
+            <option>Je recrute un/une…</option>
+            <option>Je cherche un poste de…</option>
+            <option>Je viens juste voir la pièce</option>
+          </select></div>
+      </div>
+      <div class="field" id="z-ligne"><label for="f-ligne">Complétez votre badge en une ligne</label><input id="f-ligne" maxlength="90" placeholder="Ex. : commerciaux terrain en Île-de-France"></div>
+      <label class="chk" id="z-scene" hidden><input type="checkbox" id="f-scene"><span id="t-scene"></span></label>
+      <div class="tarifs">
+        <label class="tarif"><input type="radio" name="tarif" value="partenaire" checked> <span class="prix" id="p-normal">25 €</span> Tarif normal</label>
+        <label class="tarif" id="z-reduit" hidden><input type="radio" name="tarif" value="reduit"> <span class="prix">15 €</span> <span id="t-reduit">Tarif réduit <small>(demandeurs d'emploi et étudiants, justificatif à l'entrée)</small></span></label>
+      </div>
+      <div class="field" id="z-statut" hidden><label>Vous êtes</label><label class="chk"><input type="radio" name="statut" value="Demandeur d'emploi" checked> Demandeur d'emploi</label><label class="chk"><input type="radio" name="statut" value="Étudiant"> Étudiant</label></div>
+      <div class="field"><label for="f-qty" id="l-qty">Nombre de places</label><input id="f-qty" type="number" min="1" value="1" inputmode="numeric"></div>
+      <details class="code" id="z-code"><summary>J'ai un code</summary><input id="f-code" autocomplete="off" placeholder="Votre code"></details>
+      <div class="grid">
+        <div class="field"><label for="f-prenom">Prénom</label><input id="f-prenom" autocomplete="given-name"></div>
+        <div class="field"><label for="f-nom">Nom</label><input id="f-nom" autocomplete="family-name"></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email"></div>
+        <div class="field"><label for="f-tel">Portable</label><input id="f-tel" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="field" id="f-reco-wrap"><label for="f-reco">J'ai entendu parler de la soirée par</label><select id="f-reco"><option value="">— Choisissez (facultatif) —</option></select><input id="f-reco-autre" type="text" placeholder="Précisez (facultatif)" style="display:none;margin-top:.4rem"></div>
+      <label class="chk cad-chk"><input type="checkbox" id="f-cad"> <span>🎁 Je fais un cadeau <small style="font-weight:600;color:var(--muted)">(billet open, valable sur toutes les dates)</small></span></label>
+      <div id="z-cad" hidden>
+        <p class="cad-info">Billet open : il ou elle pourra l'utiliser à n'importe quelle représentation, dans toutes nos villes, sur toutes nos dates 2027. Vous pourrez télécharger un petit document à mettre sous enveloppe et à lui offrir, et un mail à lui transmettre.</p>
+        <div class="field"><label for="f-pour">Pour (facultatif)</label><input id="f-pour" maxlength="40" placeholder="Son prénom"></div>
+      </div>
+      <p class="total" id="total">Total : 20 €</p>
+      <button class="go" id="btn" type="button">Réserver et payer en ligne &rarr;</button>
+      <div class="msg" id="msg"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* Planning : lu dans seances.json (alimenté par l'onglet « Premières ») — toute nouvelle séance OVR ou TOUS CHÔMEURS ? y apparaît d'elle-même */
+  var OVRPH=["https://onvousrappellera.fr/assets/ovr/scene-employeurs.jpg","https://jobcomedyclub.com/images/jobcomedyclub/soiree-ovr-scene-psy.jpg","https://onvousrappellera.fr/assets/troupes/galerie/lyon-177ie_bqxhrk.jpg","https://jobcomedyclub.com/images/jobcomedyclub/ovr-lyon-troupe.jpg","https://jobcomedyclub.com/images/jobcomedyclub/ovr-lyon-salle.jpg"];
+  var TCPH=["https://jobcomedyclub.com/images/jobcomedyclub/soiree-tous-chomeurs-salle.jpg", "https://jobcomedyclub.com/images/touschomeurs/9.jpg?v=2036", "https://jobcomedyclub.com/images/touschomeurs/38.jpg?v=2036", "https://jobcomedyclub.com/images/touschomeurs/27.jpg?v=2036", "https://jobcomedyclub.com/images/touschomeurs/13.jpg?v=2036", "https://jobcomedyclub.com/images/touschomeurs/4.jpg?v=2036"];
+  var SPEC={
+    TC:{nom:'TOUS CHÔMEURS ?',affiche:'https://onvousrappellera.fr/images/tous-chomeurs-affiche-2036.jpg',photos:TCPH,court:'La conférence-spectacle sur l\'IA et l\'avenir des métiers',img:'https://jobcomedyclub.com/images/touschomeurs/1.jpg',
+      html:'<div class="tc-titre" aria-label="TOUS CHÔMEURS ?"><span class="tc-an">2036</span><span class="tc-bloc"><span class="tc-tous">TOUS</span><span class="tc-ch">CHÔMEURS ?</span></span></div>'+
+      '<p><b>La conférence-spectacle sur l\'IA et l\'avenir des métiers</b></p>'+
+      '<video controls playsinline preload="metadata" poster="https://jobcomedyclub.com/videos/touschomeurs/tous-chomeurs-2036-affiche.jpg"><source src="https://jobcomedyclub.com/videos/touschomeurs/tous-chomeurs-2036.mp4" type="video/mp4"></video>'+
+      '<div class="pitch"><p><b>Nous sommes en 2036.</b></p>'+
+      '<p>Un seul-en-scène de Thierry Bismuth, joué au festival d\'Avignon.</p>'+
+      '<p>Sept métiers se relaient sur scène pour vous raconter ce qui leur est arrivé au cours de la décennie précédente : comment ils ont subi ou profité des évolutions technologiques et des changements d\'habitudes.</p>'+
+      '<p>Contre toute attente, ils n\'ont pas disparu. Certains se sont adaptés, parfois pour le meilleur.</p>'+
+      '<p><b>TOUS CHÔMEURS ?</b> est une comédie, mais c\'est aussi une conférence jouée sur l\'avenir des métiers.</p>'+
+      '<p>Ce texte, écrit et joué par un professionnel du recrutement, observateur attentif depuis 20 ans de l\'évolution des métiers, est une conférence jouée qui vous fera passer une soirée distrayante et utile.</p></div>'},
+    OVR:{nom:'ON VOUS RAPPELLERA',affiche:'https://onvousrappellera.fr/assets/bdr/affiche-ovr.jpg',photos:OVRPH,court:'Ils ont mis le recrutement en pièce',img:OVRPH[1],
+      html:'<h3 class="ovr">ON VOUS RAPPELLERA</h3><p><b>Ils ont mis le recrutement en pièce</b></p>'+'<div class="postits"><span>La comédie qui se moque affectueusement de l\'Entreprise</span><span>La seule pièce de théâtre qui vous prépare aux entretiens d\'embauche</span><span>Écrite par un pro du recrutement</span></div>'+'<video controls playsinline preload="metadata" poster="https://onvousrappellera.fr/assets/video/ovr-teaser-2026-officiel.jpg"><source src="https://onvousrappellera.fr/assets/video/ovr-teaser-2026-officiel.mp4" type="video/mp4"></video>'+
+      
+      '<div class="pitch"><p>ODYSSÉE BUREAUTIQUE recrute commercial terrain.<br>Vous êtes bac +5, pas trop jeune, pas trop vieux ?<br>Venez vendre nos ramettes, stylos et imprimantes.<br>(Ah oui… le patron préférerait une fille.)</p>'+
+      '<p>Bienvenue chez ODYSSÉE BUREAUTIQUE :</p><ul><li>le manager à foutre en taule,</li><li>la DRH au bord de la crise de nerfs,</li><li>le petit nouveau qui en fait des tonnes,</li><li>le candidat parfait mais trop vieux pour le poste,</li><li>la candidate de la nouvelle génération qui se fout de tout et de tout le monde,</li><li>le psy barjot… Qu\'est-ce qu\'il fout là, déjà ?</li></ul>'+
+      '<p><b>Vous les connaissez tous. On a juste changé leurs noms.</b></p>'+
+      '<p>Cette comédie raconte avec dérision l\'entreprise, les managers, le recrutement, les candidats. Écrite par un professionnel du recrutement. Succès au festival OFF d\'Avignon, elle a fait le tour de France dans 15 villes à guichets fermés. Elle est aussi jouée dans les entreprises, les réseaux et les salons (Orange, La Poste, Safran, Schlumberger, L\'Adresse Immobilier, CCI, ANDRH, Salon de la Franchise, salons de la création d\'entreprise…) pour former les équipes au recrutement et au management. Elle est également jouée dans les salons étudiants, les grandes écoles et les universités pour former les étudiants à réussir leurs entretiens d\'embauche.</p>'+
+      '<p><b>Et si votre prochaine soirée théâtre changeait votre vie (pro) ?</b></p></div>'}
+  };
+  var LISTE=[], VILLE=null, S=null;
+  function g(i){return document.getElementById(i);}
+  function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function typeDe(s){ return /CH[ÔO]MEURS/i.test(s.precision||'')?'TC':'OVR'; }
+
+  function galerie(p){ var t=p===SPEC.TC?'Les photos et les punchlines':'Les photos';
+    return '<div class="galw"><p class="galt">'+t+'</p><div class="gal">'+p.photos.map(function(u){return '<img src="'+u+'" alt="'+esc(p.nom)+'" loading="lazy">';}).join('')+'</div></div>'; }
+  document.addEventListener('click',function(e){ var i=e.target.closest&&e.target.closest('.pc img, .boite .gal img, .rangee img'); if(!i) return; var z=g('zoom'); z.querySelector('img').src=i.src; z.classList.add('on'); });
+  g('zoom').addEventListener('click',function(){ this.classList.remove('on'); });
+  var auj=new Date(); auj.setHours(0,0,0,0);
+
+  var SECOURS=[{"code": "PAR-1218-1930", "ville": "Paris", "date": "2026-12-18", "jour": "Vendredi 18 décembre 2026", "heure": "19h30", "theatre": "Théâtre Montmartre Galabru", "adresse": "4 rue de l'Armée d'Orient, 75018 Paris", "precision": ""}, {"code": "REN-0119-2030", "ville": "Rennes", "date": "2027-01-19", "jour": "Mardi 19 janvier 2027", "heure": "19h30", "theatre": "La Comédie de Rennes", "adresse": "31 rue Xavier Grall, 35700 Rennes", "precision": "TOUS CHÔMEURS ? — seul-en-scène de Thierry Bismuth"}, {"code": "TLS-0121-2030", "ville": "Toulouse", "date": "2027-01-21", "jour": "Jeudi 21 janvier 2027", "heure": "20h30", "theatre": "Cabaret Le 9", "adresse": "9 rue Lejeune, 31000 Toulouse", "precision": "TOUS CHÔMEURS ? — seul-en-scène de Thierry Bismuth"}, {"code": "PAR-0125-19", "ville": "Paris", "date": "2027-01-25", "jour": "Lundi 25 janvier 2027", "heure": "19h", "theatre": "Théâtre Clavel", "adresse": "3 rue Clavel, 75019 Paris", "precision": "TOUS CHÔMEURS ? — seul-en-scène de Thierry Bismuth"}, {"code": "LYO-0127-19", "ville": "Lyon", "date": "2027-01-27", "jour": "Mercredi 27 janvier 2027", "heure": "19h30", "theatre": "Le Croiseur", "adresse": "4 rue Croix-Barret, 69007 Lyon", "precision": "TOUS CHÔMEURS ? — seul-en-scène de Thierry Bismuth"}, {"code": "BOR-0128-1930", "ville": "Bordeaux", "date": "2027-01-28", "jour": "Jeudi 28 janvier 2027", "heure": "18h30", "theatre": "Théâtre Artisse", "adresse": "29 rue Ausone, 33000 Bordeaux", "precision": "TOUS CHÔMEURS ? — seul-en-scène de Thierry Bismuth"}, {"code": "BOR-0128-21", "ville": "Bordeaux", "date": "2027-01-28", "jour": "Jeudi 28 janvier 2027", "heure": "21h", "theatre": "Théâtre Artisse", "adresse": "29 rue Ausone, 33000 Bordeaux", "precision": "TOUS CHÔMEURS ? — seul-en-scène de Thierry Bismuth"}, {"code": "NIC-0210-19", "ville": "Nice", "date": "2027-02-10", "jour": "Mercredi 10 février 2027", "heure": "19h30", "theatre": "Espace Magnan", "adresse": "31 rue Louis de Coppet, 06000 Nice", "precision": "TOUS CHÔMEURS ? — seul-en-scène de Thierry Bismuth"}];
+  function charger(arr){
+    LISTE=arr.filter(function(s){ return new Date(s.date+'T23:59:00')>=auj; });
+    LISTE.sort(function(a,b){ return (a.date+a.heure).localeCompare(b.date+b.heure); });
+    var villes=[]; LISTE.forEach(function(s){ if(villes.indexOf(s.ville)<0) villes.push(s.ville); });
+    VILLES=villes;
+    g('villes').innerHTML=villes.length?'<button type="button" data-v="" class="'+(VILLE?'':'on')+'">Toutes<small>'+LISTE.length+' soirées</small></button>'+villes.map(function(v){ var n=LISTE.filter(function(s){return s.ville===v;}).length; return '<button type="button" data-v="'+esc(v)+'" class="'+(VILLE===v?'on':'')+'">'+esc(v)+'<small>'+n+(n>1?' soirées':' soirée')+'</small></button>';}).join(''):'<span class="vide">Les prochaines dates arrivent bientôt.</span>';
+    tableau();
+  }
+  var VILLES=[], MOIS=['janv.','févr.','mars','avril','mai','juin','juil.','août','sept.','oct.','nov.','déc.'], JOURS=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
+  function tableau(){
+    var vs=VILLE?[VILLE]:VILLES;
+    g('tableau').innerHTML=vs.map(function(v){
+      return '<div class="cv"><h3>'+esc(v)+'</h3>'+LISTE.filter(function(s){return s.ville===v;}).map(function(s){
+        var p=SPEC[typeDe(s)], d=new Date(s.date+'T12:00:00');
+        return '<div class="sl" data-c="'+esc(s.code)+'"><div class="cal"><span class="j">'+JOURS[d.getDay()]+'</span><span class="n">'+d.getDate()+'</span><span class="m">'+MOIS[d.getMonth()]+' '+d.getFullYear()+'</span></div><div><div class="nom">'+esc(p.nom)+'</div><div class="inf">Lever de rideau <b>'+esc(s.heure)+'</b> · '+esc(s.theatre)+'</div><div class="voir">Découvrir et réserver &rarr;</div></div></div>';
+      }).join('')+'</div>';
+    }).join('');
+  }
+  charger(SECOURS);
+  fetch('https://onvousrappellera.fr/seances.json?t='+Date.now()).then(function(r){return r.json();}).then(function(j){ if(j.seances&&j.seances.length) charger(j.seances); }).catch(function(){});
+  g('villes').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return; VILLE=b.dataset.v||null;
+    [].forEach.call(g('villes').children,function(x){x.classList.toggle('on',x===b);});
+    tableau(); g('tableau').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  g('tableau').addEventListener('click',function(e){
+    var c=e.target.closest('.sl'); if(!c) return;
+    S=LISTE.filter(function(s){return s.code===c.dataset.c;})[0]; if(!S) return; window.JCC_S=S;
+    var p=SPEC[typeDe(S)];
+    g('pop-contenu').innerHTML=p.html; /* 21/12/2026 (Thierry) : pop-ups sans diaporama (TOUS CHÔMEURS ? et ON VOUS RAPPELLERA), la vidéo suffit */
+    var ARR={'REN-0119-2030':'Accueil du public 18h30 · présentations d\'entreprises 19h'}; /* 21/12/2026 (Thierry) */
+    g('pop-seance').innerHTML='<b>'+esc(p.nom)+' — '+esc(S.ville)+'</b><br>'+esc(S.jour)+' · lever de rideau '+esc(S.heure)+(ARR[S.code]?'<br>'+esc(ARR[S.code]):'')+'<br>'+esc(S.theatre)+' — '+esc(S.adresse);
+    g('pop-seance').hidden=false; g('f-cad').checked=false; g('f-cad').disabled=false; modeCad();
+    g('msg').className='msg'; g('btn').disabled=false; majR();
+    g('pop').classList.add('on'); g('pop').scrollTop=0; document.body.style.overflow='hidden';
+  });
+  function fermer(){ g('pop').classList.remove('on'); document.body.style.overflow=''; var v=g('pop').querySelector('video'); if(v) v.pause(); }
+  g('pop').querySelector('.fermer').addEventListener('click',fermer);
+  g('pop').addEventListener('click',function(e){ if(e.target===g('pop')) fermer(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') fermer(); });
+
+  function prixN(){ return Date.now()>=Date.parse('2026-12-18T23:00:00Z')?25:20; }
+  function tarif(){ return (document.querySelector('input[name=tarif]:checked')||{}).value||'partenaire'; }
+  function majT(){ var q=Math.max(1,parseInt(g('f-qty').value,10)||1); g('p-normal').textContent=prixN()+' €'; g('total').textContent='Total : '+(q*(tarif()==='reduit'?15:prixN()))+' €'; }
+  [].forEach.call(document.querySelectorAll('input[name=tarif]'),function(r){ r.addEventListener('change',function(){ g('z-statut').hidden=(tarif()!=='reduit'); majT(); }); });
+  g('f-qty').addEventListener('input',majT);
+  g('f-etiq').addEventListener('change',function(){ var v=this.value; g('z-ligne').hidden=(v==='Je viens juste voir la pièce');
+    var sc={'Je recrute un/une…':'Je souhaite monter sur scène 3 minutes pour présenter mon offre d\'emploi (gratuit, 10 créneaux par soirée)','Je cherche un poste de…':'Je souhaite monter sur scène une minute pour me présenter aux employeurs (gratuit, 10 créneaux par soirée)'}[v];
+    g('z-scene').hidden=!sc; g('z-scene').dataset.vu=sc?'1':''; g('f-scene').checked=false; if(sc) g('t-scene').textContent=sc; majR(); });
+  var JOB='Je cherche un poste de…', MSG_R='Le tarif réduit est réservé au badge « Je cherche un poste de… ».';
+  function majR(){ if(g('f-cad')&&g('f-cad').checked){ majT(); return; } var job=(g('f-etiq').value===JOB), r=document.querySelector('input[name=tarif][value=reduit]'), n=document.querySelector('input[name=tarif][value=partenaire]');
+    g('z-reduit').hidden=!job;
+    if(job){ r.checked=true; g('msg').className='msg'; }
+    else { if(r.checked) show('ko',MSG_R); else if(g('msg').textContent===MSG_R) g('msg').className='msg'; n.checked=true; }
+    g('z-statut').hidden=!(job&&r.checked); majT(); }
+  function show(k,t){ var m=g('msg'); m.className='msg '+k; m.innerHTML=t; }
+
+  g('btn').addEventListener('click',function(){
+    if(CAD()){ payerCadeau(); return; }
+    if(!S) return;
+    var d={seance:S.code, tarif:tarif(), qty:Math.max(1,parseInt(g('f-qty').value,10)||1), prenom:g('f-prenom').value.trim(), nom:g('f-nom').value.trim(), email:g('f-email').value.trim(), portable:g('f-tel').value.trim(), code:g('f-code').value.trim().toUpperCase(), statut:(tarif()==='reduit'?((document.querySelector('input[name=statut]:checked')||{}).value||'Demandeur d\'emploi'):''), source:'jobcomedyclub', etiquette:g('f-etiq').value+(g('f-scene').checked&&!g('z-scene').hidden?' · veut monter sur scène':''), etiquette_ligne:g('f-ligne').value.trim(), reco:(window.lireReco?(lireReco()||''):''), ext_pack:0, ext_reuje:0, ext_tjej:0};
+    if(!d.prenom||!d.nom){ show('ko','Merci d\'indiquer votre prénom et votre nom.'); return; }
+    if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(d.email)){ show('ko','Votre adresse email semble incorrecte.'); return; }
+    if(!d.portable){ show('ko','Merci d\'indiquer votre portable.'); return; }
+    if(!d.etiquette){ show('ko','Merci de choisir votre badge.'); return; }
+    if(d.tarif==='reduit'&&g('f-etiq').value!==JOB){ show('ko',MSG_R); return; }
+    g('btn').disabled=true; show('ok','Préparation du paiement sécurisé…');
+    /* Origine + étiquette tracées dans l'onglet « Origines réservations » (colonnes K et L) */
+    try{ fetch('https://thierryb.app.n8n.cloud/webhook/sheets-gateway',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'append',spreadsheetId:'1CqFrk0RgkO9xJuglSTPz3dgcd-tbU33VrYaM0lt_BJg',range:"'Origines réservations'!A:L",valueInputOption:'RAW',values:[[new Date().toLocaleString('fr-FR',{timeZone:'Europe/Paris'}),d.email.toLowerCase(),S.code,'jobcomedyclub','',new URLSearchParams(location.search).get('src')||'',location.pathname+location.search,document.referrer||'',d.reco,'',d.etiquette,d.etiquette_ligne]]})}).catch(function(){}); }catch(e){}
+    fetch('https://thierryb.app.n8n.cloud/webhook/billetterie-paiement',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)})
+      .then(function(r){return r.json();})
+      .then(function(r){ if(r&&r.ok&&r.url){ location.href=r.url; return; } if(r&&r.ok&&r.invite){ show('ok','<b>'+esc(r.message)+'</b>'); return; } show('ko',esc((r&&r.message)||'Le paiement n\'a pas pu être préparé.')+' Rien n\'a été débité. Appelez-nous au 06 10 70 30 90.'); g('btn').disabled=false; })
+      .catch(function(){ show('ko','Connexion impossible avec le service de paiement. Rien n\'a été débité. Réessayez dans un instant, ou appelez le 06 10 70 30 90.'); g('btn').disabled=false; });
+  });
+
+  /* 21/12/2026 (Thierry) : billet open à offrir — case « Je fais un cadeau » du module de réservation ; annonce en version Noël jusqu'au 24/12 inclus */
+  var NOEL=Date.now()<Date.parse('2026-12-24T23:00:00Z');
+  if(NOEL) g('offrir').classList.add('noel');
+  function CAD(){ return g('f-cad').checked; }
+  function modeCad(){ var c=CAD();
+    g('z-cad').hidden=!c; g('z-badge').hidden=c; g('z-ligne').hidden=c||(g('f-etiq').value==='Je viens juste voir la pièce'); g('z-scene').hidden=c||g('z-scene').dataset.vu!=='1'; g('z-code').hidden=c;
+    g('r-titre').textContent=c?'Vos billets open':'Réservez vos places';
+    g('t-reduit').innerHTML=c?'Tarif demandeur d\'emploi <small>(il ou elle cherche un job)</small>':'Tarif réduit <small>(demandeurs d\'emploi et étudiants, justificatif à l\'entrée)</small>';
+    g('l-qty').textContent=c?'Nombre de billets':'Nombre de places';
+    g('btn').innerHTML=c?'Offrir et payer en ligne &rarr;':'Réserver et payer en ligne &rarr;';
+    g('msg').className='msg';
+    if(c){ g('z-reduit').hidden=false; g('z-statut').hidden=true; document.querySelector('input[name=tarif][value=reduit]').checked=true; majT(); } else majR(); }
+  g('f-cad').addEventListener('change',modeCad);
+  g('o-go').addEventListener('click',function(){
+    S=null;
+    g('pop-contenu').innerHTML='<h3 class="ovr">'+(NOEL?'🎄 Offrez un billet open pour Noël':'🎁 Offrez un billet open')+'</h3><p><b>JOB COMEDY CLUB</b> — la soirée emploi au théâtre : ON VOUS RAPPELLERA et TOUS CHÔMEURS ?, dans toutes nos villes.</p>';
+    g('pop-seance').hidden=true; g('f-cad').checked=true; g('f-cad').disabled=true; modeCad(); g('btn').disabled=false;
+    g('pop').classList.add('on'); g('pop').scrollTop=0; document.body.style.overflow='hidden';
+  });
+  function payerCadeau(){
+    var d={action:'cadeau', source:'jobcomedyclub', occasion:'noel', tarif:tarif(), qty:Math.min(10,Math.max(1,parseInt(g('f-qty').value,10)||1)), prenom:g('f-prenom').value.trim(), nom:g('f-nom').value.trim(), email:g('f-email').value.trim(), portable:g('f-tel').value.trim(), pour:g('f-pour').value.trim(), de:g('f-prenom').value.trim()};
+    if(!d.prenom||!d.nom){ show('ko','Merci d\'indiquer votre prénom et votre nom.'); return; }
+    if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(d.email)){ show('ko','Votre adresse email semble incorrecte.'); return; }
+    if(!d.portable){ show('ko','Merci d\'indiquer votre portable.'); return; }
+    g('btn').disabled=true; show('ok','Préparation du paiement sécurisé…');
+    fetch('https://thierryb.app.n8n.cloud/webhook/billetterie-paiement',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)})
+      .then(function(r){return r.json();})
+      .then(function(r){ if(r&&r.ok&&r.url){ location.href=r.url; return; } show('ko',esc((r&&r.message)||'Le paiement n\'a pas pu être préparé.')+' Rien n\'a été débité.'); g('btn').disabled=false; })
+      .catch(function(){ show('ko','Connexion impossible avec le service de paiement. Rien n\'a été débité. Réessayez dans un instant, ou appelez le 06 10 70 30 90.'); g('btn').disabled=false; });
+  }
+  /* Code reçu par QR (billet open) : prérempli dans le formulaire de réservation */
+  (function(){ var q=new URLSearchParams(location.search), c=q.get('code'); if(!c) return; g('f-code').value=c.toUpperCase(); var d=document.querySelector('details.code'); if(d) d.open=true;
+    /* 18/12/2026 (Thierry) : billet open pris au tarif demandeur d'emploi → étiquette « Je cherche un poste de… » cochée par défaut */
+    if(q.get('job')==='1'){ var e=g('f-etiq'); e.value=JOB; e.dispatchEvent(new Event('change')); } })();
+  /* Avis spectateurs (onglet « Avis spectateurs », mêmes règles que onvousrappellera.fr : dès 3 avis, seuls 4 et 5 défilent ; lu à l'ouverture, cache 1 h) */
+  (function(){ var CLE='jcc-avis-v1';
+    function aff(rows){ var der={}; (rows||[]).forEach(function(r,i){ r=r||[]; var n=parseInt(r[4],10); if(!(n>=1&&n<=5)) return; der[r[6]||('l'+i)]={pc:r[1]||'',v:r[2]||'',p:r[3]||'',n:n,t:String(r[5]||'').trim()}; });
+      var L=Object.keys(der).map(function(k){return der[k];}); if(L.length<3) return;
+      var moy=L.reduce(function(a,b){return a+b.n;},0)/L.length, T=L.filter(function(a){return a.n>=4&&a.t.length>=3;}).reverse();
+      g('avj-m').textContent=moy.toFixed(1).replace('.',','); g('avj-n').textContent='Note moyenne donnée par '+L.length+' spectateurs';
+      if(T.length) avDiapo(g('avj-q'),T,function(a){ return '<span class="e">'+(a.n===5?'★★★★★':'★★★★')+'</span><br>« '+esc(a.t)+' »<div class="a"><b>'+esc(a.p)+'</b> · '+esc(a.v)+(a.pc?' · '+esc(a.pc):'')+'</div>'; }); g('avis-jcc').hidden=false; }
+    try{ var c=JSON.parse(localStorage.getItem(CLE)||'null'); if(c&&Date.now()-c.t<3600000){ aff(c.r); return; } }catch(e){}
+    fetch('https://thierryb.app.n8n.cloud/webhook/sheets-gateway',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'read',spreadsheetId:'1CqFrk0RgkO9xJuglSTPz3dgcd-tbU33VrYaM0lt_BJg',range:"'Avis spectateurs'!A2:H3000"})})
+      .then(function(r){return r.json();}).then(function(j){ var r=(j&&j.values)||[]; try{localStorage.setItem(CLE,JSON.stringify({t:Date.now(),r:r}));}catch(e){} aff(r); }).catch(function(){});
+  })();
+  try{ g('prix-tete').textContent=prixN()+' €'; }catch(e){}
+})();
+
+</script>
+<script id="reco-origine">
+/* 21/12/2026 (Thierry) : « J'ai entendu parler de la soirée par », facultatif, rien de coché d'avance — ses actions ; séance ON VOUS RAPPELLERA : + comédiens de la troupe ; TOUS CHÔMEURS ? : actions seulement ; pas de choix Presse */
+(function(){
+ function g(i){return document.getElementById(i);}
+ var sel=g('f-reco'), autre=g('f-reco-autre'); if(!sel) return;
+ var ACTIONS=["J'ai reçu un mail","Une association ou un réseau dont je fais partie","LinkedIn, Instagram, Internet…","Un spectateur m'en a parlé","Réseau personnel de Thierry Bismuth"];
+ var PARIS={"Engagement": ["Arthur Pichon", "Bruno Rodet", "Thomas Delaporte", "Pauline de Leusse", "Fritz Sönnichsen"], "Honnêteté": ["Clémentine Teixeira", "Mélanie Cauvé", "Anne Dupuy", "Caroline de Laquintane", "Fanny Cony", "Clarence Pernot", "Nathalie Codani"], "Esprit d'équipe": ["Daniel Vandeberg"]};
+ var SANS={"Bordeaux":1,"Toulouse":1}, PETITS=['de','du','des','la','le','d'];
+ function propre(n){ return String(n||'').trim().split(/\s+/).map(function(w,i){ var l=w.toLowerCase(); if(i>0&&PETITS.indexOf(l)>=0) return l; if(w===w.toUpperCase()||w===l) return l.split('-').map(function(x){return x.charAt(0).toUpperCase()+x.slice(1);}).join('-'); return w; }).join(' '); }
+ function esc(x){ return String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+ var COM=null; fetch('https://thierrybismuth.com/ovr-comediens.json?x='+Date.now()).then(function(r){return r.json();}).then(function(d){COM=(d&&d.comediens)||[];maj();}).catch(function(){COM=[];maj();});
+ var cle=null;
+ function maj(){ var s=window.JCC_S, ovr=!!s && !/CH[ÔO]MEURS/i.test(String(s.precision||'')) && !/TOUS/.test(String(s.spectacle||''));
+  var k=(s?s.code||s.c:'')+'|'+ovr+'|'+(COM?COM.length:'-'); if(k===cle) return; cle=k;
+  var noms=[];
+  if(ovr){ var v=s.ville||'', tr=s.troupe||'';
+   if(v==='Paris'){ if(PARIS[tr]) noms=PARIS[tr].slice(); else Object.keys(PARIS).forEach(function(t){noms=noms.concat(PARIS[t]);}); }
+   else if(COM&&!SANS[v]) COM.forEach(function(c){ if(c.v===v) noms.push(propre(c.n)); }); }
+  var vu={}; noms=noms.filter(function(n){var z=n.toLowerCase(); if(vu[z]) return false; vu[z]=1; return true;}).sort(function(a,b){return a.localeCompare(b,'fr');});
+  var avant=sel.value;
+  sel.innerHTML='<option value="">— Choisissez (facultatif) —</option>'+ACTIONS.map(function(a){return '<option>'+esc(a)+'</option>';}).join('')+(noms.length?'<optgroup label="Un comédien de la troupe">'+noms.map(function(n){return '<option>'+esc(n)+'</option>';}).join('')+'</optgroup>':'')+'<option value="__autre">Autre (précisez)</option>';
+  if(avant&&[].some.call(sel.options,function(o){return o.value===avant;})) sel.value=avant;
+  autre.style.display=sel.value==='__autre'?'':'none'; }
+ sel.addEventListener('change',function(){ autre.style.display=sel.value==='__autre'?'':'none'; if(sel.value==='__autre') autre.focus(); });
+ document.addEventListener('change',function(){ setTimeout(maj,20); }); document.addEventListener('click',function(){ setTimeout(maj,60); });
+ maj();
+ /* null = pas choisi (bloque l'envoi) */
+ window.lireReco=function(){ var v=sel.value; if(!v) return null; if(v==='__autre'){ var a=autre.value.trim(); return a?('Autre : '+a):'Autre'; } return v; };
+})();
+</script>
+</body>
+</html>
