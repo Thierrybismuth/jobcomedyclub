@@ -142,7 +142,8 @@
   var SITE='https://onvousrappellera.fr';
   if(DEMO>=1 && DEMO<=5){
     /* MODE TEST : aucun envoi, aucun code créé — on montre la page de remerciement et le mail pour une note donnée */
-    P={p:'Claire',n:'Dupont',c:'DUPON42',v:'Paris',m:'',s:'PAR-1209-19',sp:'OVR'}; H='demo';
+    P={p:'Claire',n:'Dupont',c:'JCCDUPON42',v:'Paris',m:'',s:'PAR-0125-19',sp:'TC'}; TC=true; SPEC='TOUS CHÔMEURS ?'; H='demo';
+    g('affiche').src='https://onvousrappellera.fr/images/tous-chomeurs-affiche-2036.jpg';
     setTimeout(function(){ merci(false,DEMO); g('apercu-mail').innerHTML=corpsCode(DEMO); g('apercu').classList.remove('hidden'); },0);
     return;
   }
@@ -191,8 +192,24 @@
       +'<br><br>1 place pour '+(TC?L_TC:L_OVR)+' à '+esc(P.v)+', à la date de son choix (dans la limite des places disponibles).'
       +'<br><br>Et si vous venez voir '+(TC?L_OVR:'mon autre spectacle, '+L_TC)+', saisissez ce même code en réservant : un cadeau surprise vous sera réservé à l\'entrée.';
   }
+  /* 22/12/2026 (Thierry) : CODE DE PARRAINAGE (codes JCC…, séances de 2027) — plus de place gratuite : une surprise pour la personne qui vient avec le code (lui ou son réseau),
+     pack souvenir ou livre de son choix ; un seul usage ; toutes villes, tous spectacles. Le code est déjà enregistré par le robot (avis_auto.py). Les anciens codes gardent leurs règles. */
+  function parrain(){ return /^JCC/.test(P.c||''); }
+  function lienPar(){ return 'https://jobcomedyclub.com/?code='+P.c+'#planning'; }
+  function photosSurprise(){ return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:480px;margin:10px auto"><tr>'
+    +[['pack-souvenir.jpg','Le pack souvenir'],['livre-recruter.jpg','Le livre Recruter est un jeu d\'enfant'],['livre-trouver-un-job.jpg','Le livre Trouver un job est un jeu d\'enfant']].map(function(x){ return '<td width="33%" valign="top" style="padding:0 4px"><img src="https://jobcomedyclub.com/images/surprise/'+x[0]+'" alt="'+x[1]+'" width="150" style="width:100%;height:auto;display:block;border:0"></td>'; }).join('')+'</tr></table>'; }
+  function texteParrain(){ return 'Utilisez-le pour réserver votre place au prochain <a href="'+lienPar()+'" style="color:#d8281f;font-weight:bold">JOB COMEDY CLUB</a>, ou donnez-le à quelqu\'un de votre réseau. À l\'entrée, une surprise attend la personne qui viendra avec : <b>le pack souvenir de la soirée ou le livre de son choix</b>. Un seul usage par code.'; }
+  function motNote(note){ return (note>=1&&note<=3)?'Merci d\'avoir néanmoins pris le temps de donner votre avis : c\'est comme ça qu\'on progresse. Croyez bien que chaque avis est lu, et qu\'on en parle entre nous pour essayer de proposer au spectateur suivant une expérience encore meilleure.':''; }
   function merci(mailOk,note){
     g('form').classList.add('hidden');
+    if(parrain()){
+      g('m-prenom').textContent=P.p||''; g('m-code').textContent=P.c;
+      g('m-promis').textContent='Voici votre code de parrainage :';
+      g('m-offre').innerHTML=(motNote(note)?motNote(note)+'<br><br>':'')+texteParrain()+photosSurprise();
+      g('m-mail').textContent=(P.m && mailOk)?('Je vous l\'envoie aussi par mail, à '+P.m+'.'):'Notez-le bien, ou faites une capture d\'écran.';
+      g('m-valable').innerHTML='Valable jusqu\'au 31 décembre 2027, à saisir au moment de réserver sur <a href="'+lienPar()+'">jobcomedyclub.com</a>.';
+      g('merci').classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'}); return;
+    }
     /* 11/12/2026 18h28 (Thierry) : note de 1 à 3 = même avantage que tout le monde (place à offrir pour le même spectacle + cadeau sur l'autre), avec un petit mot */
     if(note>=1 && note<=3){
       g('m-promis').classList.add('hidden');
@@ -224,6 +241,15 @@
   }
 
   function corpsCode(note){
+    if(parrain()) return '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#161616">'
+      +'<p>Bonjour'+(P.p?' '+esc(P.p):'')+',</p>'
+      +'<p>Merci d\'avoir pris une minute pour donner votre avis sur '+(TC?L_TC:L_OVR)+'.</p>'
+      +(motNote(note)?'<p>'+motNote(note)+'</p>':'')
+      +'<p>Voici votre code de parrainage : <b style="font-size:18px;letter-spacing:2px">'+esc(P.c)+'</b></p>'
+      +'<p>'+texteParrain()+'</p>'+photosSurprise()
+      +'<p>Pour réserver, ce lien intègre déjà le code : <a href="'+lienPar()+'">jobcomedyclub.com/?code='+esc(P.c)+'</a>. Valable jusqu\'au 31 décembre 2027.</p>'
+      +'<p>Encore merci, et à bientôt !</p>'
+      +'<p>'+SIG+'</p></div>';
     if(note>=4 && !TC){
       var L=liens(note), A='style="color:#d8281f;font-weight:bold"';
       return '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#161616">'
@@ -303,10 +329,10 @@
     var LIB={'TLS-1203':'Toulouse 2 décembre (Le 9)','PAR-1209-19':'Paris 9 décembre (Théâtre Clavel)','REN-1209-20':'Rennes 9 décembre (La Comédie de Rennes)','BOR-1210-2030':'Bordeaux 10 décembre (Théâtre Artisse)'};
     var f={ fait:{},
       /* le code n'est créé qu'une fois l'avis donné : 1 place, ligne de l'onglet « Billets cadeaux » lue par la billetterie */
-      ligneCode:[horo,P.c,'1',P.p||'',(P.n||'').toUpperCase(),P.m||'','','0',(TC?'Merci pour l\'avis — spectateur TOUS CHÔMEURS ? '+(LIB[P.s]||P.v)+' — 1 place TOUS CHÔMEURS ? (pour revenir ou à offrir), pas valable pour ON VOUS RAPPELLERA':'Merci pour l\'avis — spectateur OVR '+(LIB[P.s]||P.v)+' — 1 place ON VOUS RAPPELLERA (pour revenir ou à offrir), pas valable pour TOUS CHÔMEURS ?')],
+      ligneCode:parrain()?null:[horo,P.c,'1',P.p||'',(P.n||'').toUpperCase(),P.m||'','','0',(TC?'Merci pour l\'avis — spectateur TOUS CHÔMEURS ? '+(LIB[P.s]||P.v)+' — 1 place TOUS CHÔMEURS ? (pour revenir ou à offrir), pas valable pour ON VOUS RAPPELLERA':'Merci pour l\'avis — spectateur OVR '+(LIB[P.s]||P.v)+' — 1 place ON VOUS RAPPELLERA (pour revenir ou à offrir), pas valable pour TOUS CHÔMEURS ?')],
       ligne:[horo,SPEC,P.v,pseudo,String(note),aime,H,P.s,((P.p||'')+' '+(P.n||'')).trim(),P.m||'',P.c,P.m?'envoyé':'pas d\'adresse',amel],
-      ligneRH:(note>=4&&!TC)?[horo,P.c+'RH','1',P.p||'',(P.n||'').toUpperCase(),P.m||'','','0','Recommandation entreprise — spectateur OVR '+(LIB[P.s]||P.v)+' ('+note+'/5) — 1 place pour son patron, sa DRH ou une relation']:null,
-      sujet:(note>=4&&!TC)?'Merci pour votre avis — une place à offrir':(note<=3?'Merci pour votre avis — un code à offrir':''),
+      ligneRH:(note>=4&&!TC&&!parrain())?[horo,P.c+'RH','1',P.p||'',(P.n||'').toUpperCase(),P.m||'','','0','Recommandation entreprise — spectateur OVR '+(LIB[P.s]||P.v)+' ('+note+'/5) — 1 place pour son patron, sa DRH ou une relation']:null,
+      sujet:parrain()?'Merci pour votre avis — votre code de parrainage':(note>=4&&!TC)?'Merci pour votre avis — une place à offrir':(note<=3?'Merci pour votre avis — un code à offrir':''),
       mail:P.m||'', corps:corpsCode(note) };
     ecrireFile(f);   /* l'avis est sauvegardé sur le téléphone AVANT tout envoi */
     lsSet('ovr-avis-'+H,'1'); lsSet('ovr-avis-note-'+H,String(note));
