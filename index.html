@@ -270,7 +270,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
         <p class="cad-info">Billet open : il ou elle pourra l'utiliser à n'importe quelle représentation, dans toutes nos villes, sur toutes nos dates 2027. Vous pourrez télécharger un petit document à mettre sous enveloppe et à lui offrir, et un mail à lui transmettre.</p>
         <div class="field"><label for="f-pour">Pour (facultatif)</label><input id="f-pour" maxlength="40" placeholder="Son prénom"></div>
       </div>
-      <p class="total" id="total">Total : 20 €</p>
+      <p class="total" id="total">Total : 25 €</p>
       <button class="go" id="btn" type="button">Réserver et payer en ligne &rarr;</button>
       <div class="msg" id="msg"></div>
     </div>
@@ -355,7 +355,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   g('pop').addEventListener('click',function(e){ if(e.target===g('pop')) fermer(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') fermer(); });
 
-  function prixN(){ return Date.now()>=Date.parse('2026-12-18T23:00:00Z')?25:20; }
+  function prixN(){ return 25; }
   function tarif(){ return (document.querySelector('input[name=tarif]:checked')||{}).value||'partenaire'; }
   function majT(){ var q=Math.max(1,parseInt(g('f-qty').value,10)||1); g('p-normal').textContent=prixN()+' €'; g('total').textContent='Total : '+(q*(tarif()==='reduit'?15:prixN()))+' €'; }
   [].forEach.call(document.querySelectorAll('input[name=tarif]'),function(r){ r.addEventListener('change',function(){ g('z-statut').hidden=(tarif()!=='reduit'); majT(); }); });
