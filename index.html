@@ -172,7 +172,7 @@ footer{margin-top:30px;padding:24px 18px 34px;border-top:1px solid #e5e5e5;text-
   </div>
   <ul class="prog">
     <li><span class="h">1</span><div><span class="t">Accueil</span><p>On vous remet votre badge : chacun sait tout de suite à qui parler.</p></div></li>
-    <li><span class="h">2</span><div><span class="t">Montez sur scène, avant le spectacle</span>
+    <li><span class="h">2</span><div><span class="t">Montez sur scène, 1 heure avant le spectacle</span>
       <p>Vous recrutez ? 3 minutes pour présenter vos offres d'emploi à toute la salle, interviewé sur scène.</p>
       <p>Vous cherchez un emploi ? Une minute pour vous présenter aux employeurs présents. Pensez à apporter quelques CV.</p></div></li>
     <li><span class="h">3</span><div><span class="t">Le spectacle</span><p>Un spectacle qui parle d'entreprise, de recrutement, de management et/ou d'entrepreneuriat, écrit par un professionnel du recrutement. Vous allez rire, et il va vous faire réfléchir.</p></div></li>
@@ -344,8 +344,8 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
     S=LISTE.filter(function(s){return s.code===c.dataset.c;})[0]; if(!S) return; window.JCC_S=S;
     var p=SPEC[typeDe(S)];
     g('pop-contenu').innerHTML=p.html; /* 21/12/2026 (Thierry) : pop-ups sans diaporama (TOUS CHÔMEURS ? et ON VOUS RAPPELLERA), la vidéo suffit */
-    var ARR={'REN-0119-2030':'Accueil du public 18h30 · présentations d\'entreprises 19h'}; /* 21/12/2026 (Thierry) */
-    g('pop-seance').innerHTML='<b>'+esc(p.nom)+' — '+esc(S.ville)+'</b><br>'+esc(S.jour)+' · lever de rideau '+esc(S.heure)+(ARR[S.code]?'<br>'+esc(ARR[S.code]):'')+'<br>'+esc(S.theatre)+' — '+esc(S.adresse);
+    var mh=/^(\d+)h(.*)$/.exec(S.heure||''), HS=mh?(mh[1]-1)+'h'+mh[2]:''; /* 22/12/2026 (Thierry) : passages sur scène 1 heure avant le lever de rideau, à chaque séance */
+    g('pop-seance').innerHTML='<b>'+esc(p.nom)+' — '+esc(S.ville)+'</b><br>'+esc(S.jour)+' · lever de rideau '+esc(S.heure)+(HS?'<br>passages sur scène à partir de '+esc(HS):'')+'<br>'+esc(S.theatre)+' — '+esc(S.adresse);
     g('pop-seance').hidden=false; g('f-cad').checked=false; g('f-cad').disabled=false; modeCad();
     g('msg').className='msg'; g('btn').disabled=false; majR();
     g('pop').classList.add('on'); g('pop').scrollTop=0; document.body.style.overflow='hidden';
