@@ -257,7 +257,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
       </div>
       <div class="field" id="z-statut" hidden><label>Vous êtes</label><label class="chk"><input type="radio" name="statut" value="Demandeur d'emploi" checked> Demandeur d'emploi</label><label class="chk"><input type="radio" name="statut" value="Étudiant"> Étudiant</label></div>
       <div class="field"><label for="f-qty" id="l-qty">Nombre de places</label><input id="f-qty" type="number" min="1" value="1" inputmode="numeric"></div>
-      <details class="code" id="z-code"><summary>J'ai un code</summary><input id="f-code" autocomplete="off" placeholder="Votre code"></details>
+      <details class="code" id="z-code"><summary>J'ai un code</summary><input id="f-code" autocomplete="off" placeholder="Votre code"><p id="t-code" hidden style="margin:6px 0 0;color:var(--muted)">C'est l'avantage de votre code qui s'applique, à la place du livre offert aux 30 premières places.</p></details>
       <div class="grid">
         <div class="field"><label for="f-prenom">Prénom</label><input id="f-prenom" autocomplete="given-name"></div>
         <div class="field"><label for="f-nom">Nom</label><input id="f-nom" autocomplete="family-name"></div>
@@ -419,8 +419,11 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
       .then(function(r){ if(r&&r.ok&&r.url){ location.href=r.url; return; } show('ko',esc((r&&r.message)||'Le paiement n\'a pas pu être préparé.')+' Rien n\'a été débité.'); g('btn').disabled=false; })
       .catch(function(){ show('ko','Connexion impossible avec le service de paiement. Rien n\'a été débité. Réessayez dans un instant, ou appelez le 06 10 70 30 90.'); g('btn').disabled=false; });
   }
+  /* 23/12/2026 (Thierry) : code non cumulable avec l'early bird, le code est prioritaire — message court, seulement quand un code est saisi */
+  function majCode(){ g('t-code').hidden=!g('f-code').value.trim(); }
+  g('f-code').addEventListener('input',majCode);
   /* Code reçu par QR (billet open) : prérempli dans le formulaire de réservation */
-  (function(){ var q=new URLSearchParams(location.search), c=q.get('code'); if(!c) return; g('f-code').value=c.toUpperCase(); var d=document.querySelector('details.code'); if(d) d.open=true;
+  (function(){ var q=new URLSearchParams(location.search), c=q.get('code'); if(!c) return; g('f-code').value=c.toUpperCase(); majCode(); var d=document.querySelector('details.code'); if(d) d.open=true;
     /* 18/12/2026 (Thierry) : billet open pris au tarif demandeur d'emploi → étiquette « Je cherche un poste de… » cochée par défaut */
     if(q.get('job')==='1'){ var e=g('f-etiq'); e.value=JOB; e.dispatchEvent(new Event('change')); } })();
   /* Avis spectateurs (onglet « Avis spectateurs », mêmes règles que onvousrappellera.fr : dès 3 avis, seuls 4 et 5 défilent ; lu à l'ouverture, cache 1 h) */
