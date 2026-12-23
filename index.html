@@ -255,7 +255,6 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
         <label class="tarif"><input type="radio" name="tarif" value="partenaire" checked> <span class="prix" id="p-normal">25 €</span> Tarif normal</label>
         <label class="tarif" id="z-reduit" hidden><input type="radio" name="tarif" value="reduit"> <span class="prix">15 €</span> <span id="t-reduit">Tarif réduit <small>(demandeurs d'emploi et étudiants, justificatif à l'entrée)</small></span></label>
       </div>
-      <div class="field" id="z-statut" hidden><label>Vous êtes</label><label class="chk"><input type="radio" name="statut" value="Demandeur d'emploi" checked> Demandeur d'emploi</label><label class="chk"><input type="radio" name="statut" value="Étudiant"> Étudiant</label></div>
       <div class="field"><label for="f-qty" id="l-qty">Nombre de places</label><input id="f-qty" type="number" min="1" value="1" inputmode="numeric"></div>
       <details class="code" id="z-code"><summary>J'ai un code</summary><input id="f-code" autocomplete="off" placeholder="Votre code"><p id="t-code" hidden style="margin:6px 0 0;color:var(--muted)">C'est l'avantage de votre code qui s'applique, à la place du livre offert aux 30 premières places.</p></details>
       <div class="grid">
@@ -358,7 +357,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   function prixN(){ return 25; }
   function tarif(){ return (document.querySelector('input[name=tarif]:checked')||{}).value||'partenaire'; }
   function majT(){ var q=Math.max(1,parseInt(g('f-qty').value,10)||1); g('p-normal').textContent=prixN()+' €'; g('total').textContent='Total : '+(q*(tarif()==='reduit'?15:prixN()))+' €'; }
-  [].forEach.call(document.querySelectorAll('input[name=tarif]'),function(r){ r.addEventListener('change',function(){ g('z-statut').hidden=(tarif()!=='reduit'); majT(); }); });
+  [].forEach.call(document.querySelectorAll('input[name=tarif]'),function(r){ r.addEventListener('change',function(){ majT(); }); });
   g('f-qty').addEventListener('input',majT);
   g('f-etiq').addEventListener('change',function(){ var v=this.value; g('z-ligne').hidden=(v==='Je viens juste voir la pièce');
     var sc={'Je recrute un/une…':'Je souhaite monter sur scène 3 minutes pour présenter mon offre d\'emploi (gratuit, 10 créneaux par soirée)','Je cherche un poste de…':'Je souhaite monter sur scène une minute pour me présenter aux employeurs (gratuit, 10 créneaux par soirée)'}[v];
@@ -368,13 +367,13 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
     g('z-reduit').hidden=!job;
     if(job){ r.checked=true; g('msg').className='msg'; }
     else { if(r.checked) show('ko',MSG_R); else if(g('msg').textContent===MSG_R) g('msg').className='msg'; n.checked=true; }
-    g('z-statut').hidden=!(job&&r.checked); majT(); }
+    majT(); }
   function show(k,t){ var m=g('msg'); m.className='msg '+k; m.innerHTML=t; }
 
   g('btn').addEventListener('click',function(){
     if(CAD()){ payerCadeau(); return; }
     if(!S) return;
-    var d={seance:S.code, tarif:tarif(), qty:Math.max(1,parseInt(g('f-qty').value,10)||1), prenom:g('f-prenom').value.trim(), nom:g('f-nom').value.trim(), email:g('f-email').value.trim(), portable:g('f-tel').value.trim(), code:g('f-code').value.trim().toUpperCase(), statut:(tarif()==='reduit'?((document.querySelector('input[name=statut]:checked')||{}).value||'Demandeur d\'emploi'):''), source:'jobcomedyclub', etiquette:g('f-etiq').value+(g('f-scene').checked&&!g('z-scene').hidden?' · veut monter sur scène':''), etiquette_ligne:g('f-ligne').value.trim(), reco:(window.lireReco?(lireReco()||''):''), ext_pack:0, ext_reuje:0, ext_tjej:0};
+    var d={seance:S.code, tarif:tarif(), qty:Math.max(1,parseInt(g('f-qty').value,10)||1), prenom:g('f-prenom').value.trim(), nom:g('f-nom').value.trim(), email:g('f-email').value.trim(), portable:g('f-tel').value.trim(), code:g('f-code').value.trim().toUpperCase(), statut:(tarif()==='reduit'?'Demandeur d\'emploi'/* valeur exigée par le robot de paiement */:''), source:'jobcomedyclub', etiquette:g('f-etiq').value+(g('f-scene').checked&&!g('z-scene').hidden?' · veut monter sur scène':''), etiquette_ligne:g('f-ligne').value.trim(), reco:(window.lireReco?(lireReco()||''):''), ext_pack:0, ext_reuje:0, ext_tjej:0};
     if(!d.prenom||!d.nom){ show('ko','Merci d\'indiquer votre prénom et votre nom.'); return; }
     if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(d.email)){ show('ko','Votre adresse email semble incorrecte.'); return; }
     if(!d.portable){ show('ko','Merci d\'indiquer votre portable.'); return; }
@@ -400,7 +399,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
     g('l-qty').textContent=c?'Nombre de billets':'Nombre de places';
     g('btn').innerHTML=c?'Offrir et payer en ligne &rarr;':'Réserver et payer en ligne &rarr;';
     g('msg').className='msg';
-    if(c){ g('z-reduit').hidden=false; g('z-statut').hidden=true; document.querySelector('input[name=tarif][value=reduit]').checked=true; majT(); } else majR(); }
+    if(c){ g('z-reduit').hidden=false; document.querySelector('input[name=tarif][value=reduit]').checked=true; majT(); } else majR(); }
   g('f-cad').addEventListener('change',modeCad);
   g('o-go').addEventListener('click',function(){
     S=null;
