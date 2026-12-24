@@ -344,7 +344,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
     var p=SPEC[typeDe(S)];
     g('pop-contenu').innerHTML=p.html; /* 21/12/2026 (Thierry) : pop-ups sans diaporama (TOUS CHÔMEURS ? et ON VOUS RAPPELLERA), la vidéo suffit */
     var mh=/^(\d+)h(.*)$/.exec(S.heure||''), HS=mh?(mh[1]-1)+'h'+mh[2]:''; /* 22/12/2026 (Thierry) : passages sur scène 1 heure avant le lever de rideau, à chaque séance */
-    g('pop-seance').innerHTML='<b>'+esc(p.nom)+' — '+esc(S.ville)+'</b><br>'+esc(S.jour)+' · lever de rideau '+esc(S.heure)+(HS?'<br>passages sur scène à partir de '+esc(HS):'')+'<br>'+esc(S.theatre)+' — '+esc(S.adresse);
+    g('pop-seance').innerHTML='<b>'+esc(p.nom)+' — '+esc(S.ville)+'</b><br>'+esc(S.jour)+' · lever de rideau '+esc(S.heure)+(S.code==='TLS-0121-2030'?'<br>dès 19h, prenez un verre ou dînez sur place, à la carte (pendant les passages sur scène)':'')/* 24/12/2026 (Thierry) : Toulouse, dîner dès 19h */+(HS?'<br>passages sur scène à partir de '+esc(HS):'')+'<br>'+esc(S.theatre)+' — '+esc(S.adresse);
     g('pop-seance').hidden=false; g('f-cad').checked=false; g('f-cad').disabled=false; modeCad();
     g('msg').className='msg'; g('btn').disabled=false; majR();
     g('pop').classList.add('on'); g('pop').scrollTop=0; document.body.style.overflow='hidden';
@@ -419,7 +419,8 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
       .catch(function(){ show('ko','Connexion impossible avec le service de paiement. Rien n\'a été débité. Réessayez dans un instant, ou appelez le 06 10 70 30 90.'); g('btn').disabled=false; });
   }
   /* 23/12/2026 (Thierry) : code non cumulable avec l'early bird, le code est prioritaire — message court, seulement quand un code est saisi */
-  function majCode(){ g('t-code').hidden=!g('f-code').value.trim(); }
+  var MSG_CODE=g('t-code').textContent;
+  function majCode(){ var c=g('f-code').value.toUpperCase().replace(/[^A-Z0-9]/g,''); g('t-code').hidden=!c; g('t-code').textContent=/^ANDRH/.test(c)?'Avec votre code ANDRH, vous êtes placé en Carré Or avec les membres de votre ANDRH, et le livre « Recruter est un jeu d\'enfant » vous est remis à l\'entrée.':MSG_CODE; } /* 24/12/2026 (Thierry) : partenariat ANDRH */
   g('f-code').addEventListener('input',majCode);
   /* Code reçu par QR (billet open) : prérempli dans le formulaire de réservation */
   (function(){ var q=new URLSearchParams(location.search), c=q.get('code'); if(!c) return; g('f-code').value=c.toUpperCase(); majCode(); var d=document.querySelector('details.code'); if(d) d.open=true;
