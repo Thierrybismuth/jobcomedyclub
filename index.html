@@ -74,6 +74,17 @@ h2{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(28px,6vw,40px
 .sl .voir{color:var(--rouge);font-weight:800;font-size:.95rem;margin-top:3px}
 .tout{list-style:none;border-top:2px solid var(--noir);margin-bottom:26px}.tout li{padding:10px 0;border-bottom:1px solid #ddd;cursor:pointer}.tout li span{color:var(--muted);font-size:.92rem}.tout li:hover b{color:var(--rouge)}
 .vide{color:var(--muted)}
+/* 25/12/2026 (Thierry) : early bird = Carré Or pour toute réservation faite au moins 15 jours avant */
+.tot{border:3px solid var(--rouge);border-radius:10px;background:#fffbea;padding:18px 18px 16px;margin:26px 0 6px}
+.tot h2{font-size:clamp(24px,6vw,34px);margin:0 0 8px;color:var(--rouge)}
+.tot>p{font-size:1.05rem;margin:0 0 12px}
+.tot ol{list-style:none;counter-reset:a}
+.tot li{counter-increment:a;display:grid;grid-template-columns:2.1em 1fr;gap:12px;align-items:start;padding:11px 0;border-top:1px solid #ecdca0;line-height:1.4}
+.tot li:before{content:counter(a);font-family:'Oswald',sans-serif;font-weight:700;font-size:1.25rem;line-height:2.1rem;width:2.1rem;height:2.1rem;text-align:center;border-radius:50%;background:var(--jaune);color:var(--noir)}
+.tot li b{font-size:1.08rem}
+.tot .cta{margin-top:12px}
+.boite .tot{margin:16px 0;padding:14px 14px 8px}.boite .tot h5{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.25rem;line-height:1.2;margin:0 0 6px;color:var(--rouge)}.boite .tot>p{font-size:1rem;margin:0 0 8px}.boite .tot li{padding:8px 0}
+.sl .orj{display:inline-block;background:var(--jaune);color:var(--noir);font-weight:800;font-size:.85rem;border-radius:4px;padding:2px 8px;margin-top:5px}
 /* Pop-up */
 #pop{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;z-index:20;overflow-y:auto;padding:16px}
 #pop.on{display:block}
@@ -151,6 +162,17 @@ footer{margin-top:30px;padding:24px 18px 34px;border-top:1px solid #e5e5e5;text-
   <p class="prix-tete">Place <b id="prix-tete">25 €</b> · <b>15 €</b> demandeurs d'emploi et étudiants</p>
   <a class="cta" href="#planning">Choisir ma ville &rarr;</a>
 </header>
+
+<aside class="tot" id="tot">
+  <h2>Pourquoi réserver le plus tôt possible ?</h2>
+  <p><b>Réservez au moins 15 jours à l'avance et bénéficiez de 3 avantages :</b></p>
+  <ol>
+      <li><div><b>Votre placement en Carré Or</b><br>Vous êtes assis dans les premiers rangs.</div></li>
+      <li><div><b>Les entreprises présentes, dès leur inscription</b><br>Vous êtes informé des entreprises qui viennent recruter sur place. Vous pouvez vous préparer.</div></li>
+      <li><div><b>Un cadeau surprise</b><br>Il vous attend sur place, à votre arrivée.</div></li>
+  </ol>
+  <a class="cta" href="#planning">Je réserve ma place &rarr;</a>
+</aside>
 
 <section>
   <h2>Une soirée pas comme les autres</h2>
@@ -239,6 +261,15 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
     <div id="pop-contenu"></div>
     <div class="seance" id="pop-seance"></div>
     <div class="resa">
+      <div class="tot" id="pop-tot" hidden>
+        <h5>Pourquoi réserver le plus tôt possible ?</h5>
+        <p><b>Réservez jusqu'au <span id="tot-date"></span> inclus et bénéficiez de 3 avantages :</b></p>
+        <ol>
+      <li><div><b>Votre placement en Carré Or</b><br>Vous êtes assis dans les premiers rangs.</div></li>
+      <li><div><b>Les entreprises présentes, dès leur inscription</b><br>Vous êtes informé des entreprises qui viennent recruter sur place. Vous pouvez vous préparer.</div></li>
+      <li><div><b>Un cadeau surprise</b><br>Il vous attend sur place, à votre arrivée.</div></li>
+        </ol>
+      </div>
       <h4 id="r-titre">Réservez vos places</h4>
       <div id="z-badge">
         <div class="field"><label for="f-etiq">Votre badge</label>
@@ -249,6 +280,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
             <option>Je viens juste voir la pièce</option>
           </select></div>
       </div>
+      <div class="field" id="z-ent" hidden><label for="f-ent">Votre entreprise</label><input id="f-ent" maxlength="80" autocomplete="organization"></div>
       <div class="field" id="z-ligne"><label for="f-ligne">Complétez votre badge en une ligne</label><input id="f-ligne" maxlength="90" placeholder="Ex. : commerciaux terrain en Île-de-France"></div>
       <label class="chk" id="z-scene" hidden><input type="checkbox" id="f-scene"><span id="t-scene"></span></label>
       <div class="tarifs">
@@ -256,7 +288,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
         <label class="tarif" id="z-reduit" hidden><input type="radio" name="tarif" value="reduit"> <span class="prix">15 €</span> <span id="t-reduit">Tarif réduit <small>(demandeurs d'emploi et étudiants, justificatif à l'entrée)</small></span></label>
       </div>
       <div class="field"><label for="f-qty" id="l-qty">Nombre de places</label><input id="f-qty" type="number" min="1" value="1" inputmode="numeric"></div>
-      <details class="code" id="z-code"><summary>J'ai un code</summary><input id="f-code" autocomplete="off" placeholder="Votre code"><p id="t-code" hidden style="margin:6px 0 0;color:var(--muted)">C'est l'avantage de votre code qui s'applique, à la place du livre offert aux 30 premières places.</p></details>
+      <details class="code" id="z-code"><summary>J'ai un code</summary><input id="f-code" autocomplete="off" placeholder="Votre code"><p id="t-code" hidden style="margin:6px 0 0;color:var(--muted)"></p></details>
       <div class="grid">
         <div class="field"><label for="f-prenom">Prénom</label><input id="f-prenom" autocomplete="given-name"></div>
         <div class="field"><label for="f-nom">Nom</label><input id="f-nom" autocomplete="family-name"></div>
@@ -321,13 +353,17 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
     g('villes').innerHTML=villes.length?'<button type="button" data-v="" class="'+(VILLE?'':'on')+'">Toutes<small>'+LISTE.length+' soirées</small></button>'+villes.map(function(v){ var n=LISTE.filter(function(s){return s.ville===v;}).length; return '<button type="button" data-v="'+esc(v)+'" class="'+(VILLE===v?'on':'')+'">'+esc(v)+'<small>'+n+(n>1?' soirées':' soirée')+'</small></button>';}).join(''):'<span class="vide">Les prochaines dates arrivent bientôt.</span>';
     tableau();
   }
+  /* 25/12/2026 (Thierry) : toute réservation faite au moins 15 jours avant la séance = Carré Or. Dernier jour inclus = séance moins 15 jours (heure de Paris), même règle que les robots de billetterie. */
+  function limiteOr(s){ var d=new Date(s.date+'T12:00:00Z'); d.setUTCDate(d.getUTCDate()-15); return d; }
+  function tot(s){ if(String(s.date)<'2027') return false; var a=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()); return a<=limiteOr(s).toISOString().slice(0,10); }
+  function jourOr(s,court){ return limiteOr(s).toLocaleDateString('fr-FR',court?{day:'numeric',month:'long',timeZone:'UTC'}:{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).replace(/(^|\s)1 /,'$11er '); }
   var VILLES=[], MOIS=['janv.','févr.','mars','avril','mai','juin','juil.','août','sept.','oct.','nov.','déc.'], JOURS=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
   function tableau(){
     var vs=VILLE?[VILLE]:VILLES;
     g('tableau').innerHTML=vs.map(function(v){
       return '<div class="cv"><h3>'+esc(v)+'</h3>'+LISTE.filter(function(s){return s.ville===v;}).map(function(s){
         var p=SPEC[typeDe(s)], d=new Date(s.date+'T12:00:00');
-        return '<div class="sl" data-c="'+esc(s.code)+'"><div class="cal"><span class="j">'+JOURS[d.getDay()]+'</span><span class="n">'+d.getDate()+'</span><span class="m">'+MOIS[d.getMonth()]+' '+d.getFullYear()+'</span></div><div><div class="nom">'+esc(p.nom)+'</div><div class="inf">Lever de rideau <b>'+esc(s.heure)+'</b> · '+esc(s.theatre)+'</div><div class="voir">Découvrir et réserver &rarr;</div></div></div>';
+        return '<div class="sl" data-c="'+esc(s.code)+'"><div class="cal"><span class="j">'+JOURS[d.getDay()]+'</span><span class="n">'+d.getDate()+'</span><span class="m">'+MOIS[d.getMonth()]+' '+d.getFullYear()+'</span></div><div><div class="nom">'+esc(p.nom)+'</div><div class="inf">Lever de rideau <b>'+esc(s.heure)+'</b> · '+esc(s.theatre)+'</div>'+(tot(s)?'<div class="orj">⭐ Carré Or jusqu\'au '+jourOr(s,1)+'</div>':'')+'<div class="voir">Découvrir et réserver &rarr;</div></div></div>';
       }).join('')+'</div>';
     }).join('');
   }
@@ -345,6 +381,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
     g('pop-contenu').innerHTML=p.html; /* 21/12/2026 (Thierry) : pop-ups sans diaporama (TOUS CHÔMEURS ? et ON VOUS RAPPELLERA), la vidéo suffit */
     var mh=/^(\d+)h(.*)$/.exec(S.heure||''), HS=mh?(mh[1]-1)+'h'+mh[2]:''; /* 22/12/2026 (Thierry) : passages sur scène 1 heure avant le lever de rideau, à chaque séance */
     g('pop-seance').innerHTML='<b>'+esc(p.nom)+' — '+esc(S.ville)+'</b><br>'+esc(S.jour)+' · lever de rideau '+esc(S.heure)+(S.code==='TLS-0121-2030'?'<br>dès 19h, prenez un verre ou dînez sur place, à la carte (pendant les passages sur scène)':'')/* 24/12/2026 (Thierry) : Toulouse, dîner dès 19h */+(HS?'<br>passages sur scène à partir de '+esc(HS):'')+'<br>'+esc(S.theatre)+' — '+esc(S.adresse);
+    if(tot(S)) g('tot-date').textContent=jourOr(S);
     g('pop-seance').hidden=false; g('f-cad').checked=false; g('f-cad').disabled=false; modeCad();
     g('msg').className='msg'; g('btn').disabled=false; majR();
     g('pop').classList.add('on'); g('pop').scrollTop=0; document.body.style.overflow='hidden';
@@ -361,8 +398,8 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   g('f-qty').addEventListener('input',majT);
   g('f-etiq').addEventListener('change',function(){ var v=this.value; g('z-ligne').hidden=(v==='Je viens juste voir la pièce');
     var sc={'Je recrute un/une…':'Je souhaite monter sur scène 3 minutes pour présenter mon offre d\'emploi (gratuit, 10 créneaux par soirée)','Je cherche un poste de…':'Je souhaite monter sur scène une minute pour me présenter aux employeurs (gratuit, 10 créneaux par soirée)'}[v];
-    g('z-scene').hidden=!sc; g('z-scene').dataset.vu=sc?'1':''; g('f-scene').checked=false; if(sc) g('t-scene').textContent=sc; majR(); });
-  var JOB='Je cherche un poste de…', MSG_R='Le tarif réduit est réservé au badge « Je cherche un poste de… ».';
+    g('z-ent').hidden=(v!==REC); g('z-scene').hidden=!sc; g('z-scene').dataset.vu=sc?'1':''; g('f-scene').checked=false; if(sc) g('t-scene').textContent=sc; majR(); });
+  var REC='Je recrute un/une…', JOB='Je cherche un poste de…', MSG_R='Le tarif réduit est réservé au badge « Je cherche un poste de… ».';
   function majR(){ if(g('f-cad')&&g('f-cad').checked){ majT(); return; } var job=(g('f-etiq').value===JOB), r=document.querySelector('input[name=tarif][value=reduit]'), n=document.querySelector('input[name=tarif][value=partenaire]');
     g('z-reduit').hidden=!job;
     if(job){ r.checked=true; g('msg').className='msg'; }
@@ -373,15 +410,16 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   g('btn').addEventListener('click',function(){
     if(CAD()){ payerCadeau(); return; }
     if(!S) return;
-    var d={seance:S.code, tarif:tarif(), qty:Math.max(1,parseInt(g('f-qty').value,10)||1), prenom:g('f-prenom').value.trim(), nom:g('f-nom').value.trim(), email:g('f-email').value.trim(), portable:g('f-tel').value.trim(), code:g('f-code').value.trim().toUpperCase(), statut:(tarif()==='reduit'?'Demandeur d\'emploi'/* valeur exigée par le robot de paiement */:''), source:'jobcomedyclub', etiquette:g('f-etiq').value+(g('f-scene').checked&&!g('z-scene').hidden?' · veut monter sur scène':''), etiquette_ligne:g('f-ligne').value.trim(), reco:(window.lireReco?(lireReco()||''):''), ext_pack:0, ext_reuje:0, ext_tjej:0};
+    var d={seance:S.code, tarif:tarif(), qty:Math.max(1,parseInt(g('f-qty').value,10)||1), prenom:g('f-prenom').value.trim(), nom:g('f-nom').value.trim(), email:g('f-email').value.trim(), portable:g('f-tel').value.trim(), code:g('f-code').value.trim().toUpperCase(), statut:(tarif()==='reduit'?'Demandeur d\'emploi'/* valeur exigée par le robot de paiement */:''), source:'jobcomedyclub', etiquette:g('f-etiq').value+(g('f-scene').checked&&!g('z-scene').hidden?' · veut monter sur scène':''), etiquette_ligne:g('f-ligne').value.trim(), entreprise:(g('f-etiq').value===REC?g('f-ent').value.trim():''), reco:(window.lireReco?(lireReco()||''):''), ext_pack:0, ext_reuje:0, ext_tjej:0};
     if(!d.prenom||!d.nom){ show('ko','Merci d\'indiquer votre prénom et votre nom.'); return; }
     if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(d.email)){ show('ko','Votre adresse email semble incorrecte.'); return; }
     if(!d.portable){ show('ko','Merci d\'indiquer votre portable.'); return; }
     if(!d.etiquette){ show('ko','Merci de choisir votre badge.'); return; }
+    if(g('f-etiq').value===REC&&!d.entreprise){ show('ko','Merci d\'indiquer le nom de votre entreprise.'); return; }
     if(d.tarif==='reduit'&&g('f-etiq').value!==JOB){ show('ko',MSG_R); return; }
     g('btn').disabled=true; show('ok','Préparation du paiement sécurisé…');
     /* Origine + étiquette tracées dans l'onglet « Origines réservations » (colonnes K et L) */
-    try{ fetch('https://thierryb.app.n8n.cloud/webhook/sheets-gateway',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'append',spreadsheetId:'1CqFrk0RgkO9xJuglSTPz3dgcd-tbU33VrYaM0lt_BJg',range:"'Origines réservations'!A:L",valueInputOption:'RAW',values:[[new Date().toLocaleString('fr-FR',{timeZone:'Europe/Paris'}),d.email.toLowerCase(),S.code,'jobcomedyclub','',new URLSearchParams(location.search).get('src')||'',location.pathname+location.search,document.referrer||'',d.reco,'',d.etiquette,d.etiquette_ligne]]})}).catch(function(){}); }catch(e){}
+    try{ fetch('https://thierryb.app.n8n.cloud/webhook/sheets-gateway',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'append',spreadsheetId:'1CqFrk0RgkO9xJuglSTPz3dgcd-tbU33VrYaM0lt_BJg',range:"'Origines réservations'!A:L",valueInputOption:'RAW',values:[[new Date().toLocaleString('fr-FR',{timeZone:'Europe/Paris'}),d.email.toLowerCase(),S.code,'jobcomedyclub','',new URLSearchParams(location.search).get('src')||'',location.pathname+location.search,document.referrer||'',d.reco,'',d.etiquette,[d.entreprise,d.etiquette_ligne].filter(Boolean).join(' — ')]]})}).catch(function(){}); }catch(e){}
     fetch('https://thierryb.app.n8n.cloud/webhook/billetterie-paiement',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)})
       .then(function(r){return r.json();})
       .then(function(r){ if(r&&r.ok&&r.url){ location.href=r.url; return; } if(r&&r.ok&&r.invite){ show('ok','<b>'+esc(r.message)+'</b>'); return; } show('ko',esc((r&&r.message)||'Le paiement n\'a pas pu être préparé.')+' Rien n\'a été débité. Appelez-nous au 06 10 70 30 90.'); g('btn').disabled=false; })
@@ -393,7 +431,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   if(NOEL) g('offrir').classList.add('noel');
   function CAD(){ return g('f-cad').checked; }
   function modeCad(){ var c=CAD();
-    g('z-cad').hidden=!c; g('z-badge').hidden=c; g('z-ligne').hidden=c||(g('f-etiq').value==='Je viens juste voir la pièce'); g('z-scene').hidden=c||g('z-scene').dataset.vu!=='1'; g('z-code').hidden=c;
+    g('z-cad').hidden=!c; g('z-badge').hidden=c; g('z-ligne').hidden=c||(g('f-etiq').value==='Je viens juste voir la pièce'); g('z-scene').hidden=c||g('z-scene').dataset.vu!=='1'; g('z-code').hidden=c; g('pop-tot').hidden=c||!S||!tot(S); g('z-ent').hidden=c||g('f-etiq').value!==REC;
     g('r-titre').textContent=c?'Vos billets open':'Réservez vos places';
     g('t-reduit').innerHTML=c?'Tarif demandeur d\'emploi <small>(il ou elle cherche un job)</small>':'Tarif réduit <small>(demandeurs d\'emploi et étudiants, justificatif à l\'entrée)</small>';
     g('l-qty').textContent=c?'Nombre de billets':'Nombre de places';
@@ -418,9 +456,8 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
       .then(function(r){ if(r&&r.ok&&r.url){ location.href=r.url; return; } show('ko',esc((r&&r.message)||'Le paiement n\'a pas pu être préparé.')+' Rien n\'a été débité.'); g('btn').disabled=false; })
       .catch(function(){ show('ko','Connexion impossible avec le service de paiement. Rien n\'a été débité. Réessayez dans un instant, ou appelez le 06 10 70 30 90.'); g('btn').disabled=false; });
   }
-  /* 23/12/2026 (Thierry) : code non cumulable avec l'early bird, le code est prioritaire — message court, seulement quand un code est saisi */
-  var MSG_CODE=g('t-code').textContent;
-  function majCode(){ var c=g('f-code').value.toUpperCase().replace(/[^A-Z0-9]/g,''); g('t-code').hidden=!c; g('t-code').textContent=/^ANDRH/.test(c)?'Avec votre code ANDRH, vous êtes placé en Carré Or avec les membres de votre ANDRH, et le livre « Recruter est un jeu d\'enfant » vous est remis à l\'entrée.':MSG_CODE; } /* 24/12/2026 (Thierry) : partenariat ANDRH */
+  /* 25/12/2026 (Thierry) : plus de livre early bird, donc plus de message de non-cumul ; seul le code ANDRH garde son message */
+  function majCode(){ var a=/^ANDRH/.test(g('f-code').value.toUpperCase().replace(/[^A-Z0-9]/g,'')); g('t-code').hidden=!a; g('t-code').textContent=a?'Avec votre code ANDRH, vous êtes placé en Carré Or avec les membres de votre ANDRH, et le livre « Recruter est un jeu d\'enfant » vous est remis à l\'entrée.':''; } /* 24/12/2026 (Thierry) : partenariat ANDRH */
   g('f-code').addEventListener('input',majCode);
   /* Code reçu par QR (billet open) : prérempli dans le formulaire de réservation */
   (function(){ var q=new URLSearchParams(location.search), c=q.get('code'); if(!c) return; g('f-code').value=c.toUpperCase(); majCode(); var d=document.querySelector('details.code'); if(d) d.open=true;
