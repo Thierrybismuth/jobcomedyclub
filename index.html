@@ -83,6 +83,7 @@ h2{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(28px,6vw,40px
 .tot li:before{content:counter(a);font-family:'Oswald',sans-serif;font-weight:700;font-size:1.25rem;line-height:2.1rem;width:2.1rem;height:2.1rem;text-align:center;border-radius:50%;background:var(--jaune);color:var(--noir)}
 .tot li b{font-size:1.08rem}
 .tot .cta{margin-top:12px}
+.tot .jeu{display:flex;gap:10px;margin:10px 0 2px}.tot .jeu img{width:130px;max-width:48%;height:auto;display:block;border-radius:5px;cursor:zoom-in}
 .boite .tot{margin:16px 0;padding:14px 14px 8px}.boite .tot h5{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.25rem;line-height:1.2;margin:0 0 6px;color:var(--rouge)}.boite .tot>p{font-size:1rem;margin:0 0 8px}.boite .tot li{padding:8px 0}
 .sl .orj{display:inline-block;background:var(--jaune);color:var(--noir);font-weight:800;font-size:.85rem;border-radius:4px;padding:2px 8px;margin-top:5px}
 /* Pop-up */
@@ -169,7 +170,7 @@ footer{margin-top:30px;padding:24px 18px 34px;border-top:1px solid #e5e5e5;text-
   <ol>
       <li><div><b>Votre placement en Carré Or</b><br>Vous êtes assis dans les premiers rangs.</div></li>
       <li><div><b>Vous cherchez un job :</b> vous êtes informé des entreprises qui viennent recruter sur place, dès qu'elles s'inscrivent. Vous pouvez vous préparer.<br><b>Vous recrutez :</b> vous êtes assuré d'avoir l'une des 10 places disponibles sur scène.</div></li>
-      <li><div><b>Un cadeau surprise</b><br>Il vous attend sur place, à votre arrivée.</div></li>
+      <li><div><b>Un cadeau surprise</b><br>Il vous attend sur place, à votre arrivée.<br><b>Vous recrutez :</b> le jeu ON VOUS RAPPELLERA vous est offert. Le jeu de société qui vous aide à créer votre fiche de poste en équipe.<div class="jeu"><img src="https://jobcomedyclub.com/images/jeu/jeu-ovr-boite.jpg" alt="La boîte du jeu ON VOUS RAPPELLERA"><img src="https://jobcomedyclub.com/images/jeu/jeu-ovr-plateau.jpg" alt="Le plateau du jeu ON VOUS RAPPELLERA"></div></div></li>
   </ol>
   <a class="cta" href="#planning">Je réserve ma place &rarr;</a>
 </aside>
@@ -267,7 +268,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
         <ol>
       <li><div><b>Votre placement en Carré Or</b><br>Vous êtes assis dans les premiers rangs.</div></li>
       <li><div id="tot-2"><b>Les entreprises présentes, dès leur inscription</b><br>Vous êtes informé des entreprises qui viennent recruter sur place. Vous pouvez vous préparer.</div></li>
-      <li><div><b>Un cadeau surprise</b><br>Il vous attend sur place, à votre arrivée.</div></li>
+      <li><div id="tot-3"><b>Un cadeau surprise</b><br>Il vous attend sur place, à votre arrivée.</div></li>
         </ol>
       </div>
       <h4 id="r-titre">Réservez vos places</h4>
@@ -340,7 +341,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
 
   function galerie(p){ var t=p===SPEC.TC?'Les photos et les punchlines':'Les photos';
     return '<div class="galw"><p class="galt">'+t+'</p><div class="gal">'+p.photos.map(function(u){return '<img src="'+u+'" alt="'+esc(p.nom)+'" loading="lazy">';}).join('')+'</div></div>'; }
-  document.addEventListener('click',function(e){ var i=e.target.closest&&e.target.closest('.pc img, .boite .gal img, .rangee img'); if(!i) return; var z=g('zoom'); z.querySelector('img').src=i.src; z.classList.add('on'); });
+  document.addEventListener('click',function(e){ var i=e.target.closest&&e.target.closest('.pc img, .boite .gal img, .rangee img, .jeu img'); if(!i) return; var z=g('zoom'); z.querySelector('img').src=i.src; z.classList.add('on'); });
   g('zoom').addEventListener('click',function(){ this.classList.remove('on'); });
   var auj=new Date(); auj.setHours(0,0,0,0);
 
@@ -399,6 +400,8 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   g('f-etiq').addEventListener('change',function(){ var v=this.value; g('z-ligne').hidden=(v==='Je viens juste voir la pièce');
     var sc={'Je recrute un/une…':'Je souhaite monter sur scène 3 minutes pour présenter mon offre d\'emploi (gratuit, 10 créneaux par soirée)','Je cherche un poste de…':'Je souhaite monter sur scène une minute pour me présenter aux employeurs (gratuit, 10 créneaux par soirée)'}[v];
     g('tot-2').innerHTML=(v===REC)?'<b>Votre place sur scène</b><br>Vous êtes assuré d\'avoir l\'une des 10 places disponibles pour recruter.':'<b>Les entreprises présentes, dès leur inscription</b><br>Vous êtes informé des entreprises qui viennent recruter sur place. Vous pouvez vous préparer.';
+    /* 25/12/2026 (Thierry) : entreprises = le jeu ON VOUS RAPPELLERA à la place du cadeau surprise */
+    g('tot-3').innerHTML=(v===REC)?'<b>Le jeu ON VOUS RAPPELLERA vous est offert</b><br>Le jeu de société qui vous aide à créer votre fiche de poste en équipe.<div class="jeu"><img src="https://jobcomedyclub.com/images/jeu/jeu-ovr-boite.jpg" alt="La boîte du jeu ON VOUS RAPPELLERA"><img src="https://jobcomedyclub.com/images/jeu/jeu-ovr-plateau.jpg" alt="Le plateau du jeu ON VOUS RAPPELLERA"></div>':'<b>Un cadeau surprise</b><br>Il vous attend sur place, à votre arrivée.';
     g('z-ent').hidden=(v!==REC); g('z-scene').hidden=!sc; g('z-scene').dataset.vu=sc?'1':''; g('f-scene').checked=false; if(sc) g('t-scene').textContent=sc; majR(); });
   var REC='Je recrute un/une…', JOB='Je cherche un poste de…', MSG_R='Le tarif réduit est réservé au badge « Je cherche un poste de… ».';
   function majR(){ if(g('f-cad')&&g('f-cad').checked){ majT(); return; } var job=(g('f-etiq').value===JOB), r=document.querySelector('input[name=tarif][value=reduit]'), n=document.querySelector('input[name=tarif][value=partenaire]');
