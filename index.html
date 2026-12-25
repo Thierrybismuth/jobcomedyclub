@@ -168,7 +168,7 @@ footer{margin-top:30px;padding:24px 18px 34px;border-top:1px solid #e5e5e5;text-
   <p><b>Réservez au moins 15 jours à l'avance et bénéficiez de 3 avantages :</b></p>
   <ol>
       <li><div><b>Votre placement en Carré Or</b><br>Vous êtes assis dans les premiers rangs.</div></li>
-      <li><div><b>Les entreprises présentes, dès leur inscription</b><br>Vous êtes informé des entreprises qui viennent recruter sur place. Vous pouvez vous préparer.</div></li>
+      <li><div><b>Vous cherchez un job :</b> vous êtes informé des entreprises qui viennent recruter sur place, dès qu'elles s'inscrivent. Vous pouvez vous préparer.<br><b>Vous recrutez :</b> vous êtes assuré d'avoir l'une des 10 places disponibles sur scène.</div></li>
       <li><div><b>Un cadeau surprise</b><br>Il vous attend sur place, à votre arrivée.</div></li>
   </ol>
   <a class="cta" href="#planning">Je réserve ma place &rarr;</a>
@@ -266,7 +266,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
         <p><b>Réservez jusqu'au <span id="tot-date"></span> inclus et bénéficiez de 3 avantages :</b></p>
         <ol>
       <li><div><b>Votre placement en Carré Or</b><br>Vous êtes assis dans les premiers rangs.</div></li>
-      <li><div><b>Les entreprises présentes, dès leur inscription</b><br>Vous êtes informé des entreprises qui viennent recruter sur place. Vous pouvez vous préparer.</div></li>
+      <li><div id="tot-2"><b>Les entreprises présentes, dès leur inscription</b><br>Vous êtes informé des entreprises qui viennent recruter sur place. Vous pouvez vous préparer.</div></li>
       <li><div><b>Un cadeau surprise</b><br>Il vous attend sur place, à votre arrivée.</div></li>
         </ol>
       </div>
@@ -398,6 +398,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   g('f-qty').addEventListener('input',majT);
   g('f-etiq').addEventListener('change',function(){ var v=this.value; g('z-ligne').hidden=(v==='Je viens juste voir la pièce');
     var sc={'Je recrute un/une…':'Je souhaite monter sur scène 3 minutes pour présenter mon offre d\'emploi (gratuit, 10 créneaux par soirée)','Je cherche un poste de…':'Je souhaite monter sur scène une minute pour me présenter aux employeurs (gratuit, 10 créneaux par soirée)'}[v];
+    g('tot-2').innerHTML=(v===REC)?'<b>Votre place sur scène</b><br>Vous êtes assuré d\'avoir l\'une des 10 places disponibles pour recruter.':'<b>Les entreprises présentes, dès leur inscription</b><br>Vous êtes informé des entreprises qui viennent recruter sur place. Vous pouvez vous préparer.';
     g('z-ent').hidden=(v!==REC); g('z-scene').hidden=!sc; g('z-scene').dataset.vu=sc?'1':''; g('f-scene').checked=false; if(sc) g('t-scene').textContent=sc; majR(); });
   var REC='Je recrute un/une…', JOB='Je cherche un poste de…', MSG_R='Le tarif réduit est réservé au badge « Je cherche un poste de… ».';
   function majR(){ if(g('f-cad')&&g('f-cad').checked){ majT(); return; } var job=(g('f-etiq').value===JOB), r=document.querySelector('input[name=tarif][value=reduit]'), n=document.querySelector('input[name=tarif][value=partenaire]');
