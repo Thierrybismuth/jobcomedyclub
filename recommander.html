@@ -107,7 +107,7 @@
   function passee(s){return AP||s.date<=auj;}
   function villes(){ var vu={}; L.forEach(function(s){(vu[s.ville]=vu[s.ville]||[]).push(s);});
     Object.keys(vu).sort().forEach(function(k){var ok=vu[k].some(passee);opt(g('ville'),k,k+(ok?'':' (à venir)'),!ok);});
-    var c=L.filter(function(s){return s.code===Q.get('s')&&passee(s);})[0]; if(c){g('ville').value=c.ville;dates();g('date').value=c.code;postes();} }
+    var c=L.filter(function(s){return s.code===Q.get('s')&&passee(s);})[0], ce=L.filter(function(s){return s.date===auj;}); if(!c&&ce.length===1)c=ce[0]; /* 26/12/2026 (Thierry) : le soir même, la soirée du jour est déjà choisie, avec un seul QR code pour toutes les villes */ if(c){g('ville').value=c.ville;dates();g('date').value=c.code;postes();} }
   function dates(){ var d=g('date');d.innerHTML='';opt(d,'','— Choisissez —'); var l=L.filter(function(s){return s.ville===g('ville').value;});
     l.forEach(function(s){opt(d,s.code,s.jour+' — '+s.theatre+(passee(s)?'':' (à venir)'),!passee(s));});
     g('z-date').hidden=!l.length; var p=l.filter(passee); if(p.length===1)d.value=p[0].code; postes(); }
