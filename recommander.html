@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <script>if(location.protocol==='http:'&&/jobcomedyclub\.com$/.test(location.hostname))location.replace('https:'+location.href.slice(5));</script>
-<title>Je recommande quelqu'un — JOB COMEDY CLUB</title>
+<title>Je postule ou je recommande quelqu'un — JOB COMEDY CLUB</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Oswald:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
   :root{--rouge:#c8102e}
@@ -37,10 +37,10 @@
 <main>
 <a class="logo" href="https://jobcomedyclub.com/" aria-label="JOB COMEDY CLUB"><span class="job">JOB</span><span class="cc">comedy<br>club</span></a>
 <div id="form">
-  <h1>Je recommande quelqu'un</h1>
-  <p>Vous connaissez la bonne personne pour l'un des postes présentés sur scène ? Parlez-lui-en, puis envoyez-nous ses coordonnées.</p>
-  <p><b>Si elle est embauchée, vous touchez 100&nbsp;€.</b></p>
-
+  <h1>Un poste présenté sur scène vous intéresse ?</h1>
+  <label class="ch"><input type="radio" name="type" value="postule"><span><b>Je postule</b><br>Le poste est pour moi.</span></label>
+  <label class="ch"><input type="radio" name="type" value="recommande"><span><b>Je recommande quelqu'un</b><br>Je connais la bonne personne : je lui en parle, puis j'envoie ses coordonnées. Si elle est embauchée, je touche 100&nbsp;€.</span></label>
+<div id="suite" hidden>
   <h2>La soirée où j'étais</h2>
   <label class="l" for="ville">La ville</label><select id="ville"><option value="">— Choisissez —</option></select>
   <div id="z-date" hidden><label class="l" for="date">La date</label><select id="date"></select></div>
@@ -60,6 +60,12 @@
     <div><label class="l" for="p_mail">Mon mail</label><input type="email" id="p_mail" autocomplete="email" maxlength="120"></div>
   </div>
 
+  <div id="z-postule" hidden>
+  <label class="l" for="cv">Mon CV (PDF, Word ou photo)</label><input type="file" id="cv" accept=".pdf,.doc,.docx,.odt,.jpg,.jpeg,.png">
+  <label class="ch"><input type="checkbox" id="autorise"><span>J'autorise le JOB COMEDY CLUB à proposer mon CV à l'entreprise à laquelle je postule, et je suis d'accord pour recevoir un appel.</span></label>
+  <label class="ch"><input type="checkbox" id="partenaires"><span>J'autorise aussi le JOB COMEDY CLUB à proposer mon CV à tout autre partenaire proposant un poste similaire et potentiellement intéressé par mon profil. <small>(facultatif)</small></span></label>
+  </div>
+  <div id="z-reco" hidden>
   <h2>La personne que je recommande</h2>
   <div class="grid">
     <div><label class="l" for="r_prenom">Son prénom</label><input type="text" id="r_prenom" autocomplete="off" maxlength="120"></div>
@@ -70,15 +76,16 @@
   <p class="small" style="margin-top:6px">Le téléphone ou le mail : au moins l'un des deux.</p>
   <label class="ch"><input type="checkbox" id="informe"><span>Je l'ai informé(e), et il ou elle est d'accord pour recevoir un appel.</span></label>
   <label class="ch"><input type="checkbox" id="prime"><span>J'ai noté qu'en cas d'embauche dans les 6 mois suivant la soirée, le JOB COMEDY CLUB est garant du paiement par l'entreprise de 100 €, une fois le contrat de travail signé, dès le premier jour d'intégration du collaborateur.</span></label>
+  </div>
   <input class="miel" type="text" id="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <button class="go" id="btn" type="button">Envoyer ma recommandation</button>
+  <button class="go" id="btn" type="button">Envoyer</button>
   <div class="msg" id="msg" role="alert" hidden></div>
-  <p class="small">Ces coordonnées servent uniquement à contacter la personne pour ce recrutement et à vous verser la prime. Pour les consulter ou les faire supprimer : <a href="mailto:contact@onvousrappellera.fr">contact@onvousrappellera.fr</a>.</p>
-</div>
-<div class="ok" id="fin" tabindex="-1" hidden><b>Merci, c'est bien reçu !</b><p style="margin:8px 0 0"><span id="fin-t"></span></p><p style="margin:14px 0 0"><a href="#" id="encore">Je recommande quelqu'un d'autre</a></p></div>
+  <p class="small">Ces informations servent uniquement au recrutement, selon les autorisations cochées, et au versement de la prime. Pour les consulter ou les faire supprimer : <a href="mailto:contact@onvousrappellera.fr">contact@onvousrappellera.fr</a>.</p>
+</div></div>
+<div class="ok" id="fin" tabindex="-1" hidden><b>Merci, c'est bien reçu !</b><p style="margin:8px 0 0"><span id="fin-t"></span></p><p style="margin:14px 0 0"><a href="#" id="encore">Envoyer une autre réponse</a></p></div>
 </main>
 <script>
-/* 26/12/2026 (Thierry) : page « Je recommande quelqu'un ». Les entreprises viennent des réservations payées avec la case « monter sur scène » cochée. ?s=CODE présélectionne la soirée ; ?apercu=1 = démonstration, rien n'est envoyé. */
+/* 26/12/2026 (Thierry) : page « Je postule / Je recommande quelqu'un ». Les entreprises viennent des réservations payées avec la case « monter sur scène » cochée. ?s=CODE présélectionne la soirée ; ?type=postule ou recommande présélectionne le choix ; ?apercu=1 = démonstration, rien n'est envoyé. */
 (function(){
   var API='https://thierryb.app.n8n.cloud/webhook/jcc-recommandation', Q=new URLSearchParams(location.search), AP=Q.get('apercu')==='1', L=[], E=null, T=null;
   function g(i){return document.getElementById(i);} function v(i){return g(i).value.trim();}
@@ -97,6 +104,10 @@
   function postes(){ var c=g('date').value;g('z-poste').hidden=!c;g('postes').innerHTML='';g('z-libre').hidden=true;if(!c)return;
     if(!E){g('attente').hidden=false;return;} g('attente').hidden=true;
     var l=E[c]||[];l.forEach(function(t){carte(t,t);}); var a=carte('@','Autre, ou je ne sais plus'); if(!l.length){a.checked=true;g('z-libre').hidden=false;} }
+  function type(){var t=document.querySelector('input[name=type]:checked');return t?t.value:'';}
+  function majType(){var t=type();g('suite').hidden=!t;g('z-postule').hidden=t!=='postule';g('z-reco').hidden=t!=='recommande';g('msg').hidden=true;}
+  [].forEach.call(document.querySelectorAll('input[name=type]'),function(i){if(i.value===Q.get('type'))i.checked=true;i.addEventListener('change',majType);});majType();
+  function lireCv(){return new Promise(function(ok){var f=g('cv').files[0];if(type()!=='postule'||!f)return ok(null);if(f.size>6.5*1048576)return ok({nom:f.name,data:'trop lourd'});var l=new FileReader();l.onload=function(){ok({nom:f.name,data:String(l.result)});};l.onerror=function(){ok({nom:f.name,data:'illisible'});};l.readAsDataURL(f);});}
   g('ville').addEventListener('change',dates);g('date').addEventListener('change',postes);
   fetch('https://onvousrappellera.fr/seances.json?t='+Date.now()).then(function(r){return r.json();}).then(function(j){
     L=(j.seances||[]).filter(function(s){return s.date>='2027-01-01'&&auj<=moins6(s.date);}).sort(function(a,b){return a.date<b.date?-1:1;}); villes(); })
@@ -107,26 +118,29 @@
     g('msg').hidden=true; var c=g('date').value, r=document.querySelector('input[name=poste]:checked');
     if(!c)return ko('Merci de choisir la ville et la date de votre soirée.');
     if(!r)return ko('Merci de choisir l\'entreprise et le poste.');
-    var d={seance:c,poste:r.value==='@'?'':r.value,libre:r.value==='@'?v('libre'):'',informe:g('informe').checked,prime:g('prime').checked,site:v('site')};
-    ['p_prenom','p_nom','p_tel','p_mail','r_prenom','r_nom','r_tel','r_mail'].forEach(function(k){d[k]=v(k);});
+    var P=type()==='postule', d={type:type(),seance:c,poste:r.value==='@'?'':r.value,libre:r.value==='@'?v('libre'):'',informe:g(P?'autorise':'informe').checked,partenaires:P&&g('partenaires').checked,prime:!P&&g('prime').checked,site:v('site')};
+    ['p_prenom','p_nom','p_tel','p_mail'].concat(P?[]:['r_prenom','r_nom','r_tel','r_mail']).forEach(function(k){d[k]=v(k);});
     var M=/^[^@\s<>]+@[^@\s<>]+\.[a-z]{2,}$/i, N=function(x){return x.replace(/\D/g,'').length>=9;};
     if(!d.poste&&!d.libre)return ko('Merci d\'indiquer l\'entreprise ou le poste, même approximativement.');
     if(!d.p_prenom||!d.p_nom)return ko('Merci d\'indiquer votre prénom et votre nom.');
     if(!N(d.p_tel))return ko('Votre téléphone semble incorrect.');
     if(!M.test(d.p_mail))return ko('Votre mail semble incorrect.');
+    if(P){ if(!d.informe)return ko('Merci de cocher l\'autorisation de proposer votre CV à l\'entreprise.'); }
+    else {
     if(!d.r_prenom||!d.r_nom)return ko('Merci d\'indiquer le prénom et le nom de la personne que vous recommandez.');
     if(!d.r_tel&&!d.r_mail)return ko('Merci d\'indiquer au moins le téléphone ou le mail de la personne que vous recommandez.');
     if(d.r_tel&&!N(d.r_tel))return ko('Le téléphone de la personne recommandée semble incorrect.');
     if(d.r_mail&&!M.test(d.r_mail))return ko('Le mail de la personne recommandée semble incorrect.');
     if(!d.informe||!d.prime)return ko('Merci de cocher les deux cases.');
+    }
     var b=g('btn');b.disabled=true;b.textContent='Envoi en cours…';
-    function rendre(){b.disabled=false;b.textContent='Envoyer ma recommandation';}
-    function fini(){rendre();g('fin-t').textContent=AP?'Aperçu : rien n\'a été envoyé.':'Nous allons appeler '+d.r_prenom+' '+d.r_nom+'.';g('form').hidden=true;g('fin').hidden=false;g('fin').focus();window.scrollTo(0,0);}
+    function rendre(){b.disabled=false;b.textContent='Envoyer';}
+    function fini(x){rendre();g('fin-t').textContent=AP?'Aperçu : rien n\'a été envoyé.':(P?'Votre candidature est enregistrée.'+(x&&x.cvPerdu?' Votre CV n\'est pas passé, sans doute un problème de format ou de poids : envoyez-le à contact@onvousrappellera.fr.':''):'Nous allons appeler '+d.r_prenom+' '+d.r_nom+'.');g('form').hidden=true;g('fin').hidden=false;g('fin').focus();window.scrollTo(0,0);}
     if(AP)return fini();
-    fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}).then(function(x){return x.json();}).then(function(x){if(x&&x.ok)return fini();rendre();ko((x&&x.message)||'Votre recommandation n\'est pas partie. Réessayez, ou appelez le 06 10 70 30 90.');})
-      .catch(function(){rendre();ko('Votre recommandation n\'est pas partie. Réessayez dans un instant, ou appelez le 06 10 70 30 90.');});
+    lireCv().then(function(f){if(f)d.cv=f;return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)});}).then(function(x){return x.json();}).then(function(x){if(x&&x.ok)return fini(x);rendre();ko((x&&x.message)||'Votre réponse n\'est pas partie. Réessayez, ou appelez le 06 10 70 30 90.');})
+      .catch(function(){rendre();ko('Votre réponse n\'est pas partie. Réessayez dans un instant, ou appelez le 06 10 70 30 90.');});
   });
-  g('encore').addEventListener('click',function(e){e.preventDefault();['r_prenom','r_nom','r_tel','r_mail'].forEach(function(k){g(k).value='';});g('informe').checked=false;g('fin').hidden=true;g('form').hidden=false;window.scrollTo(0,0);});
+  g('encore').addEventListener('click',function(e){e.preventDefault();['r_prenom','r_nom','r_tel','r_mail'].forEach(function(k){g(k).value='';});g('informe').checked=false;g('cv').value='';g('fin').hidden=true;g('form').hidden=false;window.scrollTo(0,0);});
 })();
 </script>
 </body>
