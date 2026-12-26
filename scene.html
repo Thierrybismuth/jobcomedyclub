@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<script>if(location.protocol==='http:'&&/jobcomedyclub\.com$/.test(location.hostname))location.replace('https:'+location.href.slice(5));</script>
+<title>Mon entreprise monte sur scène — JOB COMEDY CLUB</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Oswald:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root{--rouge:#c8102e}
+  *{box-sizing:border-box}[hidden]{display:none!important}
+  body{margin:0;background:#fff;color:#161616;font-family:'DM Sans',Arial,sans-serif;font-size:17px;line-height:1.5}
+  main{max-width:560px;margin:0 auto;padding:22px 18px 40px}
+  .logo{display:flex;align-items:center;gap:18px;margin:10px 0 24px;text-decoration:none;color:#161616}
+  .logo .job{border:6px solid var(--rouge);border-radius:8px;padding:0 14px;transform:rotate(-6deg);font-family:'Oswald',sans-serif;font-weight:700;font-size:58px;line-height:1.05;color:var(--rouge);letter-spacing:.06em}
+  .logo .cc{font-family:'Special Elite',monospace;font-size:26px;line-height:1.1}
+  h1{font-family:'Oswald',sans-serif;font-size:34px;line-height:1.15;margin:0 0 10px}
+  h2{font-family:'Oswald',sans-serif;font-size:23px;line-height:1.2;margin:30px 0 10px;padding-top:16px;border-top:2px solid #161616}
+  p{margin:0 0 12px}
+  label.l{display:block;font-size:.92rem;font-weight:700;margin:12px 0 4px}
+  input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;padding:12px;border:1px solid #999;border-radius:4px;font:inherit;background:#fff;color:#161616}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  @media(max-width:480px){.grid{grid-template-columns:1fr}}
+  .ch{display:flex;gap:11px;align-items:flex-start;border:2px solid #bbb;border-radius:6px;padding:12px;margin:8px 0;cursor:pointer}
+  .ch input{width:21px;height:21px;flex:none;margin:2px 0 0;accent-color:var(--rouge)}
+  .ch:has(input:checked){border-color:var(--rouge);background:#fdf1f0}
+  .go{background:var(--rouge);color:#fff;border:0;border-radius:4px;font:800 1.1rem 'DM Sans',Arial,sans-serif;padding:16px;width:100%;margin-top:14px;cursor:pointer}.go:disabled{opacity:.6}
+  .msg{margin-top:14px;padding:13px;border-left:4px solid #c62828;background:#fdecea}
+  .ok{border:2px solid #1e8e3e;background:#eef8f0;border-radius:8px;padding:18px}
+  .ok b{color:#1e8e3e;font-size:1.25rem}
+  .small{font-size:.85rem;color:#555;margin-top:14px}.miel{position:absolute;left:-9999px}
+  a{color:var(--rouge)}
+</style>
+</head>
+<body>
+<main>
+<a class="logo" href="https://jobcomedyclub.com/" aria-label="JOB COMEDY CLUB"><span class="job">JOB</span><span class="cc">comedy<br>club</span></a>
+<div id="form">
+  <h1>Mon entreprise monte sur scène ce soir</h1>
+  <p>3 questions, une minute chacune : mon entreprise, le poste que je cherche à recruter, mes critères indispensables.</p>
+  <p id="soiree"><b>Chargement de la soirée…</b></p>
+  <label class="l" for="entreprise">Mon entreprise</label><input type="text" id="entreprise" autocomplete="organization" maxlength="80">
+  <label class="l" for="poste">Le poste que je cherche à recruter</label><input type="text" id="poste" autocomplete="off" maxlength="120">
+  <div class="grid">
+    <div><label class="l" for="p_prenom">Mon prénom</label><input type="text" id="p_prenom" autocomplete="given-name" maxlength="120"></div>
+    <div><label class="l" for="p_nom">Mon nom</label><input type="text" id="p_nom" autocomplete="family-name" maxlength="120"></div>
+    <div><label class="l" for="p_tel">Mon téléphone</label><input type="tel" id="p_tel" autocomplete="tel" maxlength="30"></div>
+    <div><label class="l" for="p_mail">Mon mail</label><input type="email" id="p_mail" autocomplete="email" maxlength="120"></div>
+  </div>
+  <h2>Mon engagement</h2>
+  <label class="ch"><input type="checkbox" id="engagement"><span>Si, dans les 6 mois suivant la soirée, j'embauche l'un des spectateurs, qu'il ait postulé par le formulaire ou à la suite des échanges durant la soirée, ou un candidat recommandé par un spectateur, je m'engage à régler 300 € HT au JOB COMEDY CLUB.</span></label>
+  <input class="miel" type="text" id="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="go" id="btn" type="button">Je m'engage et je monte sur scène</button>
+  <div class="msg" id="msg" role="alert" hidden></div>
+  <p class="small">Mon entreprise et mon poste apparaîtront dans la liste de la soirée, pour que les spectateurs puissent postuler ou recommander quelqu'un. Mes coordonnées servent uniquement au suivi des recrutements. Pour les consulter ou les faire supprimer : <a href="mailto:contact@onvousrappellera.fr">contact@onvousrappellera.fr</a>.</p>
+</div>
+<div class="ok" id="fin" tabindex="-1" hidden><b>C'est noté !</b><p style="margin:8px 0 0" id="fin-t"></p></div>
+</main>
+<script>
+/* 26/12/2026 (Thierry) : entreprise présente dans la salle qui décide de monter sur scène. Ouverte uniquement le jour d'une soirée. ?apercu=1 = démonstration, rien n'est envoyé. */
+(function(){
+  var API='https://thierryb.app.n8n.cloud/webhook/jcc-recommandation', AP=new URLSearchParams(location.search).get('apercu')==='1', C='';
+  function g(i){return document.getElementById(i);} function v(i){return g(i).value.trim();}
+  function ko(t){g('msg').textContent=t;g('msg').hidden=false;g('msg').scrollIntoView({block:'center',behavior:'smooth'});}
+  function soiree(t){g('soiree').innerHTML='';var b=document.createElement('b');b.textContent=t;g('soiree').appendChild(b);}
+  var auj=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  g('btn').disabled=true;
+  fetch('https://onvousrappellera.fr/seances.json?t='+Date.now()).then(function(r){return r.json();}).then(function(j){
+    var l=(j.seances||[]).filter(function(s){return s.date>='2027-01-01'&&(AP||s.date===auj);}).sort(function(a,b){return a.date<b.date?-1:1;});
+    if(!l.length)return soiree('Cette page s\'ouvre le soir de chaque JOB COMEDY CLUB.');
+    C=l[0].code; soiree((AP?'Aperçu — ':'')+l[0].ville+', '+l[0].jour.toLowerCase()+', '+l[0].theatre); g('btn').disabled=false;
+  }).catch(function(){soiree('La soirée ne se charge pas. Rechargez la page, ou levez la main : on s\'occupe de vous.');});
+  g('btn').addEventListener('click',function(){
+    g('msg').hidden=true;
+    var d={type:'engage',seance:C,engagement:g('engagement').checked,site:v('site')};
+    ['entreprise','poste','p_prenom','p_nom','p_tel','p_mail'].forEach(function(k){d[k]=v(k);});
+    if(!d.entreprise||!d.poste)return ko('Merci d\'indiquer votre entreprise et le poste.');
+    if(!d.p_prenom||!d.p_nom)return ko('Merci d\'indiquer votre prénom et votre nom.');
+    if(d.p_tel.replace(/\D/g,'').length<9)return ko('Votre téléphone semble incorrect.');
+    if(!/^[^@\s<>]+@[^@\s<>]+\.[a-z]{2,}$/i.test(d.p_mail))return ko('Votre mail semble incorrect.');
+    if(!d.engagement)return ko('Merci de cocher l\'engagement en cas d\'embauche.');
+    var b=g('btn'),n=b.textContent;b.disabled=true;b.textContent='Envoi en cours…';
+    function rendre(){b.disabled=false;b.textContent=n;}
+    function fini(){g('fin-t').textContent=AP?'Aperçu : rien n\'a été envoyé.':'Levez la main tout de suite : vous allez monter sur scène.';g('form').hidden=true;g('fin').hidden=false;g('fin').focus();window.scrollTo(0,0);}
+    if(AP)return fini();
+    fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}).then(function(x){return x.json();}).then(function(x){if(x&&x.ok)return fini();rendre();ko((x&&x.message)||'Votre réponse n\'est pas partie. Réessayez, ou levez la main.');})
+      .catch(function(){rendre();ko('Votre réponse n\'est pas partie. Réessayez, ou levez la main.');});
+  });
+})();
+</script>
+</body>
+</html>
