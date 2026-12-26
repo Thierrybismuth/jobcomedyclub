@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<script>if(location.protocol==='http:'&&/jobcomedyclub\.com$/.test(location.hostname))location.replace('https:'+location.href.slice(5));</script>
+<title>Je recommande quelqu'un — JOB COMEDY CLUB</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Oswald:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root{--rouge:#c8102e}
+  *{box-sizing:border-box}[hidden]{display:none!important}
+  body{margin:0;background:#fff;color:#161616;font-family:'DM Sans',Arial,sans-serif;font-size:17px;line-height:1.5}
+  main{max-width:560px;margin:0 auto;padding:22px 18px 40px}
+  .logo{display:flex;align-items:center;gap:18px;margin:10px 0 24px;text-decoration:none;color:#161616}
+  .logo .job{border:6px solid var(--rouge);border-radius:8px;padding:0 14px;transform:rotate(-6deg);font-family:'Oswald',sans-serif;font-weight:700;font-size:58px;line-height:1.05;color:var(--rouge);letter-spacing:.06em}
+  .logo .cc{font-family:'Special Elite',monospace;font-size:26px;line-height:1.1}
+  h1{font-family:'Oswald',sans-serif;font-size:34px;line-height:1.15;margin:0 0 10px}
+  h2{font-family:'Oswald',sans-serif;font-size:23px;line-height:1.2;margin:30px 0 10px;padding-top:16px;border-top:2px solid #161616}
+  p{margin:0 0 12px}
+  label.l{display:block;font-size:.92rem;font-weight:700;margin:12px 0 4px}
+  input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;padding:12px;border:1px solid #999;border-radius:4px;font:inherit;background:#fff;color:#161616}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  @media(max-width:480px){.grid{grid-template-columns:1fr}}
+  .ch{display:flex;gap:11px;align-items:flex-start;border:2px solid #bbb;border-radius:6px;padding:12px;margin:8px 0;cursor:pointer}
+  .ch input{width:21px;height:21px;flex:none;margin:2px 0 0;accent-color:var(--rouge)}
+  .ch:has(input:checked){border-color:var(--rouge);background:#fdf1f0}
+  .go{background:var(--rouge);color:#fff;border:0;border-radius:4px;font:800 1.1rem 'DM Sans',Arial,sans-serif;padding:16px;width:100%;margin-top:14px;cursor:pointer}.go:disabled{opacity:.6}
+  .msg{margin-top:14px;padding:13px;border-left:4px solid #c62828;background:#fdecea}
+  .ok{border:2px solid #1e8e3e;background:#eef8f0;border-radius:8px;padding:18px}
+  .ok b{color:#1e8e3e;font-size:1.25rem}
+  .small{font-size:.85rem;color:#555;margin-top:14px}.miel{position:absolute;left:-9999px}
+  a{color:var(--rouge)}
+</style>
+</head>
+<body>
+<main>
+<a class="logo" href="https://jobcomedyclub.com/" aria-label="JOB COMEDY CLUB"><span class="job">JOB</span><span class="cc">comedy<br>club</span></a>
+<div id="form">
+  <h1>Je recommande quelqu'un</h1>
+  <p>Vous connaissez la bonne personne pour l'un des postes présentés sur scène ? Parlez-lui-en, puis envoyez-nous ses coordonnées.</p>
+  <p><b>Si elle est embauchée, vous touchez 100 €.</b></p>
+
+  <h2>La soirée où j'étais</h2>
+  <label class="l" for="ville">La ville</label><select id="ville"><option value="">— Choisissez —</option></select>
+  <div id="z-date" hidden><label class="l" for="date">La date</label><select id="date"></select></div>
+
+  <div id="z-poste" hidden>
+    <h2>L'entreprise et le poste</h2>
+    <p id="attente">Chargement de la liste…</p>
+    <div id="postes"></div>
+    <div id="z-libre" hidden><label class="l" for="libre">Ce dont je me souviens : entreprise, poste, personne sur scène…</label><textarea id="libre" rows="3" maxlength="500"></textarea><p class="small" style="margin-top:6px">Entreprise hors liste : nous vérifions d'abord avec elle que la prime s'applique.</p></div>
+  </div>
+
+  <h2>Moi</h2>
+  <div class="grid">
+    <div><label class="l" for="p_prenom">Mon prénom</label><input type="text" id="p_prenom" autocomplete="given-name" maxlength="120"></div>
+    <div><label class="l" for="p_nom">Mon nom</label><input type="text" id="p_nom" autocomplete="family-name" maxlength="120"></div>
+    <div><label class="l" for="p_tel">Mon téléphone</label><input type="tel" id="p_tel" autocomplete="tel" maxlength="30"></div>
+    <div><label class="l" for="p_mail">Mon mail</label><input type="email" id="p_mail" autocomplete="email" maxlength="120"></div>
+  </div>
+
+  <h2>La personne que je recommande</h2>
+  <div class="grid">
+    <div><label class="l" for="r_prenom">Son prénom</label><input type="text" id="r_prenom" autocomplete="off" maxlength="120"></div>
+    <div><label class="l" for="r_nom">Son nom</label><input type="text" id="r_nom" autocomplete="off" maxlength="120"></div>
+    <div><label class="l" for="r_tel">Son téléphone</label><input type="tel" id="r_tel" autocomplete="off" maxlength="30"></div>
+    <div><label class="l" for="r_mail">Son mail</label><input type="email" id="r_mail" autocomplete="off" maxlength="120"></div>
+  </div>
+  <p class="small" style="margin-top:6px">Le téléphone ou le mail : au moins l'un des deux.</p>
+  <label class="ch"><input type="checkbox" id="informe"><span>Je l'ai informé(e), et il ou elle est d'accord pour recevoir un appel.</span></label>
+  <label class="ch"><input type="checkbox" id="prime"><span>J'ai noté qu'en cas d'embauche dans les 6 mois suivant la soirée, le JOB COMEDY CLUB est garant du paiement par l'entreprise de 100 €, une fois le contrat de travail signé, dès le premier jour d'intégration du collaborateur.</span></label>
+  <input class="miel" type="text" id="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="go" id="btn" type="button">Envoyer ma recommandation</button>
+  <div class="msg" id="msg" role="alert" hidden></div>
+  <p class="small">Ces coordonnées servent uniquement à contacter la personne pour ce recrutement et à vous verser la prime. Pour les consulter ou les faire supprimer : <a href="mailto:contact@onvousrappellera.fr">contact@onvousrappellera.fr</a>.</p>
+</div>
+<div class="ok" id="fin" tabindex="-1" hidden><b>Merci, c'est bien reçu !</b><p style="margin:8px 0 0"><span id="fin-t"></span></p><p style="margin:14px 0 0"><a href="#" id="encore">Je recommande quelqu'un d'autre</a></p></div>
+</main>
+<script>
+/* 26/12/2026 (Thierry) : page « Je recommande quelqu'un ». Les entreprises viennent des réservations payées avec la case « monter sur scène » cochée. ?s=CODE présélectionne la soirée ; ?apercu=1 = démonstration, rien n'est envoyé. */
+(function(){
+  var API='https://thierryb.app.n8n.cloud/webhook/jcc-recommandation', Q=new URLSearchParams(location.search), AP=Q.get('apercu')==='1', L=[], E=null, T=null;
+  function g(i){return document.getElementById(i);} function v(i){return g(i).value.trim();}
+  function opt(s,val,txt,off){var o=document.createElement('option');o.value=val;o.textContent=txt;o.disabled=!!off;s.appendChild(o);}
+  function ko(t){g('msg').textContent=t;g('msg').hidden=false;g('msg').scrollIntoView({block:'center',behavior:'smooth'});}
+  function moins6(d){var x=new Date(d+'T12:00:00Z');x.setUTCMonth(x.getUTCMonth()+6);return x.toISOString().slice(0,10);}
+  var auj=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  function passee(s){return AP||s.date<=auj;}
+  function villes(){ var vu={}; L.forEach(function(s){(vu[s.ville]=vu[s.ville]||[]).push(s);});
+    Object.keys(vu).sort().forEach(function(k){var ok=vu[k].some(passee);opt(g('ville'),k,k+(ok?'':' (à venir)'),!ok);});
+    var c=L.filter(function(s){return s.code===Q.get('s')&&passee(s);})[0]; if(c){g('ville').value=c.ville;dates();g('date').value=c.code;postes();} }
+  function dates(){ var d=g('date');d.innerHTML='';opt(d,'','— Choisissez —'); var l=L.filter(function(s){return s.ville===g('ville').value;});
+    l.forEach(function(s){opt(d,s.code,s.jour+' — '+s.theatre+(passee(s)?'':' (à venir)'),!passee(s));});
+    g('z-date').hidden=!l.length; var p=l.filter(passee); if(p.length===1)d.value=p[0].code; postes(); }
+  function carte(val,txt){var l=document.createElement('label');l.className='ch';var i=document.createElement('input');i.type='radio';i.name='poste';i.value=val;var s=document.createElement('span');s.textContent=txt;l.appendChild(i);l.appendChild(s);i.addEventListener('change',function(){g('z-libre').hidden=i.value!=='@';});g('postes').appendChild(l);return i;}
+  function postes(){ var c=g('date').value;g('z-poste').hidden=!c;g('postes').innerHTML='';g('z-libre').hidden=true;if(!c)return;
+    if(!E){g('attente').hidden=false;return;} g('attente').hidden=true;
+    var l=E[c]||[];l.forEach(function(t){carte(t,t);}); var a=carte('@','Autre, ou je ne sais plus'); if(!l.length){a.checked=true;g('z-libre').hidden=false;} }
+  g('ville').addEventListener('change',dates);g('date').addEventListener('change',postes);
+  fetch('https://onvousrappellera.fr/seances.json?t='+Date.now()).then(function(r){return r.json();}).then(function(j){
+    L=(j.seances||[]).filter(function(s){return s.date>='2027-01-01'&&auj<=moins6(s.date);}).sort(function(a,b){return a.date<b.date?-1:1;}); villes(); })
+    .catch(function(){ko('La liste des soirées ne se charge pas. Réessayez dans un instant, ou appelez le 06 10 70 30 90.');});
+  if(AP){ E={}; setTimeout(function(){L.forEach(function(s){E[s.code]=['Entreprise exemple A — commercial terrain','Entreprise exemple B — comptable','Entreprise exemple C — chef de rang'];});postes();},1500); }
+  else fetch(API).then(function(r){return r.json();}).then(function(j){E=(j&&j.seances)||{};postes();}).catch(function(){E={};postes();});
+  g('btn').addEventListener('click',function(){
+    g('msg').hidden=true; var c=g('date').value, r=document.querySelector('input[name=poste]:checked');
+    if(!c)return ko('Merci de choisir la ville et la date de votre soirée.');
+    if(!r)return ko('Merci de choisir l\'entreprise et le poste.');
+    var d={seance:c,poste:r.value==='@'?'':r.value,libre:r.value==='@'?v('libre'):'',informe:g('informe').checked,prime:g('prime').checked,site:v('site')};
+    ['p_prenom','p_nom','p_tel','p_mail','r_prenom','r_nom','r_tel','r_mail'].forEach(function(k){d[k]=v(k);});
+    var M=/^[^@\s<>]+@[^@\s<>]+\.[a-z]{2,}$/i, N=function(x){return x.replace(/\D/g,'').length>=9;};
+    if(!d.poste&&!d.libre)return ko('Merci d\'indiquer l\'entreprise ou le poste, même approximativement.');
+    if(!d.p_prenom||!d.p_nom)return ko('Merci d\'indiquer votre prénom et votre nom.');
+    if(!N(d.p_tel))return ko('Votre téléphone semble incorrect.');
+    if(!M.test(d.p_mail))return ko('Votre mail semble incorrect.');
+    if(!d.r_prenom||!d.r_nom)return ko('Merci d\'indiquer le prénom et le nom de la personne que vous recommandez.');
+    if(!d.r_tel&&!d.r_mail)return ko('Merci d\'indiquer au moins le téléphone ou le mail de la personne que vous recommandez.');
+    if(d.r_tel&&!N(d.r_tel))return ko('Le téléphone de la personne recommandée semble incorrect.');
+    if(d.r_mail&&!M.test(d.r_mail))return ko('Le mail de la personne recommandée semble incorrect.');
+    if(!d.informe||!d.prime)return ko('Merci de cocher les deux cases.');
+    var b=g('btn');b.disabled=true;b.textContent='Envoi en cours…';
+    function rendre(){b.disabled=false;b.textContent='Envoyer ma recommandation';}
+    function fini(){rendre();g('fin-t').textContent=AP?'Aperçu : rien n\'a été envoyé.':'Nous allons appeler '+d.r_prenom+' '+d.r_nom+'.';g('form').hidden=true;g('fin').hidden=false;g('fin').focus();window.scrollTo(0,0);}
+    if(AP)return fini();
+    fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}).then(function(x){return x.json();}).then(function(x){if(x&&x.ok)return fini();rendre();ko((x&&x.message)||'Votre recommandation n\'est pas partie. Réessayez, ou appelez le 06 10 70 30 90.');})
+      .catch(function(){rendre();ko('Votre recommandation n\'est pas partie. Réessayez dans un instant, ou appelez le 06 10 70 30 90.');});
+  });
+  g('encore').addEventListener('click',function(e){e.preventDefault();['r_prenom','r_nom','r_tel','r_mail'].forEach(function(k){g(k).value='';});g('informe').checked=false;g('fin').hidden=true;g('form').hidden=false;window.scrollTo(0,0);});
+})();
+</script>
+</body>
+</html>

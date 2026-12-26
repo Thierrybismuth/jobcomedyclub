@@ -253,7 +253,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
 </section>
 </div>
 
-<footer>Une question ? Écrivez à <a href="mailto:contact@onvousrappellera.fr">contact@onvousrappellera.fr</a> ou appelez le 06 10 70 30 90.</footer>
+<footer>Une question ? Écrivez à <a href="mailto:contact@onvousrappellera.fr">contact@onvousrappellera.fr</a> ou appelez le 06 10 70 30 90.<br><a href="recommander.html" style="font-size:.88rem">Je recommande quelqu'un</a></footer>
 
 <div id="zoom"><img alt=""></div>
 <div id="pop" role="dialog" aria-modal="true">
@@ -284,6 +284,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
       <div class="field" id="z-ent" hidden><label for="f-ent">Votre entreprise</label><input id="f-ent" maxlength="80" autocomplete="organization"></div>
       <div class="field" id="z-ligne"><label for="f-ligne">Complétez votre badge en une ligne</label><input id="f-ligne" maxlength="90" placeholder="Ex. : commerciaux terrain en Île-de-France"></div>
       <label class="chk" id="z-scene" hidden><input type="checkbox" id="f-scene"><span id="t-scene"></span></label>
+      <label class="chk" id="z-prime" hidden><input type="checkbox" id="f-prime"><span>Si, dans les 6 mois suivant la soirée, j'embauche un candidat apporté par l'un des spectateurs de la salle avec le formulaire « Je recommande quelqu'un », je m'engage à régler 100 € au prescripteur et 100 € HT au JOB COMEDY CLUB, pour financer la poursuite du service.</span></label>
       <div class="tarifs">
         <label class="tarif"><input type="radio" name="tarif" value="partenaire" checked> <span class="prix" id="p-normal">25 €</span> Tarif normal</label>
         <label class="tarif" id="z-reduit" hidden><input type="radio" name="tarif" value="reduit"> <span class="prix">15 €</span> <span id="t-reduit">Tarif réduit <small>(demandeurs d'emploi et étudiants, justificatif à l'entrée)</small></span></label>
@@ -403,6 +404,9 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
     /* 25/12/2026 (Thierry) : entreprises = le jeu ON VOUS RAPPELLERA à la place du cadeau surprise */
     g('tot-3').innerHTML=(v===REC)?'<b>Le jeu ON VOUS RAPPELLERA vous est offert</b><br>Le jeu de société qui vous aide à créer votre fiche de poste en équipe.<div class="jeu"><img src="https://jobcomedyclub.com/images/jeu/jeu-ovr-boite.jpg" alt="La boîte du jeu ON VOUS RAPPELLERA"><img src="https://jobcomedyclub.com/images/jeu/jeu-ovr-plateau.jpg" alt="Le plateau du jeu ON VOUS RAPPELLERA"></div>':'<b>Un cadeau surprise</b><br>Il vous attend sur place, à votre arrivée.';
     g('z-ent').hidden=(v!==REC); g('z-scene').hidden=!sc; g('z-scene').dataset.vu=sc?'1':''; g('f-scene').checked=false; if(sc) g('t-scene').textContent=sc; majR(); });
+  /* 26/12/2026 (Thierry) : recruteur qui monte sur scène = engagement prime de recommandation (100 € au prescripteur + 100 € HT au JOB COMEDY CLUB) */
+  function majPrime(){ var o=!CAD()&&g('f-etiq').value===REC&&g('f-scene').checked; g('z-prime').hidden=!o; if(!o) g('f-prime').checked=false; }
+  ['f-scene','f-etiq','f-cad'].forEach(function(i){ g(i).addEventListener('change',majPrime); });
   var REC='Je recrute un/une…', JOB='Je cherche un poste de…', MSG_R='Le tarif réduit est réservé au badge « Je cherche un poste de… ».';
   function majR(){ if(g('f-cad')&&g('f-cad').checked){ majT(); return; } var job=(g('f-etiq').value===JOB), r=document.querySelector('input[name=tarif][value=reduit]'), n=document.querySelector('input[name=tarif][value=partenaire]');
     g('z-reduit').hidden=!job;
@@ -414,12 +418,13 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   g('btn').addEventListener('click',function(){
     if(CAD()){ payerCadeau(); return; }
     if(!S) return;
-    var d={seance:S.code, tarif:tarif(), qty:Math.max(1,parseInt(g('f-qty').value,10)||1), prenom:g('f-prenom').value.trim(), nom:g('f-nom').value.trim(), email:g('f-email').value.trim(), portable:g('f-tel').value.trim(), code:g('f-code').value.trim().toUpperCase(), statut:(tarif()==='reduit'?'Demandeur d\'emploi'/* valeur exigée par le robot de paiement */:''), source:'jobcomedyclub', etiquette:g('f-etiq').value+(g('f-scene').checked&&!g('z-scene').hidden?' · veut monter sur scène':''), etiquette_ligne:g('f-ligne').value.trim(), entreprise:(g('f-etiq').value===REC?g('f-ent').value.trim():''), reco:(window.lireReco?(lireReco()||''):''), ext_pack:0, ext_reuje:0, ext_tjej:0};
+    var d={seance:S.code, tarif:tarif(), qty:Math.max(1,parseInt(g('f-qty').value,10)||1), prenom:g('f-prenom').value.trim(), nom:g('f-nom').value.trim(), email:g('f-email').value.trim(), portable:g('f-tel').value.trim(), code:g('f-code').value.trim().toUpperCase(), statut:(tarif()==='reduit'?'Demandeur d\'emploi'/* valeur exigée par le robot de paiement */:''), source:'jobcomedyclub', etiquette:g('f-etiq').value+(g('f-scene').checked&&!g('z-scene').hidden?' · veut monter sur scène'+(!g('z-prime').hidden&&g('f-prime').checked?' · prime recommandation acceptée':''):''), etiquette_ligne:g('f-ligne').value.trim(), entreprise:(g('f-etiq').value===REC?g('f-ent').value.trim():''), reco:(window.lireReco?(lireReco()||''):''), ext_pack:0, ext_reuje:0, ext_tjej:0};
     if(!d.prenom||!d.nom){ show('ko','Merci d\'indiquer votre prénom et votre nom.'); return; }
     if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(d.email)){ show('ko','Votre adresse email semble incorrecte.'); return; }
     if(!d.portable){ show('ko','Merci d\'indiquer votre portable.'); return; }
     if(!d.etiquette){ show('ko','Merci de choisir votre badge.'); return; }
     if(g('f-etiq').value===REC&&!d.entreprise){ show('ko','Merci d\'indiquer le nom de votre entreprise.'); return; }
+    if(!g('z-prime').hidden&&!g('f-prime').checked){ show('ko','Pour monter sur scène, merci de cocher l\'engagement sur la prime de recommandation.'); return; }
     if(d.tarif==='reduit'&&g('f-etiq').value!==JOB){ show('ko',MSG_R); return; }
     g('btn').disabled=true; show('ok','Préparation du paiement sécurisé…');
     /* Origine + étiquette tracées dans l'onglet « Origines réservations » (colonnes K et L) */
