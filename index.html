@@ -425,26 +425,37 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
     if(job){ r.checked=true; g('msg').className='msg'; }
     else { if(r.checked) show('ko',MSG_R); else if(g('msg').textContent===MSG_R) g('msg').className='msg'; n.checked=true; }
     majT(); }
+  function net(x){ return String(x||'').replace(/\s+/g,' ').trim(); }
   function show(k,t){ var m=g('msg'); m.className='msg '+k; m.innerHTML=t; }
 
   g('btn').addEventListener('click',function(){
     if(CAD()){ payerCadeau(); return; }
     if(!S) return;
-    var d={seance:S.code, tarif:tarif(), qty:Math.max(1,parseInt(g('f-qty').value,10)||1), prenom:g('f-prenom').value.trim(), nom:g('f-nom').value.trim(), email:g('f-email').value.trim(), portable:g('f-tel').value.trim(), code:g('f-code').value.trim().toUpperCase(), statut:(tarif()==='reduit'?'Demandeur d\'emploi'/* valeur exigée par le robot de paiement */:''), source:'jobcomedyclub', etiquette:g('f-etiq').value+(g('f-scene').checked&&!g('z-scene').hidden?' · veut monter sur scène'+(!g('z-prime').hidden&&g('f-prime').checked?' · prime recommandation acceptée (300 € HT si embauche)':''):''), etiquette_ligne:g('f-ligne').value.trim(), entreprise:(g('f-etiq').value===REC?g('f-ent').value.trim():''), reco:(window.lireReco?(lireReco()||''):''), ext_pack:0, ext_reuje:0, ext_tjej:0};
+    var d={seance:S.code, tarif:tarif(), qty:Math.max(1,parseInt(g('f-qty').value,10)||1), prenom:g('f-prenom').value.trim(), nom:g('f-nom').value.trim(), email:g('f-email').value.trim(), portable:g('f-tel').value.trim(), code:g('f-code').value.trim().toUpperCase(), statut:(tarif()==='reduit'?'Demandeur d\'emploi'/* valeur exigée par le robot de paiement */:''), source:'jobcomedyclub', etiquette:g('f-etiq').value+(g('f-scene').checked&&!g('z-scene').hidden?' · veut monter sur scène'+(!g('z-prime').hidden&&g('f-prime').checked?' · prime recommandation acceptée (300 € HT si embauche)':''):''), etiquette_ligne:net(g('f-ligne').value), entreprise:(g('f-etiq').value===REC?net(g('f-ent').value):''), reco:(window.lireReco?(lireReco()||''):''), ext_pack:0, ext_reuje:0, ext_tjej:0};
     if(!d.prenom||!d.nom){ show('ko','Merci d\'indiquer votre prénom et votre nom.'); return; }
     if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(d.email)){ show('ko','Votre adresse email semble incorrecte.'); return; }
     if(!d.portable){ show('ko','Merci d\'indiquer votre portable.'); return; }
     if(!d.etiquette){ show('ko','Merci de choisir votre badge.'); return; }
     if(g('f-etiq').value===REC&&!d.entreprise){ show('ko','Merci d\'indiquer le nom de votre entreprise.'); return; }
+    var SC=!g('z-prime').hidden; /* entreprise qui monte sur scène */
+    if(SC&&!d.etiquette_ligne){ show('ko','Pour monter sur scène, merci d\'indiquer le poste que vous recrutez, dans « Complétez votre badge en une ligne ».'); return; }
     if(!g('z-prime').hidden&&!g('f-prime').checked){ show('ko','Pour monter sur scène, merci de cocher l\'engagement en cas d\'embauche.'); return; }
     if(d.tarif==='reduit'&&g('f-etiq').value!==JOB){ show('ko',MSG_R); return; }
     g('btn').disabled=true; show('ok','Préparation du paiement sécurisé…');
     /* Origine + étiquette tracées dans l'onglet « Origines réservations » (colonnes K et L) */
-    try{ fetch('https://thierryb.app.n8n.cloud/webhook/sheets-gateway',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'append',spreadsheetId:'1CqFrk0RgkO9xJuglSTPz3dgcd-tbU33VrYaM0lt_BJg',range:"'Origines réservations'!A:L",valueInputOption:'RAW',values:[[new Date().toLocaleString('fr-FR',{timeZone:'Europe/Paris'}),d.email.toLowerCase(),S.code,'jobcomedyclub','',new URLSearchParams(location.search).get('src')||'',location.pathname+location.search,document.referrer||'',d.reco,'',d.etiquette,[d.entreprise,d.etiquette_ligne].filter(Boolean).join(' — ')]]})}).catch(function(){}); }catch(e){}
+    var trace=JSON.stringify({action:'append',spreadsheetId:'1CqFrk0RgkO9xJuglSTPz3dgcd-tbU33VrYaM0lt_BJg',range:"'Origines réservations'!A:L",valueInputOption:'RAW',values:[[new Date().toLocaleString('fr-FR',{timeZone:'Europe/Paris'}),d.email.toLowerCase(),S.code,'jobcomedyclub','',new URLSearchParams(location.search).get('src')||'',location.pathname+location.search,document.referrer||'',d.reco,'',d.etiquette,[d.entreprise,d.etiquette_ligne].filter(Boolean).join(' — ')]]});
+    /* 27/12/2026 (Thierry) : l'engagement d'une entreprise qui monte sur scène doit être enregistré AVANT le paiement (2 essais), sinon on ne la fait pas payer. Pour les autres, la trace ne bloque jamais. */
+    function noter(){ var c=window.AbortController?new AbortController():null, t=c&&setTimeout(function(){c.abort();},15000);
+      return fetch('https://thierryb.app.n8n.cloud/webhook/sheets-gateway',{method:'POST',headers:{'Content-Type':'application/json'},body:trace,signal:c?c.signal:undefined}).then(function(x){return x.json();})
+        .then(function(x){ clearTimeout(t); if(Array.isArray(x)) x=x[0]; if(!(x&&x.updates&&x.updates.updatedRows>=1)) throw new Error('trace'); }); }
+    if(SC){ noter().catch(noter).then(payer,function(){ show('ko','Votre passage sur scène n\'a pas pu être enregistré. Rien n\'a été débité. Réessayez dans un instant, ou appelez le 06 10 70 30 90.'); g('btn').disabled=false; }); }
+    else { noter().catch(function(){}); payer(); }
+    function payer(){
     fetch('https://thierryb.app.n8n.cloud/webhook/billetterie-paiement',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)})
       .then(function(r){return r.json();})
       .then(function(r){ if(r&&r.ok&&r.url){ location.href=r.url; return; } if(r&&r.ok&&r.invite){ show('ok','<b>'+esc(r.message)+'</b>'); return; } show('ko',esc((r&&r.message)||'Le paiement n\'a pas pu être préparé.')+' Rien n\'a été débité. Appelez-nous au 06 10 70 30 90.'); g('btn').disabled=false; })
       .catch(function(){ show('ko','Connexion impossible avec le service de paiement. Rien n\'a été débité. Réessayez dans un instant, ou appelez le 06 10 70 30 90.'); g('btn').disabled=false; });
+    }
   });
 
   /* 21/12/2026 (Thierry) : billet open à offrir — case « Je fais un cadeau » du module de réservation ; annonce en version Noël jusqu'au 24/12 inclus */
