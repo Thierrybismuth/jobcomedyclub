@@ -157,7 +157,9 @@ footer{margin-top:30px;padding:24px 18px 34px;border-top:1px solid #e5e5e5;text-
 .pc video{width:100%;height:auto;display:block;margin:6px 0 14px;border-radius:4px}
 .hero{display:block;width:100%;max-height:230px;object-fit:contain;margin:6px auto 10px;border-radius:6px}details.toutes{margin-top:18px}details.toutes summary{cursor:pointer;font-weight:700;color:var(--rouge)}
 .postits{display:flex;justify-content:center;gap:10px;margin:14px 0 18px}.postits span{flex:1 1 0;min-height:96px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 8px;background:#ffe14d;font-family:'Caveat',cursive;font-weight:700;font-size:1.2rem;line-height:1.1;color:#161616;box-shadow:2px 4px 8px rgba(0,0,0,.18)}.postits span:nth-child(1){transform:rotate(-3deg)}.postits span:nth-child(2){transform:rotate(2deg)}.postits span:nth-child(3){transform:rotate(-1.5deg)}
-.prix-tete{margin:4px 0 14px;font-size:1.02rem}.prix-tete b{color:var(--rouge)}#avis-jcc{border:1px solid #ddd;border-radius:8px;padding:14px;text-align:center;margin:16px 0}#avis-jcc .m{font-size:2.4rem;font-weight:800}#avis-jcc .q{font-style:italic;margin-top:8px}#avis-jcc .a{font-size:.85rem;color:var(--muted)}#avis-jcc .e{color:#f5b800}
+/* 27/12/2026 (Thierry) : tarifs en deux pastilles, après l'explication de la soirée */
+.prix{display:flex;gap:18px;margin:6px 0 26px}.pp{width:150px;height:150px;max-width:46%;border-radius:50%;background:var(--rouge);color:#fff;border:4px solid #fff;outline:3px solid var(--rouge);transform:rotate(-5deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.pp b{font-family:'Oswald',sans-serif;font-weight:700;font-size:2.9rem;line-height:1.05}.pp span{font-weight:700;font-size:.92rem;line-height:1.2;padding:0 14px}.pp.red{background:var(--jaune);color:var(--noir);outline-color:var(--jaune);transform:rotate(4deg)}
+#avis-jcc{border:1px solid #ddd;border-radius:8px;padding:14px;text-align:center;margin:16px 0}#avis-jcc .m{font-size:2.4rem;font-weight:800}#avis-jcc .q{font-style:italic;margin-top:8px}#avis-jcc .a{font-size:.85rem;color:var(--muted)}#avis-jcc .e{color:#f5b800}
 .rangee{display:flex;gap:6px;margin:4px 0 20px;align-items:flex-start}.rangee img{min-width:0;width:100%;height:auto;display:block;border-radius:5px;cursor:zoom-in}
 .pc .gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
 @media(max-width:640px){.pc .gal{grid-template-columns:1fr}}
@@ -179,7 +181,6 @@ footer{margin-top:30px;padding:24px 18px 34px;border-top:1px solid #e5e5e5;text-
   <p class="tag">Et si votre prochaine soirée théâtre changeait votre vie <span class="pro">(pro)</span> ?</p>
   <p class="sous-tag">Une soirée emploi au théâtre : des employeurs et des candidats sur scène, une pièce qui parle d'entreprise, puis un verre pour se fixer des rendez-vous.</p>
   <div class="rangee"><img style="flex:1.333" src="https://jobcomedyclub.com/images/jobcomedyclub/ovr-lyon-salle.jpg" alt="Une salle pleine pour une soirée JOB COMEDY CLUB"><img style="flex:1.416" src="https://jobcomedyclub.com/images/touschomeurs/citations/6.jpg" alt="TOUS CHÔMEURS ?"><img style="flex:0.75" src="https://jobcomedyclub.com/images/jobcomedyclub/ovr-scene-johana-pascal-duo.jpg" alt="ON VOUS RAPPELLERA, Johana et Pascal sur scène"></div>
-  <p class="prix-tete">Place <b id="prix-tete">25 €</b> · <b>15 €</b> demandeurs d'emploi et étudiants</p>
   <a class="cta" href="#planning">Choisir ma ville &rarr;</a>
 </header>
 
@@ -243,6 +244,10 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
 
 <section id="planning">
   <h2>Choisissez votre soirée</h2>
+  <div class="prix">
+    <div class="pp"><b id="prix-tete">25 €</b><span>la place</span></div>
+    <div class="pp red"><b>15 €</b><span>demandeurs d'emploi et étudiants</span></div>
+  </div>
   <p class="etape">Votre ville</p>
   <div class="vchoix" id="villes"><span class="vide">Chargement…</span></div>
   <div class="tabv" id="tableau"></div>
