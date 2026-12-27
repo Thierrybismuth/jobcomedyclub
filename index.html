@@ -280,7 +280,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
 </section>
 </div>
 
-<footer>Une question ? Écrivez à <a href="mailto:contact@onvousrappellera.fr">contact@onvousrappellera.fr</a> ou appelez le 06 10 70 30 90.<br><a href="recommander.html" style="font-size:.88rem">Je postule ou je recommande quelqu'un</a></footer>
+<footer>Une question ? Écrivez à <a href="mailto:contact@jobcomedyclub.com">contact@jobcomedyclub.com</a> ou appelez le 06 10 70 30 90.<br><a href="recommander.html" style="font-size:.88rem">Je postule ou je recommande quelqu'un</a></footer>
 
 <div id="zoom"><img alt=""></div>
 <div id="pop" role="dialog" aria-modal="true">
@@ -471,7 +471,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
     function payer(){
     fetch('https://thierryb.app.n8n.cloud/webhook/billetterie-paiement',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)})
       .then(function(r){return r.json();})
-      .then(function(r){ if(r&&r.ok&&r.url){ location.href=r.url; return; } if(r&&r.ok&&r.invite){ show('ok','<b>'+esc(r.message)+'</b>'); return; } show('ko',esc((r&&r.message)||'Le paiement n\'a pas pu être préparé.')+' Rien n\'a été débité. Appelez-nous au 06 10 70 30 90.'); g('btn').disabled=false; })
+      .then(function(r){ if(r&&r.ok&&r.url){ location.href=r.url; return; } if(r&&r.ok&&r.invite){ show('ok','<b>'+esc(r.message)+'</b>'); return; } show('ko',esc((r&&r.message&&String(r.message).replace(/contact@onvousrappellera\.fr/g,'contact@jobcomedyclub.com'))||'Le paiement n\'a pas pu être préparé.')+' Rien n\'a été débité. Appelez-nous au 06 10 70 30 90.'); g('btn').disabled=false; })
       .catch(function(){ show('ko','Connexion impossible avec le service de paiement. Rien n\'a été débité. Réessayez dans un instant, ou appelez le 06 10 70 30 90.'); g('btn').disabled=false; });
     }
   });
@@ -503,7 +503,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
     g('btn').disabled=true; show('ok','Préparation du paiement sécurisé…');
     fetch('https://thierryb.app.n8n.cloud/webhook/billetterie-paiement',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)})
       .then(function(r){return r.json();})
-      .then(function(r){ if(r&&r.ok&&r.url){ location.href=r.url; return; } show('ko',esc((r&&r.message)||'Le paiement n\'a pas pu être préparé.')+' Rien n\'a été débité.'); g('btn').disabled=false; })
+      .then(function(r){ if(r&&r.ok&&r.url){ location.href=r.url; return; } show('ko',esc((r&&r.message&&String(r.message).replace(/contact@onvousrappellera\.fr/g,'contact@jobcomedyclub.com'))||'Le paiement n\'a pas pu être préparé.')+' Rien n\'a été débité.'); g('btn').disabled=false; })
       .catch(function(){ show('ko','Connexion impossible avec le service de paiement. Rien n\'a été débité. Réessayez dans un instant, ou appelez le 06 10 70 30 90.'); g('btn').disabled=false; });
   }
   /* 25/12/2026 (Thierry) : plus de livre early bird, donc plus de message de non-cumul ; seul le code ANDRH garde son message */
