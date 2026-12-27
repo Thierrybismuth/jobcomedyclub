@@ -137,6 +137,8 @@ h2{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(28px,6vw,40px
 .resa h4{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.5rem;margin:18px 0 10px}
 .tarif{margin-bottom:14px;border:2px solid var(--rouge);border-radius:6px;padding:12px 14px;margin-bottom:14px}
 .tarif .prix{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.7rem}
+/* 27/12/2026 (Thierry) : le badge en rouge = le choix à faire ; le prix en découle */
+#z-badge{background:var(--rouge);border-radius:8px;padding:16px 16px 14px;margin:0 0 16px}#z-badge .field{margin:0}#z-badge label{color:#fff;font-family:'Oswald',sans-serif;font-weight:700;font-size:1.5rem;line-height:1.2;display:block;margin-bottom:8px}#z-badge select{border:3px solid var(--jaune);background-color:#fff;color:var(--noir);font-weight:700}#t-prix{color:#fff;margin:12px 0 0;font-size:1.02rem;line-height:1.3}#t-prix b{font-family:'Oswald',sans-serif;font-size:1.7rem;margin:0 4px}
 .tarifs{display:grid;gap:8px;margin-bottom:14px}[hidden]{display:none!important}.tarifs .tarif{display:block;cursor:pointer;margin:0}.tarifs .tarif small{color:var(--muted)}.tarifs .tarif:has(input:checked){background:#fdf1f0}
 .code{margin:4px 0 6px;font-size:.85rem}.code summary{cursor:pointer;color:var(--muted)}.code input{margin-top:6px;width:100%;padding:10px;border:1px solid #bbb;border-radius:4px;font-size:1rem}
 .field{margin-bottom:10px}
@@ -160,7 +162,7 @@ footer{margin-top:30px;padding:24px 18px 34px;border-top:1px solid #e5e5e5;text-
 .hero{display:block;width:100%;max-height:230px;object-fit:contain;margin:6px auto 10px;border-radius:6px}details.toutes{margin-top:18px}details.toutes summary{cursor:pointer;font-weight:700;color:var(--rouge)}
 .postits{display:flex;justify-content:center;gap:10px;margin:14px 0 18px}.postits span{flex:1 1 0;min-height:96px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 8px;background:#ffe14d;font-family:'Caveat',cursive;font-weight:700;font-size:1.2rem;line-height:1.1;color:#161616;box-shadow:2px 4px 8px rgba(0,0,0,.18)}.postits span:nth-child(1){transform:rotate(-3deg)}.postits span:nth-child(2){transform:rotate(2deg)}.postits span:nth-child(3){transform:rotate(-1.5deg)}
 /* 27/12/2026 (Thierry) : tarifs en deux pastilles, après l'explication de la soirée */
-.prix{display:flex;gap:18px;margin:6px 0 26px}.pp{width:150px;height:150px;max-width:46%;border-radius:50%;background:var(--rouge);color:#fff;border:4px solid #fff;outline:3px solid var(--rouge);transform:rotate(-5deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.pp b{font-family:'Oswald',sans-serif;font-weight:700;font-size:2.9rem;line-height:1.05}.pp span{font-weight:700;font-size:.92rem;line-height:1.2;padding:0 14px}.pp.red{background:var(--jaune);color:var(--noir);outline-color:var(--jaune);transform:rotate(4deg)}
+.pastilles{display:flex;gap:18px;margin:6px 0 26px}.pp{width:150px;height:150px;max-width:46%;border-radius:50%;background:var(--rouge);color:#fff;border:4px solid #fff;outline:3px solid var(--rouge);transform:rotate(-5deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.pp b{font-family:'Oswald',sans-serif;font-weight:700;font-size:2.9rem;line-height:1.05}.pp span{font-weight:700;font-size:.92rem;line-height:1.2;padding:0 14px}.pp.red{background:var(--jaune);color:var(--noir);outline-color:var(--jaune);transform:rotate(4deg)}
 #avis-jcc{border:1px solid #ddd;border-radius:8px;padding:14px;text-align:center;margin:16px 0}#avis-jcc .m{font-size:2.4rem;font-weight:800}#avis-jcc .q{font-style:italic;margin-top:8px}#avis-jcc .a{font-size:.85rem;color:var(--muted)}#avis-jcc .e{color:#f5b800}
 .rangee{display:flex;gap:6px;margin:4px 0 20px;align-items:flex-start}.rangee img{min-width:0;width:100%;height:auto;display:block;border-radius:5px;cursor:zoom-in}
 .pc .gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
@@ -250,7 +252,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
 
 <section id="planning">
   <h2>Choisissez votre soirée</h2>
-  <div class="prix">
+  <div class="pastilles">
     <div class="pp"><b id="prix-tete">25 €</b><span>la place</span></div>
     <div class="pp red"><b>15 €</b><span>demandeurs d'emploi et étudiants</span></div>
   </div>
@@ -305,12 +307,13 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
             <option>Je cherche un poste de…</option>
             <option>Je viens juste voir la pièce</option>
           </select></div>
+        <p id="t-prix" hidden></p>
       </div>
       <div class="field" id="z-ent" hidden><label for="f-ent">Votre entreprise</label><input id="f-ent" maxlength="80" autocomplete="organization"></div>
       <div class="field" id="z-ligne"><label for="f-ligne">Complétez votre badge en une ligne</label><input id="f-ligne" maxlength="90" placeholder="Ex. : commercial"></div>
       <label class="chk" id="z-scene" hidden><input type="checkbox" id="f-scene"><span id="t-scene"></span></label>
       <label class="chk" id="z-prime" hidden><input type="checkbox" id="f-prime"><span>Si j'embauche un spectateur, ou une personne qu'il m'a recommandée, dans les 6 mois qui suivent la soirée, je m'engage à régler 300 € HT au JOB COMEDY CLUB.</span></label>
-      <div class="tarifs">
+      <div class="tarifs" id="z-tarifs" hidden>
         <label class="tarif"><input type="radio" name="tarif" value="partenaire" checked> <span class="prix" id="p-normal">25 €</span> Tarif normal</label>
         <label class="tarif" id="z-reduit" hidden><input type="radio" name="tarif" value="reduit"> <span class="prix">15 €</span> <span id="t-reduit">Tarif réduit <small>(demandeurs d'emploi et étudiants)</small></span></label>
       </div>
@@ -421,7 +424,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
 
   function prixN(){ return 25; }
   function tarif(){ return (document.querySelector('input[name=tarif]:checked')||{}).value||'partenaire'; }
-  function majT(){ var q=Math.max(1,parseInt(g('f-qty').value,10)||1); g('p-normal').textContent=prixN()+' €'; g('total').textContent='Total : '+(q*(tarif()==='reduit'?15:prixN()))+' €'; }
+  function majT(){ g('total').hidden=!CAD()&&!g('f-etiq').value; var q=Math.max(1,parseInt(g('f-qty').value,10)||1); g('p-normal').textContent=prixN()+' €'; g('total').textContent='Total : '+(q*(tarif()==='reduit'?15:prixN()))+' €'; }
   [].forEach.call(document.querySelectorAll('input[name=tarif]'),function(r){ r.addEventListener('change',function(){ majT(); }); });
   g('f-qty').addEventListener('input',majT);
   g('f-etiq').addEventListener('change',function(){ var v=this.value; g('z-ligne').hidden=(v==='Je viens juste voir la pièce');
@@ -436,7 +439,8 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   function majR(){ if(g('f-cad')&&g('f-cad').checked){ majT(); return; } var job=(g('f-etiq').value===JOB), r=document.querySelector('input[name=tarif][value=reduit]'), n=document.querySelector('input[name=tarif][value=partenaire]');
     g('z-reduit').hidden=!job;
     if(job){ r.checked=true; g('msg').className='msg'; }
-    else { if(r.checked) show('ko',MSG_R); else if(g('msg').textContent===MSG_R) g('msg').className='msg'; n.checked=true; }
+    else { n.checked=true; if(g('msg').textContent===MSG_R) g('msg').className='msg'; }
+    var v=g('f-etiq').value; g('t-prix').hidden=!v; g('t-prix').innerHTML='Votre place : <b>'+(job?15:prixN())+' €</b>'+(job?'(demandeurs d\'emploi et étudiants)':'');
     majT(); }
   function net(x){ return String(x||'').replace(/\s+/g,' ').trim(); }
   function show(k,t){ var m=g('msg'); m.className='msg '+k; m.innerHTML=t; }
@@ -476,7 +480,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   if(NOEL) g('offrir').classList.add('noel');
   function CAD(){ return g('f-cad').checked; }
   function modeCad(){ var c=CAD();
-    g('z-cad').hidden=!c; g('z-badge').hidden=c; g('z-ligne').hidden=c||(g('f-etiq').value==='Je viens juste voir la pièce'); g('z-scene').hidden=c||g('z-scene').dataset.vu!=='1'; g('z-code').hidden=c; g('pop-tot').hidden=c||!S||!tot(S); g('z-ent').hidden=c||g('f-etiq').value!==REC;
+    g('z-cad').hidden=!c; g('z-badge').hidden=c; g('z-tarifs').hidden=!c; g('z-ligne').hidden=c||(g('f-etiq').value==='Je viens juste voir la pièce'); g('z-scene').hidden=c||g('z-scene').dataset.vu!=='1'; g('z-code').hidden=c; g('pop-tot').hidden=c||!S||!tot(S); g('z-ent').hidden=c||g('f-etiq').value!==REC;
     g('r-titre').textContent=c?'Vos billets open':'Réservez vos places';
     g('t-reduit').innerHTML=c?'Tarif demandeur d\'emploi <small>(il ou elle cherche un job)</small>':'Tarif réduit <small>(demandeurs d\'emploi et étudiants)</small>';
     g('l-qty').textContent=c?'Nombre de billets':'Nombre de places';
