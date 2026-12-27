@@ -138,7 +138,7 @@ h2{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(28px,6vw,40px
 .tarif{margin-bottom:14px;border:2px solid var(--rouge);border-radius:6px;padding:12px 14px;margin-bottom:14px}
 .tarif .prix{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.7rem}
 /* 27/12/2026 (Thierry) : le badge en rouge = le choix à faire ; le prix en découle */
-#z-badge{background:var(--rouge);border-radius:8px;padding:16px 16px 14px;margin:0 0 16px}#z-badge .field{margin:0}#z-badge label{color:#fff;font-family:'Oswald',sans-serif;font-weight:700;font-size:1.5rem;line-height:1.2;display:block;margin-bottom:8px}#z-badge select{border:3px solid var(--jaune);background-color:#fff;color:var(--noir);font-weight:700}#t-prix{color:#fff;margin:12px 0 0;font-size:1.02rem;line-height:1.3}#t-prix b{font-family:'Oswald',sans-serif;font-size:1.7rem;margin:0 4px}
+#z-badge{background:var(--rouge);border-radius:8px;padding:16px 16px 14px;margin:0 0 16px}#z-badge .field{margin:0}#z-badge label{color:#fff;font-family:'Oswald',sans-serif;font-weight:700;font-size:1.5rem;line-height:1.2;display:block;margin-bottom:8px}#z-badge select{border:3px solid var(--jaune);background-color:#fff;color:var(--noir);font-weight:700}#t-prix{color:#fff;margin:12px 0 0;font-size:1.02rem;line-height:1.3}#t-etud{color:#fff;margin:8px 0 0;font-size:.86rem;line-height:1.35}#t-prix b{font-family:'Oswald',sans-serif;font-size:1.7rem;margin:0 4px}
 .tarifs{display:grid;gap:8px;margin-bottom:14px}[hidden]{display:none!important}.tarifs .tarif{display:block;cursor:pointer;margin:0}.tarifs .tarif small{color:var(--muted)}.tarifs .tarif:has(input:checked){background:#fdf1f0}
 .code{margin:4px 0 6px;font-size:.85rem}.code summary{cursor:pointer;color:var(--muted)}.code input{margin-top:6px;width:100%;padding:10px;border:1px solid #bbb;border-radius:4px;font-size:1rem}
 .field{margin-bottom:10px}
@@ -254,7 +254,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   <h2>Choisissez votre soirée</h2>
   <div class="pastilles">
     <div class="pp"><b id="prix-tete">25 €</b><span>la place</span></div>
-    <div class="pp red"><b>15 €</b><span>demandeurs d'emploi et étudiants</span></div>
+    <div class="pp red"><b>15 €</b><span>demandeur d'emploi (ou étudiant)</span></div>
   </div>
   <p class="etape">Votre ville</p>
   <div class="vchoix" id="villes"><span class="vide">Chargement…</span></div>
@@ -308,6 +308,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
             <option>Je viens juste voir la pièce</option>
           </select></div>
         <p id="t-prix" hidden></p>
+        <p id="t-etud">Demandeur d'emploi (ou étudiant) : 15 € avec le badge « Je cherche un poste de… »</p>
       </div>
       <div class="field" id="z-ent" hidden><label for="f-ent">Votre entreprise</label><input id="f-ent" maxlength="80" autocomplete="organization"></div>
       <div class="field" id="z-ligne"><label for="f-ligne">Complétez votre badge en une ligne</label><input id="f-ligne" maxlength="90" placeholder="Ex. : commercial"></div>
@@ -440,7 +441,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
     g('z-reduit').hidden=!job;
     if(job){ r.checked=true; g('msg').className='msg'; }
     else { n.checked=true; if(g('msg').textContent===MSG_R) g('msg').className='msg'; }
-    var v=g('f-etiq').value; g('t-prix').hidden=!v; g('t-prix').innerHTML='Votre place : <b>'+(job?15:prixN())+' €</b>'+(job?'(demandeurs d\'emploi et étudiants)':'');
+    var v=g('f-etiq').value; g('t-prix').hidden=!v; g('t-prix').innerHTML='Votre place : <b>'+(job?15:prixN())+' €</b>'+(job?'demandeur d\'emploi (ou étudiant)':''); g('t-etud').hidden=job||v===REC;
     majT(); }
   function net(x){ return String(x||'').replace(/\s+/g,' ').trim(); }
   function show(k,t){ var m=g('msg'); m.className='msg '+k; m.innerHTML=t; }
