@@ -34,16 +34,14 @@ header{padding:34px 0 26px;border-bottom:4px solid var(--rouge)}
 section{padding:38px 0}
 h2{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(28px,6vw,40px);line-height:1.15;margin-bottom:16px}
 /* Le principe */
-.etiq{background:var(--gris);border-left:5px solid var(--jaune);padding:18px 20px;margin-bottom:22px}
-.etiq b{display:block;font-family:'Oswald',sans-serif;font-weight:700;font-size:1.05rem;margin-bottom:8px}
-.etiq ul{list-style:none}
-.etiq li{background:#fff;border:2px dashed #bbb;border-radius:8px;padding:8px 12px;margin:6px 0;font-weight:600}
-.etiq p{margin-top:8px;color:var(--muted);font-size:.95rem}
 .prog{list-style:none;border-top:2px solid var(--noir)}
 .prog li{display:grid;grid-template-columns:4.6em 1fr;gap:10px;padding:14px 0;border-bottom:1px solid #ddd}
 .prog .h{font-family:'Oswald',sans-serif;font-weight:700;color:var(--rouge);font-size:1.25rem}
 .prog .t{font-weight:800}
 .prog p{margin-top:4px}
+.badges{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin:10px 0 8px}
+.affs{display:flex;gap:10px;margin:12px 0 4px}.affs img{width:104px;max-width:48%;height:auto;display:block;border-radius:4px;cursor:zoom-in}
+.badges span{border:2px dashed #bbb;border-radius:8px;padding:7px 12px;font-weight:600}
 .note{font-size:.88rem;color:var(--muted);margin-top:10px}
 .intro{max-width:680px;margin-bottom:12px;font-size:1.08rem}
 .qui{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
@@ -86,16 +84,26 @@ h2{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(28px,6vw,40px
 .tout{list-style:none;border-top:2px solid var(--noir);margin-bottom:26px}.tout li{padding:10px 0;border-bottom:1px solid #ddd;cursor:pointer}.tout li span{color:var(--muted);font-size:.92rem}.tout li:hover b{color:var(--rouge)}
 .vide{color:var(--muted)}
 /* 25/12/2026 (Thierry) : early bird = Carré Or pour toute réservation faite au moins 15 jours avant */
-.tot{border:3px solid var(--rouge);border-radius:10px;background:#fffbea;padding:18px 18px 16px;margin:26px 0 6px}
-.tot h2{font-size:clamp(24px,6vw,34px);margin:0 0 8px;color:var(--rouge)}
-.tot>p{font-size:1.05rem;margin:0 0 12px}
-.tot ol{list-style:none;counter-reset:a}
-.tot li{counter-increment:a;display:grid;grid-template-columns:2.1em 1fr;gap:12px;align-items:start;padding:11px 0;border-top:1px solid #ecdca0;line-height:1.4}
-.tot li:before{content:counter(a);font-family:'Oswald',sans-serif;font-weight:700;font-size:1.25rem;line-height:2.1rem;width:2.1rem;height:2.1rem;text-align:center;border-radius:50%;background:var(--jaune);color:var(--noir)}
-.tot li b{font-size:1.08rem}
-.tot .cta{margin-top:12px}
+/* 27/12/2026 (Thierry) : encadré placé après le planning, pastilles redessinées */
+.tot{position:relative;border:3px solid var(--noir);border-radius:10px;background:#fff;padding:24px 18px 20px;margin:26px 0 14px}
+.tot h2{font-size:clamp(26px,6.4vw,36px);margin:0 0 10px;padding-right:86px}
+.tot>p{font-size:1.05rem;margin:0 0 8px}
+.tot .stk{position:absolute;top:-24px;right:10px;width:92px;height:92px;border-radius:50%;background:var(--rouge);color:#fff;border:3px solid #fff;outline:3px solid var(--rouge);transform:rotate(9deg);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-weight:700;font-size:.92rem;line-height:1}
+.tot .stk b{font-size:2.5rem;line-height:1}
+.tot ol{list-style:none}
+.tot li{display:grid;grid-template-columns:62px 1fr;gap:14px;align-items:start;padding:16px 0;border-top:1px solid #ddd;line-height:1.42}
+.tot ol li:first-child{border-top:0}
+.tot li:before{content:"";width:62px;height:62px;border-radius:50%;background:var(--jaune) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1a1a' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12V6a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v6'/%3E%3Cpath d='M4 11v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M7 14h10M7 18v3M17 18v3'/%3E%3C/svg%3E") center/34px no-repeat;transform:rotate(-6deg)}
+.tot li:nth-child(2):before{background:var(--rouge) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='2.5' width='6' height='11' rx='3'/%3E%3Cpath d='M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7'/%3E%3C/svg%3E") center/34px no-repeat;transform:rotate(5deg)}
+.tot li:nth-child(3):before{background:var(--noir) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5c842' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12v9h16v-9M2.5 7.5h19V12h-19zM12 7.5V21M12 7.5S10.500 3 8 3a2.250 2.250 0 0 0 0 4.500zM12 7.500S13.500 3 16 3a2.250 2.250 0 0 1 0 4.500z'/%3E%3C/svg%3E") center/34px no-repeat;transform:rotate(-4deg)}
+.tot li b{font-size:1.1rem}
+.tot .pil{display:inline-block;background:var(--jaune);color:var(--noir);font-weight:800;font-size:.95rem;border-radius:999px;padding:3px 13px;margin:2px 0 5px}
+.tot .pil.rec{background:var(--rouge);color:#fff}
+.tot li .r,.tot li .c{margin-top:9px}
+#pop-tot[data-p=r] .c,#pop-tot[data-p=c] .r,#pop-tot[data-p=v] li:nth-child(3) .r,#pop-tot[data-p=v] li:nth-child(3) .pil{display:none}
+.tot .cta{margin-top:8px}
 .tot .jeu{display:flex;gap:10px;margin:10px 0 2px}.tot .jeu img{width:130px;max-width:48%;height:auto;display:block;border-radius:5px;cursor:zoom-in}
-.boite .tot{margin:16px 0;padding:14px 14px 8px}.boite .tot h5{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.25rem;line-height:1.2;margin:0 0 6px;color:var(--rouge)}.boite .tot>p{font-size:1rem;margin:0 0 8px}.boite .tot li{padding:8px 0}
+.boite .tot{margin:16px 0;padding:14px 14px 8px}.boite .tot h5{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.25rem;line-height:1.2;margin:0 0 6px;color:var(--rouge)}.boite .tot>p{font-size:1rem;margin:0 0 8px}.boite .tot li{padding:9px 0;grid-template-columns:48px 1fr;gap:12px}.boite .tot li:before{width:48px;height:48px;background-size:27px}
 .sl .orj{display:inline-block;background:var(--jaune);color:var(--noir);font-weight:800;font-size:.85rem;border-radius:4px;padding:2px 8px;margin-top:5px}
 /* Pop-up */
 #pop{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;z-index:20;overflow-y:auto;padding:16px}
@@ -175,17 +183,6 @@ footer{margin-top:30px;padding:24px 18px 34px;border-top:1px solid #e5e5e5;text-
   <a class="cta" href="#planning">Choisir ma ville &rarr;</a>
 </header>
 
-<aside class="tot" id="tot">
-  <h2>Pourquoi réserver le plus tôt possible ?</h2>
-  <p><b>Réservez au moins 15 jours à l'avance et bénéficiez de 3 avantages :</b></p>
-  <ol>
-      <li><div><b>Votre placement en Carré Or</b><br>Vous êtes assis dans les premiers rangs.</div></li>
-      <li><div><b>Vous cherchez un job :</b> vous êtes informé des entreprises qui viennent recruter sur place, dès qu'elles s'inscrivent. Vous pouvez vous préparer.<br><b>Vous recrutez :</b> vous êtes assuré d'avoir l'une des 10 places disponibles sur scène.</div></li>
-      <li><div><b>Un cadeau surprise</b><br>Il vous attend sur place, à votre arrivée.<br><b>Vous recrutez :</b> le jeu ON VOUS RAPPELLERA vous est offert. Le jeu de société qui vous aide à créer votre fiche de poste en équipe.<div class="jeu"><img src="https://jobcomedyclub.com/images/jeu/jeu-ovr-boite.jpg" alt="La boîte du jeu ON VOUS RAPPELLERA"><img src="https://jobcomedyclub.com/images/jeu/jeu-ovr-plateau.jpg" alt="Le plateau du jeu ON VOUS RAPPELLERA"></div></div></li>
-  </ol>
-  <a class="cta" href="#planning">Je réserve ma place &rarr;</a>
-</aside>
-
 <section>
   <h2>Une soirée pas comme les autres</h2>
   <p class="intro">Recruteurs, candidats, salariés curieux : tout le monde se retrouve dans la même salle. Avant le spectacle, ceux qui recrutent et ceux qui cherchent montent sur scène. Puis on rit, on réfléchit, et on finit au bar à échanger ses coordonnées.</p>
@@ -195,21 +192,16 @@ footer{margin-top:30px;padding:24px 18px 34px;border-top:1px solid #e5e5e5;text-
 
 <section>
   <h2>Le déroulé</h2>
-  <div class="etiq">
-    <b>À l'entrée : votre badge</b>
-    <ul>
-      <li>Je recrute un/une…</li>
-      <li>Je cherche un poste de…</li>
-      <li>Je viens juste voir la pièce</li>
-    </ul>
-    <p>Avec une ligne pour vous présenter.</p>
-  </div>
   <ul class="prog">
-    <li><span class="h">1</span><div><span class="t">Accueil</span><p>On vous remet votre badge : chacun sait tout de suite à qui parler.</p></div></li>
+    <li><span class="h">1</span><div><span class="t">Accueil</span><p>On vous remet votre badge : chacun sait tout de suite à qui parler.</p>
+      <div class="badges"><span>Je recrute un/une…</span><span>Je cherche un poste de…</span><span>Je viens juste voir la pièce</span></div>
+      <p>Avec une ligne pour vous présenter.</p></div></li>
     <li><span class="h">2</span><div><span class="t">Montez sur scène, 1 heure avant le spectacle</span>
       <p>Vous recrutez ? 3 minutes pour présenter vos offres d'emploi à toute la salle, interviewé sur scène.</p>
       <p>Vous cherchez un emploi ? Une minute pour vous présenter aux employeurs présents. Pensez à apporter quelques CV.</p></div></li>
-    <li><span class="h">3</span><div><span class="t">Le spectacle</span><p>Un spectacle qui parle d'entreprise, de recrutement, de management et/ou d'entrepreneuriat, écrit par un professionnel du recrutement. Vous allez rire, et il va vous faire réfléchir.</p></div></li>
+    <li><span class="h">3</span><div><span class="t">Le spectacle</span><p>Un spectacle qui parle d'entreprise, de recrutement, de management et/ou d'entrepreneuriat, écrit par un professionnel du recrutement. Vous allez rire, et il va vous faire réfléchir.</p>
+      <div class="jeu affs"><img src="https://jobcomedyclub.com/images/jobcomedyclub/affiche-tous-chomeurs.jpg" alt="Affiche du spectacle TOUS CHÔMEURS ?" loading="lazy"><img src="https://jobcomedyclub.com/images/jobcomedyclub/affiche-ovr.jpg" alt="Affiche du spectacle ON VOUS RAPPELLERA" loading="lazy"></div>
+      <p>Un seul spectacle par soirée, indiqué sur chaque date.</p></div></li>
     <li><span class="h">4</span><div><span class="t">Le débrief</span><p>Les conseils pour trouver un job, recruter ou entreprendre.</p></div></li>
     <li><span class="h">5</span><div><span class="t">Networking au bar</span><p>On prolonge au bar entre recruteurs et professionnels ouverts au marché, et on se fixe des rendez-vous.</p></div></li>
   </ul>
@@ -255,6 +247,17 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   <div class="vchoix" id="villes"><span class="vide">Chargement…</span></div>
   <div class="tabv" id="tableau"></div>
 </section>
+<aside class="tot" id="tot">
+  <div class="stk" aria-hidden="true"><b>3</b>avantages</div>
+  <h2>Pourquoi réserver le plus tôt possible ?</h2>
+  <p><b>Réservez au moins 15 jours à l'avance et bénéficiez de 3 avantages :</b></p>
+  <ol>
+      <li><div><b>Votre placement en Carré&nbsp;Or</b><br>Vous êtes assis dans les premiers rangs.</div></li>
+      <li><div><b>Optimisez vos chances !</b><div class="r"><span class="pil rec">Vous êtes recruteur ?</span><p>Vous vous assurez une place sur scène.</p></div><div class="c"><span class="pil">Vous êtes candidat ?</span><p>Vous êtes informé au fil de l'eau des entreprises qui recrutent.</p></div></div></li>
+      <li><div><b>Un cadeau vous attend à l'entrée</b><div class="r"><span class="pil rec">Vous êtes recruteur ?</span><p>Le jeu ON VOUS RAPPELLERA, le jeu de société qui vous aide à créer votre fiche de poste en équipe.</p><div class="jeu"><img src="https://jobcomedyclub.com/images/jeu/jeu-ovr-boite.jpg" alt="La boîte du jeu ON VOUS RAPPELLERA" loading="lazy"><img src="https://jobcomedyclub.com/images/jeu/jeu-ovr-plateau.jpg" alt="Le plateau du jeu ON VOUS RAPPELLERA" loading="lazy"></div></div><div class="c"><span class="pil">Vous êtes candidat ?</span><p>Un souvenir surprise du spectacle.</p></div></div></li>
+  </ol>
+  <a class="cta" href="#planning">Je réserve ma place &uarr;</a>
+</aside>
 <section id="offrir" class="offrir">
   <h2><span class="noel-only">🎄 Offrez un billet open pour Noël</span><span class="hors-noel">🎁 Offrez un billet open</span></h2>
   <p class="noel-only">Valable sur la soirée de son choix, dans toutes nos villes, sur toutes nos dates 2027. Vous recevez aussitôt un joli document à imprimer et à glisser sous le sapin, et un mail à lui transmettre.</p>
@@ -277,9 +280,9 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
         <h5>Pourquoi réserver le plus tôt possible ?</h5>
         <p><b>Réservez jusqu'au <span id="tot-date"></span> inclus et bénéficiez de 3 avantages :</b></p>
         <ol>
-      <li><div><b>Votre placement en Carré Or</b><br>Vous êtes assis dans les premiers rangs.</div></li>
-      <li><div id="tot-2"><b>Les entreprises présentes, dès leur inscription</b><br>Vous êtes informé des entreprises qui viennent recruter sur place. Vous pouvez vous préparer.</div></li>
-      <li><div id="tot-3"><b>Un cadeau surprise</b><br>Il vous attend sur place, à votre arrivée.</div></li>
+      <li><div><b>Votre placement en Carré&nbsp;Or</b><br>Vous êtes assis dans les premiers rangs.</div></li>
+      <li><div><b>Optimisez vos chances !</b><div class="r"><span class="pil rec">Vous êtes recruteur ?</span><p>Vous vous assurez une place sur scène.</p></div><div class="c"><span class="pil">Vous êtes candidat ?</span><p>Vous êtes informé au fil de l'eau des entreprises qui recrutent.</p></div></div></li>
+      <li><div><b>Un cadeau vous attend à l'entrée</b><div class="r"><span class="pil rec">Vous êtes recruteur ?</span><p>Le jeu ON VOUS RAPPELLERA, le jeu de société qui vous aide à créer votre fiche de poste en équipe.</p><div class="jeu"><img src="https://jobcomedyclub.com/images/jeu/jeu-ovr-boite.jpg" alt="La boîte du jeu ON VOUS RAPPELLERA" loading="lazy"><img src="https://jobcomedyclub.com/images/jeu/jeu-ovr-plateau.jpg" alt="Le plateau du jeu ON VOUS RAPPELLERA" loading="lazy"></div></div><div class="c"><span class="pil">Vous êtes candidat ?</span><p>Un souvenir surprise du spectacle.</p></div></div></li>
         </ol>
       </div>
       <h4 id="r-titre">Réservez vos places</h4>
@@ -412,9 +415,8 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   g('f-qty').addEventListener('input',majT);
   g('f-etiq').addEventListener('change',function(){ var v=this.value; g('z-ligne').hidden=(v==='Je viens juste voir la pièce');
     var sc={'Je recrute un/une…':'Je souhaite monter sur scène 3 minutes pour présenter mon offre d\'emploi (gratuit, 10 créneaux par soirée)','Je cherche un poste de…':'Je souhaite monter sur scène une minute pour me présenter aux employeurs (gratuit, 10 créneaux par soirée)'}[v];
-    g('tot-2').innerHTML=(v===REC)?'<b>Votre place sur scène</b><br>Vous êtes assuré d\'avoir l\'une des 10 places disponibles pour recruter.':'<b>Les entreprises présentes, dès leur inscription</b><br>Vous êtes informé des entreprises qui viennent recruter sur place. Vous pouvez vous préparer.';
-    /* 25/12/2026 (Thierry) : entreprises = le jeu ON VOUS RAPPELLERA à la place du cadeau surprise */
-    g('tot-3').innerHTML=(v===REC)?'<b>Le jeu ON VOUS RAPPELLERA vous est offert</b><br>Le jeu de société qui vous aide à créer votre fiche de poste en équipe.<div class="jeu"><img src="https://jobcomedyclub.com/images/jeu/jeu-ovr-boite.jpg" alt="La boîte du jeu ON VOUS RAPPELLERA"><img src="https://jobcomedyclub.com/images/jeu/jeu-ovr-plateau.jpg" alt="Le plateau du jeu ON VOUS RAPPELLERA"></div>':'<b>Un cadeau surprise</b><br>Il vous attend sur place, à votre arrivée.';
+    /* 27/12/2026 (Thierry) : l'encadré ne garde que les avantages du badge choisi (les deux publics si aucun) */
+    g('pop-tot').dataset.p=v===REC?'r':v===JOB?'c':v?'v':'';
     g('z-ent').hidden=(v!==REC); g('z-scene').hidden=!sc; g('z-scene').dataset.vu=sc?'1':''; g('f-scene').checked=false; if(sc) g('t-scene').textContent=sc; majR(); });
   /* 26/12/2026 (Thierry) : recruteur qui monte sur scène = engagement en cas d'embauche : 300 € HT au JOB COMEDY CLUB, qui en partage la moitié avec le spectateur si le candidat a été recommandé */
   function majPrime(){ var o=!CAD()&&g('f-etiq').value===REC&&g('f-scene').checked; g('z-prime').hidden=!o; if(!o) g('f-prime').checked=false; }
