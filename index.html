@@ -41,6 +41,8 @@ h2{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(28px,6vw,40px
 .prog p{margin-top:4px}
 .badges{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin:10px 0 8px}
 .affs{display:flex;gap:10px;margin:12px 0 4px}.affs img{width:104px;max-width:48%;height:auto;display:block;border-radius:4px;cursor:zoom-in}
+.vid{position:relative;min-width:0;padding:0;border:0;background:none;cursor:pointer;display:block}.vid video{width:100%;height:auto;display:block;border-radius:5px;pointer-events:none;border:2px solid var(--noir);box-sizing:border-box}.vid:after{content:"";position:absolute;left:50%;top:7%;width:24%;aspect-ratio:1;margin-left:-12%;border-radius:50%;background:var(--rouge) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M9 6.500v11l9-5.500z'/%3E%3C/svg%3E") center/72% no-repeat}
+#vid-grand{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:12px}#vid-grand.on{display:flex}#vid-grand video{max-width:100%;max-height:92vh;width:auto;height:auto;border-radius:6px}#vid-grand button{position:absolute;top:8px;right:10px;width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:#1a1a1a;font-size:1.8rem;line-height:1;cursor:pointer;z-index:1}
 .badges span{border:2px dashed #bbb;border-radius:8px;padding:7px 12px;font-weight:600}
 .note{font-size:.88rem;color:var(--muted);margin-top:10px}
 .intro{max-width:680px;margin-bottom:12px;font-size:1.08rem}
@@ -211,7 +213,12 @@ footer{margin-top:30px;padding:24px 18px 34px;border-top:1px solid #e5e5e5;text-
 
 <section>
   <h2>La soirée en 1 min 30</h2>
-  <div class="rangee"><video controls playsinline preload="metadata" style="flex:0.8;min-width:0;width:100%;height:auto;margin:0;border-radius:5px" poster="https://jobcomedyclub.com/videos/jobcomedyclub/jcc-video-promo-affiche.jpg"><source src="https://jobcomedyclub.com/videos/jobcomedyclub/jcc-video-promo.mp4?v=3" type="video/mp4"></video><img style="flex:1.416" src="https://jobcomedyclub.com/images/touschomeurs/citations/18.jpg" alt="TOUS CHÔMEURS ?" loading="lazy"><img style="flex:1.549" src="https://jobcomedyclub.com/images/jobcomedyclub/ovr-troupe-paris-honnetete.jpg" alt="ON VOUS RAPPELLERA, la troupe" loading="lazy"></div>
+  <div class="rangee"><img style="flex:0.75" src="https://jobcomedyclub.com/images/jobcomedyclub/soiree-job-comedy-club-scene.jpg" alt="Le public et les passages sur scène, une soirée au JOB COMEDY CLUB" loading="lazy"><button type="button" class="vid" id="vid-jcc" style="flex:0.8" aria-label="Voir la vidéo de la soirée, 1 min 30"><video playsinline preload="metadata" poster="https://jobcomedyclub.com/videos/jobcomedyclub/jcc-video-promo-titre.jpg"><source src="https://jobcomedyclub.com/videos/jobcomedyclub/jcc-video-promo.mp4?v=3" type="video/mp4"></video></button><img style="flex:1.333" src="https://jobcomedyclub.com/images/jobcomedyclub/ovr-scene-johana-pascal-table.jpg" alt="Le spectacle, ON VOUS RAPPELLERA sur scène" loading="lazy"></div>
+  <script>/* 27/12/2026 (Thierry) : la vidéo entre deux photos, elle s'ouvre en grand quand on la touche */
+  (function(){var b=document.getElementById('vid-jcc'),v=b.querySelector('video'),d=document.createElement('div');d.id='vid-grand';d.innerHTML='<button type="button" aria-label="Fermer">&times;</button>';
+    function fin(){ if(!d.classList.contains('on')) return; v.pause(); v.controls=false; b.appendChild(v); d.classList.remove('on'); document.body.style.overflow=''; }
+    b.addEventListener('click',function(){ if(d.classList.contains('on')) return; if(!d.parentNode) document.body.appendChild(d); d.appendChild(v); v.controls=true; d.classList.add('on'); document.body.style.overflow='hidden'; var r=v.play(); if(r&&r.catch) r.catch(function(){}); });
+    d.addEventListener('click',function(e){ if(e.target!==v) fin(); }); document.addEventListener('keydown',function(e){ if(e.key==='Escape') fin(); }); v.addEventListener('ended',fin); })();</script>
 </section>
 <section>
   <h2>Pour qui ?</h2>
@@ -239,7 +246,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
 </script>
 <div id="avis-jcc" hidden><div><span class="m" id="avj-m"></span> / 5</div><div class="a" id="avj-n"></div><div class="q" id="avj-q"></div></div>
 </section>
-<div class="rangee"><img style="flex:1.333" src="https://jobcomedyclub.com/images/jobcomedyclub/ovr-lyon-troupe.jpg" alt="La troupe d'ON VOUS RAPPELLERA à Lyon" loading="lazy"><img style="flex:1.416" src="https://jobcomedyclub.com/images/touschomeurs/citations/12.jpg" alt="TOUS CHÔMEURS ?" loading="lazy"><img style="flex:0.748" src="https://jobcomedyclub.com/images/jobcomedyclub/soiree-job-comedy-club-scene.jpg" alt="Les employeurs sur scène" loading="lazy"></div>
+<div class="rangee"><img style="flex:1.333" src="https://jobcomedyclub.com/images/jobcomedyclub/ovr-lyon-troupe.jpg" alt="La troupe d'ON VOUS RAPPELLERA à Lyon" loading="lazy"><img style="flex:1.416" src="https://jobcomedyclub.com/images/touschomeurs/citations/12.jpg" alt="TOUS CHÔMEURS ?" loading="lazy"></div>
 
 <section id="planning">
   <h2>Choisissez votre soirée</h2>
