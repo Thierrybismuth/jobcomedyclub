@@ -40,7 +40,9 @@ h2{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(28px,6vw,40px
 .prog .t{font-weight:800}
 .prog p{margin-top:4px}
 .badges{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 8px}
-.affs{display:flex;gap:10px;margin:12px 0 4px}.affs img{width:104px;max-width:48%;height:auto;display:block;border-radius:4px;cursor:zoom-in}
+.affs{display:flex;gap:10px;margin:12px 0 4px}@media(max-width:560px){.boite .postits span{min-width:0;font-size:.95rem;padding:10px 6px;overflow-wrap:break-word}}
+.affs button{width:124px;max-width:calc(50% - 5px);padding:0;border:0;background:none;font:inherit;color:var(--rouge);font-weight:800;font-size:.95rem;text-align:left;cursor:pointer}.affs img{width:100%;height:auto;display:block;border-radius:4px;margin-bottom:4px}.affs button:hover span{text-decoration:underline}
+.pres{border:1px solid #ddd;border-radius:6px;padding:11px 14px;margin:12px 0}.pres summary{cursor:pointer;font-weight:800;color:var(--rouge)}.pres[open] summary{margin-bottom:12px}#pop-seance{padding-right:44px}
 .vid{position:relative;min-width:0;padding:0;border:0;background:none;cursor:pointer;display:block}.vid video{width:100%;height:auto;display:block;border-radius:5px;pointer-events:none;border:2px solid var(--noir);box-sizing:border-box}.vid:after{content:"";position:absolute;left:50%;top:7%;width:24%;aspect-ratio:1;margin-left:-12%;border-radius:50%;background:var(--rouge) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M9 6.500v11l9-5.500z'/%3E%3C/svg%3E") center/72% no-repeat}
 #vid-grand{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:12px}#vid-grand.on{display:flex}#vid-grand video{max-width:100%;max-height:92vh;width:auto;height:auto;border-radius:6px}#vid-grand button{position:absolute;top:8px;right:10px;width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:#1a1a1a;font-size:1.8rem;line-height:1;cursor:pointer;z-index:1}
 .badges span{border:2px dashed #bbb;border-radius:8px;padding:7px 10px;font-weight:600;font-size:.94rem;white-space:nowrap}
@@ -211,7 +213,7 @@ footer{margin-top:30px;padding:24px 18px 34px;border-top:1px solid #e5e5e5;text-
       <div class="duo"><div><b>Vous recrutez&nbsp;?</b><strong>3 minutes</strong><p>pour présenter vos offres d'emploi à toute la salle, interviewé sur scène.</p></div>
       <div><b>Vous cherchez un emploi&nbsp;?</b><strong>1 minute</strong><p>pour vous présenter aux employeurs présents. Pensez à apporter quelques CV.</p></div></div></div></li>
     <li><span class="h">3</span><div><span class="t">Le spectacle</span><p>Un spectacle qui parle d'entreprise, de recrutement, de management et/ou d'entrepreneuriat, écrit par un professionnel du recrutement. Vous allez rire, et il va vous faire réfléchir.</p>
-      <div class="jeu affs"><img src="https://jobcomedyclub.com/images/jobcomedyclub/affiche-tous-chomeurs.jpg" alt="Affiche du spectacle TOUS CHÔMEURS ?" loading="lazy"><img src="https://jobcomedyclub.com/images/jobcomedyclub/affiche-ovr.jpg" alt="Affiche du spectacle ON VOUS RAPPELLERA" loading="lazy"></div>
+      <div class="affs"><button type="button" data-spec="TC"><img src="https://jobcomedyclub.com/images/jobcomedyclub/affiche-tous-chomeurs.jpg" alt="Affiche du spectacle TOUS CHÔMEURS ?" loading="lazy"><span>Découvrir &rarr;</span></button><button type="button" data-spec="OVR"><img src="https://jobcomedyclub.com/images/jobcomedyclub/affiche-ovr.jpg" alt="Affiche du spectacle ON VOUS RAPPELLERA" loading="lazy"><span>Découvrir &rarr;</span></button></div>
       <p><b>Spectacles joués en alternance.</b></p></div></li>
     <li><span class="h">4</span><div><span class="t">Le débrief</span><p>Les conseils pour trouver un job, recruter ou entreprendre.</p></div></li>
     <li><span class="h">5</span><div><span class="t">Networking au bar</span><p>On prolonge au bar entre recruteurs et professionnels ouverts au marché, et on se fixe des rendez-vous.</p></div></li>
@@ -291,9 +293,9 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
 <div id="pop" role="dialog" aria-modal="true">
   <div class="boite">
     <button class="fermer" type="button" aria-label="Fermer">&times;</button>
-    <div id="pop-contenu"></div>
     <div class="seance" id="pop-seance"></div>
-    <div class="resa">
+    <div id="pop-contenu"></div>
+    <div class="resa" id="pop-resa">
       <h4 id="r-titre">Réservez vos places</h4>
       <div id="z-badge">
         <div class="field"><label for="f-etiq">Votre badge</label>
@@ -408,7 +410,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
     var c=e.target.closest('.sl'); if(!c) return;
     S=LISTE.filter(function(s){return s.code===c.dataset.c;})[0]; if(!S) return; window.JCC_S=S;
     var p=SPEC[typeDe(S)];
-    g('pop-contenu').innerHTML=p.html; /* 21/12/2026 (Thierry) : pop-ups sans diaporama (TOUS CHÔMEURS ? et ON VOUS RAPPELLERA), la vidéo suffit */
+    g('pop-contenu').innerHTML='<details class="pres"><summary>Découvrir le spectacle</summary>'+p.html+'</details>'; g('pop-resa').hidden=false; /* 28/12/2026 (Thierry) : présentation enroulée, elle est aussi sur la page (affiches) */ /* 21/12/2026 (Thierry) : pop-ups sans diaporama (TOUS CHÔMEURS ? et ON VOUS RAPPELLERA), la vidéo suffit */
     var mh=/^(\d+)h(.*)$/.exec(S.heure||''), HS=mh?(mh[1]-1)+'h'+mh[2]:''; /* 22/12/2026 (Thierry) : passages sur scène 1 heure avant le lever de rideau, à chaque séance */
     g('pop-seance').innerHTML='<b>'+esc(p.nom)+' — '+esc(S.ville)+'</b><br>'+esc(S.jour)+(S.code==='TLS-0121-2030'?'<br>dès 19h, prenez un verre ou dînez sur place, à la carte (pendant les passages sur scène)':'')/* 24/12/2026 (Thierry) : Toulouse, dîner dès 19h */+(HS?'<br>passages sur scène à partir de '+esc(HS):'')+'<br>lever de rideau '+esc(S.heure)/* 28/12/2026 (Thierry) : ordre chronologique */+'<br>'+esc(S.theatre)+' — '+esc(S.adresse);
     g('pop-seance').hidden=false; g('f-cad').checked=false; g('f-cad').disabled=false; g('z-cadchk').hidden=true; /* 28/12/2026 (Thierry) : le cadeau se prend depuis la page, pas dans la réservation d'une date */ modeCad();
@@ -417,6 +419,15 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   });
   function fermer(){ g('pop').classList.remove('on'); document.body.style.overflow=''; var v=g('pop').querySelector('video'); if(v) v.pause(); }
   g('pop').querySelector('.fermer').addEventListener('click',fermer);
+  /* 28/12/2026 (Thierry) : les 2 affiches de la page ouvrent la présentation du spectacle */
+  document.querySelectorAll('.affs button').forEach(function(b){ b.addEventListener('click',function(){
+    var k=b.dataset.spec, dates=LISTE.some(function(s){ return typeDe(s)===k; });
+    g('pop-contenu').innerHTML=SPEC[k].html+(dates?'<button type="button" class="go" id="pres-go">Je réserve ma place &rarr;</button>':'');
+    g('pop-seance').hidden=true; g('pop-resa').hidden=true;
+    if(dates) g('pres-go').addEventListener('click',function(){ fermer(); g('planning').scrollIntoView({behavior:'smooth',block:'start'}); });
+    g('pop').classList.add('on'); g('pop').scrollTop=0; document.body.style.overflow='hidden';
+  }); });
+  g('pop-contenu').addEventListener('toggle',function(e){ var v=e.target.querySelector&&e.target.querySelector('video'); if(v&&!e.target.open) v.pause(); },true);
   g('pop').addEventListener('click',function(e){ if(e.target===g('pop')) fermer(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') fermer(); });
 
@@ -486,7 +497,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
     if(c){ g('z-reduit').hidden=false; document.querySelector('input[name=tarif][value=reduit]').checked=true; majT(); } else majR(); }
   g('f-cad').addEventListener('change',modeCad);
   g('o-go').addEventListener('click',function(){
-    S=null;
+    S=null; g('pop-resa').hidden=false;
     g('pop-contenu').innerHTML='<h3 class="ovr">'+(NOEL?'🎄 Offrez un billet open pour Noël':'🎁 Offrez un billet open')+'</h3><p><b>JOB COMEDY CLUB</b> — la soirée emploi au théâtre : ON VOUS RAPPELLERA et TOUS CHÔMEURS ?, dans toutes nos villes.</p>';
     g('pop-seance').hidden=true; g('f-cad').checked=true; g('f-cad').disabled=true; g('z-cadchk').hidden=false; modeCad(); g('btn').disabled=false;
     g('pop').classList.add('on'); g('pop').scrollTop=0; document.body.style.overflow='hidden';
