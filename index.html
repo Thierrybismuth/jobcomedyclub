@@ -109,7 +109,6 @@ h2{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(28px,6vw,40px
 .tot .pil{display:inline-block;background:var(--jaune);color:var(--noir);font-weight:800;font-size:.95rem;border-radius:999px;padding:3px 13px;margin:2px 0 5px}
 .tot .pil.rec{background:var(--rouge);color:#fff}
 .tot li .r,.tot li .c{margin-top:9px}
-#pop-tot[data-p=r] .c,#pop-tot[data-p=c] .r,#pop-tot[data-p=v] li:nth-child(3) .r,#pop-tot[data-p=v] li:nth-child(3) .pil{display:none}
 .tot .cta{margin-top:8px}
 .tot .jeu{display:flex;gap:10px;margin:10px 0 2px}.tot .jeu img{width:130px;max-width:48%;height:auto;display:block;border-radius:5px;cursor:zoom-in}
 .boite .tot{margin:16px 0;padding:14px 14px 8px}.boite .tot h5{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.25rem;line-height:1.2;margin:0 0 6px;color:var(--rouge)}.boite .tot>p{font-size:1rem;margin:0 0 8px}.boite .tot li{padding:9px 0;grid-template-columns:48px 1fr;gap:12px}.boite .tot li:before{width:48px;height:48px;background-size:27px}
@@ -255,7 +254,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
 </script>
 <div id="avis-jcc" hidden><h2 style="margin:0 0 6px">Ce qu'ils ont aimé</h2><div id="avj-f"></div><div><span class="m" id="avj-m"></span> / 5</div><div class="a" id="avj-n"></div><div class="q" id="avj-q"></div></div>
 </section>
-<div class="rangee"><img style="flex:1.333" src="https://jobcomedyclub.com/images/jobcomedyclub/ovr-lyon-troupe.jpg" alt="La troupe d'ON VOUS RAPPELLERA à Lyon" loading="lazy"><img style="flex:1.416" src="https://jobcomedyclub.com/images/touschomeurs/citations/12.jpg" alt="TOUS CHÔMEURS ?" loading="lazy"></div>
+<div class="rangee"><img style="flex:1.333" src="https://jobcomedyclub.com/images/jobcomedyclub/ovr-lyon-troupe.jpg" alt="La troupe d'ON VOUS RAPPELLERA à Lyon" loading="lazy"><img style="flex:1.416" src="https://jobcomedyclub.com/images/touschomeurs/citations/12.jpg" alt="TOUS CHÔMEURS ?" loading="lazy"><img style="flex:1.5" src="https://jobcomedyclub.com/images/jobcomedyclub/ovr-scene-telephones.jpg" alt="ON VOUS RAPPELLERA sur scène" loading="lazy"></div>
 
 <section id="planning">
   <h2>Choisissez votre soirée</h2>
@@ -296,15 +295,6 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
     <div id="pop-contenu"></div>
     <div class="seance" id="pop-seance"></div>
     <div class="resa">
-      <div class="tot" id="pop-tot" hidden>
-        <h5>Pourquoi réserver le plus tôt possible ?</h5>
-        <p><b>Réservez jusqu'au <span id="tot-date"></span> inclus et bénéficiez de 3 avantages :</b></p>
-        <ol>
-      <li><div><b>Votre placement en Carré&nbsp;Or</b><br>Vous êtes assis dans les premiers rangs.</div></li>
-      <li><div><b>Optimisez vos chances !</b><div class="r"><span class="pil rec">Vous êtes recruteur ?</span><p>Vous vous assurez une place sur scène.</p></div><div class="c"><span class="pil">Vous êtes candidat ?</span><p>Vous êtes informé au fil de l'eau des entreprises qui recrutent.</p></div></div></li>
-      <li><div><b>Un cadeau vous attend à l'entrée</b><div class="r"><span class="pil rec">Vous êtes recruteur ?</span><p>Le jeu ON VOUS RAPPELLERA, le jeu de société qui vous aide à créer votre fiche de poste en équipe.</p><div class="jeu"><img src="https://jobcomedyclub.com/images/jeu/jeu-ovr-boite.jpg" alt="La boîte du jeu ON VOUS RAPPELLERA" loading="lazy"><img src="https://jobcomedyclub.com/images/jeu/jeu-ovr-plateau.jpg" alt="Le plateau du jeu ON VOUS RAPPELLERA" loading="lazy"></div></div><div class="c"><span class="pil">Vous êtes candidat ?</span><p>Un cadeau du pack souvenir, à choisir sur place.</p><div class="jeu"><img src="https://jobcomedyclub.com/images/surprise/pack-souvenir.jpg" alt="Le pack souvenir : gourde, sous-main, affiche" loading="lazy"></div></div></div></li>
-        </ol>
-      </div>
       <h4 id="r-titre">Réservez vos places</h4>
       <div id="z-badge">
         <div class="field"><label for="f-etiq">Votre badge</label>
@@ -421,8 +411,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
     var p=SPEC[typeDe(S)];
     g('pop-contenu').innerHTML=p.html; /* 21/12/2026 (Thierry) : pop-ups sans diaporama (TOUS CHÔMEURS ? et ON VOUS RAPPELLERA), la vidéo suffit */
     var mh=/^(\d+)h(.*)$/.exec(S.heure||''), HS=mh?(mh[1]-1)+'h'+mh[2]:''; /* 22/12/2026 (Thierry) : passages sur scène 1 heure avant le lever de rideau, à chaque séance */
-    g('pop-seance').innerHTML='<b>'+esc(p.nom)+' — '+esc(S.ville)+'</b><br>'+esc(S.jour)+' · lever de rideau '+esc(S.heure)+(S.code==='TLS-0121-2030'?'<br>dès 19h, prenez un verre ou dînez sur place, à la carte (pendant les passages sur scène)':'')/* 24/12/2026 (Thierry) : Toulouse, dîner dès 19h */+(HS?'<br>passages sur scène à partir de '+esc(HS):'')+'<br>'+esc(S.theatre)+' — '+esc(S.adresse);
-    if(tot(S)) g('tot-date').textContent=jourOr(S);
+    g('pop-seance').innerHTML='<b>'+esc(p.nom)+' — '+esc(S.ville)+'</b><br>'+esc(S.jour)+(S.code==='TLS-0121-2030'?'<br>dès 19h, prenez un verre ou dînez sur place, à la carte (pendant les passages sur scène)':'')/* 24/12/2026 (Thierry) : Toulouse, dîner dès 19h */+(HS?'<br>passages sur scène à partir de '+esc(HS):'')+'<br>lever de rideau '+esc(S.heure)/* 28/12/2026 (Thierry) : ordre chronologique */+'<br>'+esc(S.theatre)+' — '+esc(S.adresse);
     g('pop-seance').hidden=false; g('f-cad').checked=false; g('f-cad').disabled=false; modeCad();
     g('msg').className='msg'; g('btn').disabled=false; majR();
     g('pop').classList.add('on'); g('pop').scrollTop=0; document.body.style.overflow='hidden';
@@ -440,7 +429,6 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   g('f-etiq').addEventListener('change',function(){ var v=this.value; g('z-ligne').hidden=(v==='Je viens juste voir la pièce');
     var sc={'Je recrute un/une…':'Je souhaite monter sur scène 3 minutes pour présenter mon offre d\'emploi (gratuit, 10 créneaux par soirée)','Je cherche un poste de…':'Je souhaite monter sur scène une minute pour me présenter aux employeurs (gratuit, 10 créneaux par soirée)'}[v];
     /* 27/12/2026 (Thierry) : l'encadré ne garde que les avantages du badge choisi (les deux publics si aucun) */
-    g('pop-tot').dataset.p=v===REC?'r':v===JOB?'c':v?'v':'';
     g('z-ent').hidden=(v!==REC); g('z-scene').hidden=!sc; g('z-scene').dataset.vu=sc?'1':''; g('f-scene').checked=false; if(sc) g('t-scene').textContent=sc; majR(); });
   /* 26/12/2026 (Thierry) : recruteur qui monte sur scène = engagement en cas d'embauche : 300 € HT au JOB COMEDY CLUB, qui en partage la moitié avec le spectateur si le candidat a été recommandé */
   function majPrime(){ var o=!CAD()&&g('f-etiq').value===REC&&g('f-scene').checked; g('z-prime').hidden=!o; if(!o) g('f-prime').checked=false; }
@@ -490,7 +478,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   if(NOEL) g('offrir').classList.add('noel');
   function CAD(){ return g('f-cad').checked; }
   function modeCad(){ var c=CAD();
-    g('z-cad').hidden=!c; g('z-badge').hidden=c; g('z-tarifs').hidden=!c; g('z-ligne').hidden=c||(g('f-etiq').value==='Je viens juste voir la pièce'); g('z-scene').hidden=c||g('z-scene').dataset.vu!=='1'; g('z-code').hidden=c; g('pop-tot').hidden=c||!S||!tot(S); g('z-ent').hidden=c||g('f-etiq').value!==REC;
+    g('z-cad').hidden=!c; g('z-badge').hidden=c; g('z-tarifs').hidden=!c; g('z-ligne').hidden=c||(g('f-etiq').value==='Je viens juste voir la pièce'); g('z-scene').hidden=c||g('z-scene').dataset.vu!=='1'; g('z-code').hidden=c; g('z-ent').hidden=c||g('f-etiq').value!==REC;
     g('r-titre').textContent=c?'Vos billets open':'Réservez vos places';
     g('t-reduit').innerHTML=c?'Tarif demandeur d\'emploi <small>(il ou elle cherche un job)</small>':'Tarif réduit <small>(demandeurs d\'emploi et étudiants)</small>';
     g('l-qty').textContent=c?'Nombre de billets':'Nombre de places';
