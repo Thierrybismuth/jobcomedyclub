@@ -395,7 +395,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
     g('tableau').innerHTML=vs.map(function(v){
       return '<div class="cv"><h3>'+esc(v)+'</h3>'+LISTE.filter(function(s){return s.ville===v;}).map(function(s){
         var p=SPEC[typeDe(s)], d=new Date(s.date+'T12:00:00');
-        return '<div class="sl" data-c="'+esc(s.code)+'"><div class="cal"><span class="j">'+JOURS[d.getDay()]+'</span><span class="n">'+d.getDate()+'</span><span class="m">'+MOIS[d.getMonth()]+' '+d.getFullYear()+'</span></div><div><div class="nom">'+esc(p.nom)+'</div><div class="inf">Lever de rideau <b>'+esc(s.heure)+'</b> · '+esc(s.theatre)+'</div>'+(tot(s)?'<div class="orj">⭐ Carré Or jusqu\'au '+jourOr(s,1)+'</div>':'')+'<div class="voir">Découvrir et réserver &rarr;</div></div></div>';
+        return '<div class="sl" data-c="'+esc(s.code)+'"><div class="cal"><span class="j">'+JOURS[d.getDay()]+'</span><span class="n">'+d.getDate()+'</span><span class="m">'+MOIS[d.getMonth()]+' '+d.getFullYear()+'</span></div><div><div class="nom">'+esc(p.nom)+'</div><div class="inf">Lever de rideau <b>'+esc(s.heure)+'</b> · '+esc(s.theatre)+'</div>'+(tot(s)?'<div class="orj">⭐ Carré Or pour toute réservation jusqu\'au '+jourOr(s,1)+' inclus</div>':'')+'<div class="voir">Découvrir et réserver &rarr;</div></div></div>';
       }).join('')+'</div>';
     }).join('');
   }
