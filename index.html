@@ -164,7 +164,7 @@ footer{margin-top:30px;padding:24px 18px 34px;border-top:1px solid #e5e5e5;text-
 .postits{display:flex;justify-content:center;gap:10px;margin:14px 0 18px}.postits span{flex:1 1 0;min-height:96px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 8px;background:#ffe14d;font-family:'Caveat',cursive;font-weight:700;font-size:1.2rem;line-height:1.1;color:#161616;box-shadow:2px 4px 8px rgba(0,0,0,.18)}.postits span:nth-child(1){transform:rotate(-3deg)}.postits span:nth-child(2){transform:rotate(2deg)}.postits span:nth-child(3){transform:rotate(-1.5deg)}
 /* 27/12/2026 (Thierry) : tarifs en deux pastilles, après l'explication de la soirée */
 .pastilles{display:flex;gap:18px;margin:6px 0 26px}.pp{width:150px;height:150px;max-width:46%;border-radius:50%;background:var(--rouge);color:#fff;border:4px solid #fff;outline:3px solid var(--rouge);transform:rotate(-5deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.pp b{font-family:'Oswald',sans-serif;font-weight:700;font-size:2.9rem;line-height:1.05}.pp span{font-weight:700;font-size:.92rem;line-height:1.2;padding:0 14px}.pp.red{background:var(--jaune);color:var(--noir);outline-color:var(--jaune);transform:rotate(4deg)}
-#avis-jcc{border:1px solid #ddd;border-radius:8px;padding:14px;text-align:center;margin:16px 0}#avis-jcc .m{font-size:2.4rem;font-weight:800}#avis-jcc .q{font-style:italic;margin-top:8px}#avis-jcc .a{font-size:.85rem;color:var(--muted)}#avis-jcc .e{color:#f5b800}
+#avis-jcc{border:1px solid #ddd;border-radius:8px;padding:14px;text-align:center;margin:16px 0}#avis-jcc .m{font-size:2.4rem;font-weight:800}#avis-jcc .q{font-style:italic;margin-top:8px}#avis-jcc .a{font-size:.85rem;color:var(--muted)}#avis-jcc .e{color:#f5b800}#avj-f{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:0 0 6px}#avj-f label{display:inline-flex;align-items:center;gap:7px;padding:6px 0;font-weight:700;font-size:.95rem;cursor:pointer}#avj-f input{width:20px;height:20px;margin:0;accent-color:var(--rouge);cursor:pointer}
 .rangee{display:flex;gap:6px;margin:4px 0 20px;align-items:flex-start}.rangee img{min-width:0;width:100%;height:auto;display:block;border-radius:5px;cursor:zoom-in}
 .pc .gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
 @media(max-width:640px){.pc .gal{grid-template-columns:1fr}}
@@ -239,7 +239,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   var cur=box.querySelector('.avd-cur'), mini=box.querySelector('.avd-mini');
   function show(){ var a=T[i]; cur.style.opacity=0; setTimeout(function(){ cur.innerHTML=rend(a); cur.style.opacity=1; },200);
     if(mini){ var h=''; for(var k=1;k<=Math.min(4,T.length-1);k++){ var j=(i+k)%T.length,b=T[j]; h+='<div class="avd-sq" role="button" tabindex="0" data-j="'+j+'"><span class="s">'+(b.n===5?'★★★★★':'★★★★')+'</span><span class="t">« '+e(b.t)+' »</span><span class="p">'+e(b.p)+'</span></div>'; } mini.innerHTML=h; } }
-  function arm(){ clearInterval(tm); if(plus) tm=setInterval(function(){ i=(i+1)%T.length; show(); },6000); }
+  function arm(){ clearInterval(window.avTm); if(plus) tm=window.avTm=setInterval(function(){ i=(i+1)%T.length; show(); },6000); }
   function go(n){ i=(n%T.length+T.length)%T.length; show(); arm(); }
   box.addEventListener('click',function(ev){ var t=ev.target.closest('.avd-p,.avd-n,.avd-sq'); if(!t) return; if(t.classList.contains('avd-p')) go(i-1); else if(t.classList.contains('avd-n')) go(i+1); else go(+t.getAttribute('data-j')); });
   box.addEventListener('keydown',function(ev){ var t=ev.target.closest('.avd-sq'); if(t&&(ev.key==='Enter'||ev.key===' ')){ ev.preventDefault(); go(+t.getAttribute('data-j')); } });
@@ -247,7 +247,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   cur.addEventListener('touchend',function(ev){ if(x0===null||!plus) return; var dx=ev.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>40) go(i+(dx<0?1:-1)); });
   show(); arm(); }
 </script>
-<div id="avis-jcc" hidden><h2 style="margin:0 0 6px">Ce qu'ils ont aimé</h2><div><span class="m" id="avj-m"></span> / 5</div><div class="a" id="avj-n"></div><div class="q" id="avj-q"></div></div>
+<div id="avis-jcc" hidden><h2 style="margin:0 0 6px">Ce qu'ils ont aimé</h2><div id="avj-f"></div><div><span class="m" id="avj-m"></span> / 5</div><div class="a" id="avj-n"></div><div class="q" id="avj-q"></div></div>
 </section>
 <div class="rangee"><img style="flex:1.333" src="https://jobcomedyclub.com/images/jobcomedyclub/ovr-lyon-troupe.jpg" alt="La troupe d'ON VOUS RAPPELLERA à Lyon" loading="lazy"><img style="flex:1.416" src="https://jobcomedyclub.com/images/touschomeurs/citations/12.jpg" alt="TOUS CHÔMEURS ?" loading="lazy"></div>
 
@@ -516,12 +516,20 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
     /* 18/12/2026 (Thierry) : billet open pris au tarif demandeur d'emploi → étiquette « Je cherche un poste de… » cochée par défaut */
     if(q.get('job')==='1'){ var e=g('f-etiq'); e.value=JOB; e.dispatchEvent(new Event('change')); } })();
   /* Avis spectateurs (onglet « Avis spectateurs », mêmes règles que onvousrappellera.fr : dès 3 avis, seuls 4 et 5 défilent ; lu à l'ouverture, cache 1 h) */
-  (function(){ var CLE='jcc-avis-v1';
+  (function(){ var CLE='jcc-avis-v2';
     function aff(rows){ var der={}; (rows||[]).forEach(function(r,i){ r=r||[]; var n=parseInt(r[4],10); if(!(n>=1&&n<=5)) return; der[r[6]||('l'+i)]={pc:r[1]||'',v:r[2]||'',p:r[3]||'',n:n,t:String(r[5]||'').trim()}; });
       var L=Object.keys(der).map(function(k){return der[k];}); if(L.length<3) return;
-      var moy=L.reduce(function(a,b){return a+b.n;},0)/L.length, T=L.filter(function(a){return a.n>=4&&a.t.length>=3;}).reverse();
-      g('avj-m').textContent=moy.toFixed(1).replace('.',','); g('avj-n').textContent='Note moyenne donnée par '+L.length+' spectateurs';
-      if(T.length) avDiapo(g('avj-q'),T,function(a){ return '<span class="e">'+(a.n===5?'★★★★★':'★★★★')+'</span><br>« '+esc(a.t)+' »<div class="a"><b>'+esc(a.p)+'</b> · '+esc(a.v)+(a.pc?' · '+esc(a.pc):'')+'</div>'; }); g('avis-jcc').hidden=false; }
+      /* 28/12/2026 (Thierry) : cases à cocher par spectacle ; la note et les avis suivent le choix, une case au moins reste cochée */
+      var P=L.map(function(a){return a.pc;}).filter(function(x,k,t){return x&&t.indexOf(x)===k;}).sort(), F=g('avj-f');
+      F.innerHTML=P.length>1?P.map(function(x){ return '<label><input type="checkbox" checked value="'+esc(x)+'">'+esc(x)+'</label>'; }).join(''):'';
+      var C=[].slice.call(F.querySelectorAll('input'));
+      function rendu(){ var ok=C.filter(function(c){return c.checked;}).map(function(c){return c.value;}), S=ok.length===C.length?L:L.filter(function(a){return ok.indexOf(a.pc)>=0;});
+        var moy=S.reduce(function(a,b){return a+b.n;},0)/S.length, T=S.filter(function(a){return a.n>=4&&a.t.length>=3;}).reverse();
+        g('avj-m').textContent=moy.toFixed(1).replace('.',','); g('avj-n').textContent='Note moyenne donnée par '+S.length+' spectateurs';
+        var o=g('avj-q'), b=o.cloneNode(false); o.parentNode.replaceChild(b,o); clearInterval(window.avTm);
+        if(T.length) avDiapo(b,T,function(a){ return '<span class="e">'+(a.n===5?'★★★★★':'★★★★')+'</span><br>« '+esc(a.t)+' »<div class="a"><b>'+esc(a.p)+'</b> · '+esc(a.v)+(a.pc?' · '+esc(a.pc):'')+'</div>'; }); }
+      C.forEach(function(c){ c.addEventListener('change',function(){ if(!C.some(function(x){return x.checked;})) c.checked=true; rendu(); }); });
+      rendu(); g('avis-jcc').hidden=false; }
     try{ var c=JSON.parse(localStorage.getItem(CLE)||'null'); if(c&&Date.now()-c.t<3600000){ aff(c.r); return; } }catch(e){}
     fetch('https://thierryb.app.n8n.cloud/webhook/sheets-gateway',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'read',spreadsheetId:'1CqFrk0RgkO9xJuglSTPz3dgcd-tbU33VrYaM0lt_BJg',range:"'Avis spectateurs'!A2:H3000"})})
       .then(function(r){return r.json();}).then(function(j){ var r=(j&&j.values)||[]; try{localStorage.setItem(CLE,JSON.stringify({t:Date.now(),r:r}));}catch(e){} aff(r); }).catch(function(){});
