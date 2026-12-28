@@ -281,7 +281,6 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   <h2><span class="noel-only">🎄 Offrez un billet open pour Noël</span><span class="hors-noel">🎁 Offrez un billet open</span></h2>
   <p class="noel-only">Valable sur la soirée de son choix, dans toutes nos villes, sur toutes nos dates 2027. Vous recevez aussitôt un joli document à imprimer et à glisser sous le sapin, et un mail à lui transmettre.</p>
   <p class="hors-noel">Vous voulez offrir un billet open à un membre de votre réseau qui cherche un job, ou pour un anniversaire ? Il ou elle pourra l'utiliser à n'importe quelle représentation, dans toutes nos villes. Vous pourrez télécharger un petit document à mettre sous enveloppe et à lui offrir, et un mail à lui transmettre.</p>
-  <p><b>Cochez l'option « Je fais un cadeau » lors de votre réservation.</b></p>
   <button class="go-cad" id="o-go" type="button">Je fais un cadeau &rarr;</button>
 </section>
 </div>
@@ -324,7 +323,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
         <div class="field"><label for="f-tel">Portable</label><input id="f-tel" type="tel" autocomplete="tel"></div>
       </div>
       <div class="field" id="f-reco-wrap"><label for="f-reco">J'ai entendu parler de la soirée par</label><select id="f-reco"><option value="">— Choisissez (facultatif) —</option></select><input id="f-reco-autre" type="text" placeholder="Précisez (facultatif)" style="display:none;margin-top:.4rem"></div>
-      <label class="chk cad-chk"><input type="checkbox" id="f-cad"> <span>🎁 Je fais un cadeau <small style="font-weight:600;color:var(--muted)">(billet open, valable sur toutes les dates)</small></span></label>
+      <label class="chk cad-chk" id="z-cadchk" hidden><input type="checkbox" id="f-cad"> <span>🎁 Je fais un cadeau <small style="font-weight:600;color:var(--muted)">(billet open, valable sur toutes les dates)</small></span></label>
       <div id="z-cad" hidden>
         <p class="cad-info">Billet open : il ou elle pourra l'utiliser à n'importe quelle représentation, dans toutes nos villes, sur toutes nos dates 2027. Vous pourrez télécharger un petit document à mettre sous enveloppe et à lui offrir, et un mail à lui transmettre.</p>
         <div class="field"><label for="f-pour">Pour (facultatif)</label><input id="f-pour" maxlength="40" placeholder="Son prénom"></div>
@@ -412,7 +411,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
     g('pop-contenu').innerHTML=p.html; /* 21/12/2026 (Thierry) : pop-ups sans diaporama (TOUS CHÔMEURS ? et ON VOUS RAPPELLERA), la vidéo suffit */
     var mh=/^(\d+)h(.*)$/.exec(S.heure||''), HS=mh?(mh[1]-1)+'h'+mh[2]:''; /* 22/12/2026 (Thierry) : passages sur scène 1 heure avant le lever de rideau, à chaque séance */
     g('pop-seance').innerHTML='<b>'+esc(p.nom)+' — '+esc(S.ville)+'</b><br>'+esc(S.jour)+(S.code==='TLS-0121-2030'?'<br>dès 19h, prenez un verre ou dînez sur place, à la carte (pendant les passages sur scène)':'')/* 24/12/2026 (Thierry) : Toulouse, dîner dès 19h */+(HS?'<br>passages sur scène à partir de '+esc(HS):'')+'<br>lever de rideau '+esc(S.heure)/* 28/12/2026 (Thierry) : ordre chronologique */+'<br>'+esc(S.theatre)+' — '+esc(S.adresse);
-    g('pop-seance').hidden=false; g('f-cad').checked=false; g('f-cad').disabled=false; modeCad();
+    g('pop-seance').hidden=false; g('f-cad').checked=false; g('f-cad').disabled=false; g('z-cadchk').hidden=true; /* 28/12/2026 (Thierry) : le cadeau se prend depuis la page, pas dans la réservation d'une date */ modeCad();
     g('msg').className='msg'; g('btn').disabled=false; majR();
     g('pop').classList.add('on'); g('pop').scrollTop=0; document.body.style.overflow='hidden';
   });
@@ -489,7 +488,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   g('o-go').addEventListener('click',function(){
     S=null;
     g('pop-contenu').innerHTML='<h3 class="ovr">'+(NOEL?'🎄 Offrez un billet open pour Noël':'🎁 Offrez un billet open')+'</h3><p><b>JOB COMEDY CLUB</b> — la soirée emploi au théâtre : ON VOUS RAPPELLERA et TOUS CHÔMEURS ?, dans toutes nos villes.</p>';
-    g('pop-seance').hidden=true; g('f-cad').checked=true; g('f-cad').disabled=true; modeCad(); g('btn').disabled=false;
+    g('pop-seance').hidden=true; g('f-cad').checked=true; g('f-cad').disabled=true; g('z-cadchk').hidden=false; modeCad(); g('btn').disabled=false;
     g('pop').classList.add('on'); g('pop').scrollTop=0; document.body.style.overflow='hidden';
   });
   function payerCadeau(){
