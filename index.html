@@ -75,6 +75,7 @@ h2{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(28px,6vw,40px
 .cv h3{background:var(--noir);color:#fff;font-family:'Oswald',sans-serif;font-size:1.6rem;text-transform:uppercase;letter-spacing:.03em;padding:12px 16px;margin:0}
 .sl{display:flex;gap:14px;align-items:center;padding:14px 16px;border-top:1px solid #ddd;cursor:pointer}
 .cv h3+.sl{border-top:0}
+.cv h3 .dv{display:inline-block;color:var(--jaune);font-size:1.15rem;text-transform:none;letter-spacing:0;margin-left:8px}
 .sl:hover{background:var(--gris)}
 .cal{flex:none;width:64px;text-align:center;border:2px solid var(--rouge);border-radius:8px;overflow:hidden;line-height:1}
 .cal .j{display:block;background:var(--rouge);color:#fff;font-size:.72rem;font-weight:800;text-transform:uppercase;padding:4px 0}
@@ -393,7 +394,8 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   function tableau(){
     var vs=VILLE?[VILLE]:VILLES;
     g('tableau').innerHTML=vs.map(function(v){
-      return '<div class="cv"><h3>'+esc(v)+'</h3>'+LISTE.filter(function(s){return s.ville===v;}).map(function(s){
+      var ds=LISTE.filter(function(s){return s.ville===v;}).map(function(s){ return new Date(s.date+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}).replace(/ 1 /,' 1er '); }).filter(function(x,i,t){return t.indexOf(x)===i;}); /* 28/12/2026 (Thierry) : date de la soirée rappelée à côté de la ville */
+      return '<div class="cv"><h3>'+esc(v)+(ds.length?' <span class="dv">'+ds.join(' · ')+'</span>':'')+'</h3>'+LISTE.filter(function(s){return s.ville===v;}).map(function(s){
         var p=SPEC[typeDe(s)], d=new Date(s.date+'T12:00:00');
         return '<div class="sl" data-c="'+esc(s.code)+'"><div class="cal"><span class="j">'+JOURS[d.getDay()]+'</span><span class="n">'+d.getDate()+'</span><span class="m">'+MOIS[d.getMonth()]+' '+d.getFullYear()+'</span></div><div><div class="nom">'+esc(p.nom)+'</div><div class="inf">Lever de rideau <b>'+esc(s.heure)+'</b> · '+esc(s.theatre)+'</div>'+(tot(s)?'<div class="orj">⭐ Carré Or pour toute réservation jusqu\'au '+jourOr(s,1)+' inclus</div>':'')+'<div class="voir">Découvrir et réserver &rarr;</div></div></div>';
       }).join('')+'</div>';
