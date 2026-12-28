@@ -55,6 +55,7 @@
     <p><b>À l'entrée, donnez simplement votre nom.</b> Vos billets vous sont aussi envoyés par mail.</p>
     <p class="mini">Pas reçu ? Jetez un œil dans vos courriers indésirables, ou appelez le 06 10 70 30 90.</p>
   </div>
+  <div id="rappel"></div>
   <div class="seance" id="seance"></div>
   <p class="test" id="test">Paiement de test (séance interne).</p>
   <div class="share">
@@ -73,6 +74,7 @@
   <p class="small">Une question ? Appelez-nous au 06 10 70 30 90 ou écrivez à <a href="mailto:contact@jobcomedyclub.com">contact@jobcomedyclub.com</a>.</p>
   <p class="small"><a href="https://jobcomedyclub.com/">jobcomedyclub.com</a></p>
 </main>
+<script src="rappel.js?v=1"></script>
 <script>
 /* 22/12/2026 (Thierry) : page affichée après paiement d'une réservation JOB COMEDY CLUB (?s=code de séance) */
 (function(){
@@ -94,6 +96,10 @@
     var tc=/CH[ÔO]MEURS/i.test(String(x.precision||'')), th=x.theatre==='Le 9'?'Cabaret Le 9':x.theatre, auj=new Date().toISOString().slice(0,10);
     g('seance').innerHTML='<div class="lbl">Votre théâtre</div><div class="th">'+esc(th)+'</div><div class="ad">📍 '+esc(x.adresse)+'</div><div class="qd"><b>'+esc(x.jour)+' · lever de rideau '+esc(x.heure)+'</b></div><div class="sp">Au programme : '+(tc?'TOUS CHÔMEURS ?':'ON VOUS RAPPELLERA')+'</div>';
     g('seance').style.display='block';
+    /* 28/12/2026 (Thierry) : passage sur scène et 3 avantages rappelés à l'écran (badge gardé par le formulaire avant le paiement) */
+    var R={}; try{ R=JSON.parse(localStorage.getItem('jcc-resa')||'{}'); }catch(_){}
+    if(R.s!==s||!(Date.now()-R.t<72e5)) R={};
+    g('rappel').innerHTML=window.jccRappel({badge:R.badge,scene:R.scene,date:x.date,heure:x.heure,tc:tc});
     partage(', à '+x.ville+' le '+String(x.jour).replace(/^\S+\s/,'').replace(/\s\d{4}$/,''));
   }).catch(function(){});
 })();

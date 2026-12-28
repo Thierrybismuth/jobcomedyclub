@@ -347,6 +347,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   </div>
 </div>
 
+<script src="rappel.js?v=1"></script>
 <script>
 (function(){
   /* Planning : lu dans seances.json (alimenté par l'onglet « Premières ») — toute nouvelle séance OVR ou TOUS CHÔMEURS ? y apparaît d'elle-même */
@@ -479,7 +480,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
     function payer(){
     fetch('https://thierryb.app.n8n.cloud/webhook/billetterie-paiement',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)})
       .then(function(r){return r.json();})
-      .then(function(r){ if(r&&r.ok&&r.url){ location.href=r.url; return; } if(r&&r.ok&&r.invite){ show('ok','<b>'+esc(r.message)+'</b>'); return; } show('ko',esc((r&&r.message&&String(r.message).replace(/contact@onvousrappellera\.fr/g,'contact@jobcomedyclub.com'))||'Le paiement n\'a pas pu être préparé.')+' Rien n\'a été débité. Appelez-nous au 06 10 70 30 90.'); g('btn').disabled=false; })
+      .then(function(r){ var R={s:S.code,t:Date.now(),badge:g('f-etiq').value,scene:g('f-scene').checked&&!g('z-scene').hidden}; /* 28/12/2026 (Thierry) : rappel scène + avantages après réservation */ if(r&&r.ok&&r.url){ try{ localStorage.setItem('jcc-resa',JSON.stringify(R)); }catch(_){} location.href=r.url; return; } if(r&&r.ok&&r.invite){ show('ok','<b>'+esc(r.message)+'</b>'+(window.jccRappel?window.jccRappel({badge:R.badge,scene:R.scene,date:S.date,heure:S.heure,tc:/CH[ÔO]MEURS/i.test(String(S.precision||''))}):'')); return; } show('ko',esc((r&&r.message&&String(r.message).replace(/contact@onvousrappellera\.fr/g,'contact@jobcomedyclub.com'))||'Le paiement n\'a pas pu être préparé.')+' Rien n\'a été débité. Appelez-nous au 06 10 70 30 90.'); g('btn').disabled=false; })
       .catch(function(){ show('ko','Connexion impossible avec le service de paiement. Rien n\'a été débité. Réessayez dans un instant, ou appelez le 06 10 70 30 90.'); g('btn').disabled=false; });
     }
   });
