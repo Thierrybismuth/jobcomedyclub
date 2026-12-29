@@ -262,7 +262,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   <h2>Choisissez votre soirée</h2>
   <div class="pastilles">
     <div class="pp"><b id="prix-tete">25 €</b><span>la place</span></div>
-    <div class="pp red"><b>15 €</b><span>demandeur d'emploi (ou étudiant)</span></div>
+    <div class="pp red"><b>15 €</b><span>demandeur d'emploi</span></div>
   </div>
   <p class="etape">Votre ville</p>
   <div class="vchoix" id="villes"><span class="vide">Chargement…</span></div>
@@ -306,7 +306,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
             <option>Je viens juste voir la pièce</option>
           </select></div>
         <p id="t-prix" hidden></p>
-        <p id="t-etud">Demandeur d'emploi (ou étudiant) : 15 € avec le badge « Je cherche un poste de… »</p>
+        <p id="t-etud">Demandeur d'emploi : 15 € avec le badge « Je cherche un poste de… »</p>
       </div>
       <div class="field" id="z-ent" hidden><label for="f-ent">Votre entreprise</label><input id="f-ent" maxlength="80" autocomplete="organization"></div>
       <div class="field" id="z-ligne"><label for="f-ligne">Complétez votre badge en une ligne</label><input id="f-ligne" maxlength="90" placeholder="Ex. : commercial"></div>
@@ -314,7 +314,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
       <label class="chk" id="z-prime" hidden><input type="checkbox" id="f-prime"><span>Si j'embauche un spectateur, ou une personne qu'il m'a recommandée, dans les 6 mois qui suivent la soirée, je m'engage à régler 300 € HT au JOB COMEDY CLUB.</span></label>
       <div class="tarifs" id="z-tarifs" hidden>
         <label class="tarif"><input type="radio" name="tarif" value="partenaire" checked> <span class="prix" id="p-normal">25 €</span> Employeur &amp; accompagnant</label>
-        <label class="tarif" id="z-reduit" hidden><input type="radio" name="tarif" value="reduit"> <span class="prix">15 €</span> <span id="t-reduit">Tarif réduit <small>(demandeurs d'emploi et étudiants)</small></span></label>
+        <label class="tarif" id="z-reduit" hidden><input type="radio" name="tarif" value="reduit"> <span class="prix">15 €</span> <span id="t-reduit">Demandeur d'emploi</span></label>
       </div>
       <div class="field"><label for="f-qty" id="l-qty">Nombre de places</label><input id="f-qty" type="number" min="1" value="1" inputmode="numeric"></div>
       <details class="code" id="z-code"><summary>J'ai un code</summary><input id="f-code" autocomplete="off" placeholder="Votre code"><p id="t-code" hidden style="margin:6px 0 0;color:var(--muted)"></p></details>
@@ -443,12 +443,12 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   /* 26/12/2026 (Thierry) : recruteur qui monte sur scène = engagement en cas d'embauche : 300 € HT au JOB COMEDY CLUB, qui en partage la moitié avec le spectateur si le candidat a été recommandé */
   function majPrime(){ var o=!CAD()&&g('f-etiq').value===REC&&g('f-scene').checked; g('z-prime').hidden=!o; if(!o) g('f-prime').checked=false; }
   ['f-scene','f-etiq','f-cad'].forEach(function(i){ g(i).addEventListener('change',majPrime); });
-  var REC='Je recrute un/une…', JOB='Je cherche un poste de…', MSG_R='Le tarif réduit est réservé au badge « Je cherche un poste de… ».';
+  var REC='Je recrute un/une…', JOB='Je cherche un poste de…', MSG_R='Le tarif demandeur d\'emploi est réservé au badge « Je cherche un poste de… ».';
   function majR(){ if(g('f-cad')&&g('f-cad').checked){ majT(); return; } var job=(g('f-etiq').value===JOB), r=document.querySelector('input[name=tarif][value=reduit]'), n=document.querySelector('input[name=tarif][value=partenaire]');
     g('z-reduit').hidden=!job;
     if(job){ r.checked=true; g('msg').className='msg'; }
     else { n.checked=true; if(g('msg').textContent===MSG_R) g('msg').className='msg'; }
-    var v=g('f-etiq').value; g('t-prix').hidden=!v; g('t-prix').innerHTML='Votre place : <b>'+(job?15:prixN())+' €</b>'+(job?'demandeur d\'emploi (ou étudiant)':''); g('t-etud').hidden=job||v===REC;
+    var v=g('f-etiq').value; g('t-prix').hidden=!v; g('t-prix').innerHTML='Votre place : <b>'+(job?15:prixN())+' €</b>'+(job?'demandeur d\'emploi':''); g('t-etud').hidden=job||v===REC;
     majT(); }
   function net(x){ return String(x||'').replace(/\s+/g,' ').trim(); }
   function show(k,t){ var m=g('msg'); m.className='msg '+k; m.innerHTML=t; }
@@ -490,7 +490,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   function modeCad(){ var c=CAD();
     g('z-cad').hidden=!c; g('z-badge').hidden=c; g('z-tarifs').hidden=!c; g('z-ligne').hidden=c||(g('f-etiq').value==='Je viens juste voir la pièce'); g('z-scene').hidden=c||g('z-scene').dataset.vu!=='1'; g('z-code').hidden=c; g('z-ent').hidden=c||g('f-etiq').value!==REC;
     g('r-titre').textContent=c?'Vos billets open':'Réservez vos places';
-    g('t-reduit').innerHTML=c?'Tarif demandeur d\'emploi <small>(il ou elle cherche un job)</small>':'Tarif réduit <small>(demandeurs d\'emploi et étudiants)</small>';
+    g('t-reduit').innerHTML=c?'Tarif demandeur d\'emploi <small>(il ou elle cherche un job)</small>':'Demandeur d\'emploi';
     g('l-qty').textContent=c?'Nombre de billets':'Nombre de places';
     g('btn').innerHTML=c?'Offrir et payer en ligne &rarr;':'Réserver et payer en ligne &rarr;';
     g('msg').className='msg';
