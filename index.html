@@ -427,6 +427,8 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
     if(dates) g('pres-go').addEventListener('click',function(){ fermer(); g('planning').scrollIntoView({behavior:'smooth',block:'start'}); });
     g('pop').classList.add('on'); g('pop').scrollTop=0; document.body.style.overflow='hidden';
   }); });
+  /* 29/12/2026 (Thierry) : lien direct des mails vers la présentation d'un spectacle — jobcomedyclub.com/#tous-chomeurs */
+  if(location.hash==='#tous-chomeurs'){ var bTC=document.querySelector('.affs button[data-spec="TC"]'); if(bTC) bTC.click(); }
   g('pop-contenu').addEventListener('toggle',function(e){ var v=e.target.querySelector&&e.target.querySelector('video'); if(v&&!e.target.open) v.pause(); },true);
   g('pop').addEventListener('click',function(e){ if(e.target===g('pop')) fermer(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') fermer(); });
