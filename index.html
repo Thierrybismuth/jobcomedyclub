@@ -94,7 +94,7 @@ h2{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(28px,6vw,40px
 .sl .voir{color:var(--rouge);font-weight:800;font-size:.95rem;margin-top:3px}
 .tout{list-style:none;border-top:2px solid var(--noir);margin-bottom:26px}.tout li{padding:10px 0;border-bottom:1px solid #ddd;cursor:pointer}.tout li span{color:var(--muted);font-size:.92rem}.tout li:hover b{color:var(--rouge)}
 .vide{color:var(--muted)}
-/* 25/12/2026 (Thierry) : early bird = Carré Or pour toute réservation faite au moins 15 jours avant */
+/* 25/12/2026 (Thierry) : early bird = Carré Or pour toute réservation faite au moins 8 jours avant (15 jusqu'au 30/12/2026) */
 /* 27/12/2026 (Thierry) : encadré placé après le planning, pastilles redessinées */
 .tot{position:relative;border:3px solid var(--noir);border-radius:10px;background:#fff;padding:24px 18px 20px;margin:26px 0 14px}
 .tot h2{font-size:clamp(26px,6.4vw,36px);margin:0 0 10px;padding-right:86px}
@@ -280,10 +280,10 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
 <aside class="tot" id="tot">
   <div class="stk" aria-hidden="true"><b>3</b>avantages</div>
   <h2>Pourquoi réserver le plus tôt possible ?</h2>
-  <p><b>Réservez au moins 15 jours à l'avance et bénéficiez de 3 avantages :</b></p>
+  <p><b>Réservez au moins 8 jours à l'avance et bénéficiez de 3 avantages :</b></p>
   <ol>
       <li><div><b>Votre placement en Carré&nbsp;Or</b><br>Vous êtes assis dans les premiers rangs.</div></li>
-      <li><div><b>Optimisez vos chances !</b><div class="r"><span class="pil rec">Vous êtes recruteur ?</span><p>Vous vous assurez une place sur scène.</p></div><div class="c"><span class="pil">Vous êtes candidat ?</span><p>Vous êtes informé au fil de l'eau des entreprises qui recrutent.</p></div></div></li>
+      <li><div><b>Votre place garantie sur scène</b><div class="r"><span class="pil rec">Vous êtes recruteur ?</span><p>3 minutes pour présenter vos postes. Il y a 10 places pour les entreprises.</p></div><div class="c"><span class="pil">Vous êtes candidat ?</span><p>1 minute pour vous présenter devant les employeurs. Il y a 10 places pour les candidats.</p></div></div></li>
       <li><div><b>Un cadeau vous attend à l'entrée</b><div class="r"><span class="pil rec">Vous êtes recruteur ?</span><p>Le jeu ON VOUS RAPPELLERA, le jeu de société qui vous aide à créer votre fiche de poste en équipe.</p><div class="jeu"><img src="https://jobcomedyclub.com/images/jeu/jeu-ovr-boite.jpg" alt="La boîte du jeu ON VOUS RAPPELLERA" loading="lazy"><img src="https://jobcomedyclub.com/images/jeu/jeu-ovr-plateau.jpg" alt="Le plateau du jeu ON VOUS RAPPELLERA" loading="lazy"></div></div><div class="c"><span class="pil">Vous êtes candidat ?</span><p>Un cadeau du pack souvenir, à choisir sur place.</p><div class="jeu"><img src="https://jobcomedyclub.com/images/surprise/pack-souvenir.jpg" alt="Le pack souvenir : gourde, sous-main, affiche" loading="lazy"></div></div></div></li>
   </ol>
   <a class="cta" href="#planning">Je réserve ma place &uarr;</a>
@@ -347,7 +347,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   </div>
 </div>
 
-<script src="rappel.js?v=1"></script>
+<script src="rappel.js?v=2"></script>
 <script>
 (function(){
   /* Planning : lu dans seances.json (alimenté par l'onglet « Premières ») — toute nouvelle séance OVR ou TOUS CHÔMEURS ? y apparaît d'elle-même */
@@ -393,8 +393,8 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
     g('villes').innerHTML=villes.length?'<button type="button" data-v="" class="'+(VILLE?'':'on')+'">Toutes<small>'+LISTE.length+' soirées</small></button>'+villes.map(function(v){ var n=LISTE.filter(function(s){return s.ville===v;}).length; return '<button type="button" data-v="'+esc(v)+'" class="'+(VILLE===v?'on':'')+'">'+esc(v)+'<small>'+n+(n>1?' soirées':' soirée')+'</small></button>';}).join(''):'<span class="vide">Les prochaines dates arrivent bientôt.</span>';
     tableau();
   }
-  /* 25/12/2026 (Thierry) : toute réservation faite au moins 15 jours avant la séance = Carré Or. Dernier jour inclus = séance moins 15 jours (heure de Paris), même règle que les robots de billetterie. */
-  function limiteOr(s){ var d=new Date(s.date+'T12:00:00Z'); d.setUTCDate(d.getUTCDate()-15); return d; }
+  /* 25/12/2026 (Thierry) : toute réservation faite au moins 8 jours avant la séance = Carré Or (Thierry, 30/12/2026 ; 15 jours auparavant). Dernier jour inclus = séance moins 8 jours (heure de Paris), même règle que les robots de billetterie. */
+  function limiteOr(s){ var d=new Date(s.date+'T12:00:00Z'); d.setUTCDate(d.getUTCDate()-8); return d; }
   function tot(s){ if(String(s.date)<'2027') return false; var a=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()); return a<=limiteOr(s).toISOString().slice(0,10); }
   function jourOr(s,court){ return limiteOr(s).toLocaleDateString('fr-FR',court?{day:'numeric',month:'long',timeZone:'UTC'}:{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).replace(/(^|\s)1 /,'$11er '); }
   var VILLES=[], MOIS=['janv.','févr.','mars','avril','mai','juin','juil.','août','sept.','oct.','nov.','déc.'], JOURS=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
