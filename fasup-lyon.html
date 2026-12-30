@@ -29,8 +29,8 @@ h2{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(26px,6vw,36px
 section{padding:32px 0 0}
 .prog{list-style:none;border-top:2px solid var(--noir)}.prog li{display:grid;grid-template-columns:4.4em 1fr;gap:10px;padding:14px 0;border-bottom:1px solid #ddd}
 .prog .h{font-family:'Oswald',sans-serif;font-weight:700;color:var(--rouge);font-size:1.2rem}.prog b{font-weight:800}
-.ph{margin:22px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.ph img{width:100%;height:auto;display:block;border-radius:5px}
-@media(max-width:560px){.ph{grid-template-columns:1fr}.prog li{grid-template-columns:3.6em 1fr}}
+.ph{grid-column:1/-1;display:flex;gap:6px;align-items:flex-start;margin-top:4px}.ph img{min-width:0;width:100%;height:auto;display:block;border-radius:5px;cursor:zoom-in}#zoom{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:30;cursor:zoom-out}#zoom.on{display:flex}#zoom img{max-width:96vw;max-height:94vh}
+@media(max-width:560px){.prog li{grid-template-columns:3.6em 1fr}}
 #resa{border:3px solid var(--noir);border-radius:10px;padding:20px 18px 22px;margin:34px 0 10px;scroll-margin-top:12px}
 .field{margin-bottom:12px}.field label{display:block;font-size:.92rem;font-weight:700;margin-bottom:4px}
 .field input{width:100%;padding:12px;border:1px solid #999;border-radius:4px;font-size:1rem;font-family:inherit;background:#fff}
@@ -58,11 +58,10 @@ footer{margin-top:26px;padding:22px 18px 32px;border-top:1px solid #e5e5e5;text-
 <section>
   <h2>La soirée</h2>
   <ul class="prog">
-    <li><span class="h">18h30</span><div><b>Vous montez sur scène</b><br>Entreprises : 3 minutes pour vous présenter et présenter vos offres.<br>Élèves : 1 minute pour vous présenter aux entreprises. Apportez quelques CV.<br>Vous êtes interviewé par Thierry Bismuth, pour vous mettre à l'aise.</div></li>
-    <li><span class="h">19h30</span><div><b>Le spectacle : TOUS CHÔMEURS ?</b><br>La conférence-spectacle sur l'IA et l'avenir des métiers.</div></li>
+    <li><span class="h">18h30</span><div><b>Vous montez sur scène</b><br>Entreprises : 3 minutes pour vous présenter et présenter vos offres.<br>Élèves : 1 minute pour vous présenter aux entreprises. Apportez quelques CV.<br>Vous êtes interviewé par Thierry Bismuth, pour vous mettre à l'aise.</div><div class="ph"><img style="flex:1.178" src="images/jobcomedyclub/mail-candidate-sur-scene.jpg" alt="Une candidate se présente sur scène" loading="lazy"><img style="flex:1.872" src="images/jobcomedyclub/mail-montee-sur-scene.jpg" alt="Sur scène, face au public" loading="lazy"><img style="flex:1.333" src="images/jobcomedyclub/soiree-job-comedy-club-salle.jpg" alt="Une soirée au JOB COMEDY CLUB" loading="lazy"></div></li>
+    <li><span class="h">19h30</span><div><b>Le spectacle : TOUS CHÔMEURS ?</b><br>La conférence-spectacle sur l'IA et l'avenir des métiers.<br>Nous sommes en 2036. Un seul-en-scène de Thierry Bismuth, joué au festival d'Avignon.<br>Sept métiers se relaient sur scène pour vous raconter ce qui leur est arrivé au cours de la décennie précédente : comment ils ont subi ou profité des évolutions technologiques et des changements d'habitudes.<br>Contre toute attente, ils n'ont pas disparu. Certains se sont adaptés, parfois pour le meilleur.<br>TOUS CHÔMEURS&nbsp;? est une comédie, mais c'est aussi une conférence jouée sur l'avenir des métiers.</div><div class="ph"><img style="flex:1" src="images/touschomeurs/citations/37.jpg" alt="TOUS CHÔMEURS ? l'avocat" loading="lazy"><img style="flex:1" src="images/touschomeurs/citations/12.jpg" alt="TOUS CHÔMEURS ? le banquier" loading="lazy"><img style="flex:1" src="images/touschomeurs/citations/6.jpg" alt="TOUS CHÔMEURS ? la vendeuse" loading="lazy"></div></li>
     <li><span class="h">Après</span><div><b>Le débrief, puis le networking</b><br>On prolonge autour d'un verre, et on se fixe des rendez-vous.</div></li>
   </ul>
-  <div class="ph"><img src="images/jobcomedyclub/soiree-job-comedy-club-salle.jpg" alt="Une soirée au JOB COMEDY CLUB" loading="lazy"><img src="images/touschomeurs/citations/37.jpg" alt="TOUS CHÔMEURS ? sur scène" loading="lazy"></div>
 </section>
 
 <div id="resa">
@@ -90,6 +89,8 @@ footer{margin-top:26px;padding:22px 18px 32px;border-top:1px solid #e5e5e5;text-
 </div>
 </div>
 <footer>Une question ? Écrivez à <a href="mailto:contact@jobcomedyclub.com">contact@jobcomedyclub.com</a> ou appelez le 06 10 70 30 90.</footer>
+<div id="zoom"><img alt=""></div>
+<script>(function(){var z=document.getElementById('zoom');document.addEventListener('click',function(e){if(e.target.matches('.ph img')){z.firstChild.src=e.target.src;z.classList.add('on');}else if(z.contains(e.target))z.classList.remove('on');});})();</script>
 <script src="rappel.js?v=1"></script>
 <script>
 /* 30/12/2026 (Thierry) : page FASUP' Lyon — 10 entreprises + 10 élèves invités. Le quota est tenu par le robot de billetterie (codes FASUP69E et FASUP69C). */
