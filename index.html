@@ -536,7 +536,9 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
         var o=g('avj-q'), b=o.cloneNode(false); o.parentNode.replaceChild(b,o); clearInterval(window.avTm);
         if(T.length) avDiapo(b,T,function(a){ return '<span class="e">'+(a.n===5?'★★★★★':'★★★★')+'</span><br>« '+esc(a.t)+' »<div class="a"><b>'+esc(a.p)+'</b> · '+esc(a.v)+(a.pc?' · '+esc(a.pc):'')+'</div>'; }); }
       C.forEach(function(c){ c.addEventListener('change',function(){ if(!C.some(function(x){return x.checked;})) c.checked=true; rendu(); }); });
-      rendu(); g('avis-jcc').hidden=false; }
+      rendu(); g('avis-jcc').hidden=false;
+      /* 30/12/2026 (Thierry) : lien « voir les autres avis » des mails (…/#avis-jcc) : le bloc s'affiche après chargement, on y descend à ce moment-là */
+      if(location.hash==='#avis-jcc'){ var va=function(){ g('avis-jcc').scrollIntoView({block:'center'}); }; va(); setTimeout(va,900); } }
     try{ var c=JSON.parse(localStorage.getItem(CLE)||'null'); if(c&&Date.now()-c.t<3600000){ aff(c.r); return; } }catch(e){}
     fetch('https://thierryb.app.n8n.cloud/webhook/sheets-gateway',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'read',spreadsheetId:'1CqFrk0RgkO9xJuglSTPz3dgcd-tbU33VrYaM0lt_BJg',range:"'Avis spectateurs'!A2:H3000"})})
       .then(function(r){return r.json();}).then(function(j){ var r=(j&&j.values)||[]; try{localStorage.setItem(CLE,JSON.stringify({t:Date.now(),r:r}));}catch(e){} aff(r); }).catch(function(){});
