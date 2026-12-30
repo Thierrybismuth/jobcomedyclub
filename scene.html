@@ -52,7 +52,9 @@
     <div><label class="l" for="p_mail">Mon mail</label><input type="email" id="p_mail" autocomplete="email" maxlength="120"></div>
   </div>
   <input class="miel" type="text" id="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <button class="go" id="btn" type="button">Je monte sur scène</button>
+  <h2>Mon engagement</h2>
+  <label class="ch"><input type="checkbox" id="engagement"><span>Je m'engage à régler 25 € de plus pour présenter mon offre sur scène ce soir.</span></label>
+  <button class="go" id="btn" type="button">Je m'engage et je monte sur scène</button>
   <div class="msg" id="msg" role="alert" hidden></div>
   <p id="t-image" style="font-size:.72rem;line-height:1.4;color:#8a8a8a;margin:8px 0 0">J'accepte que les photos de la soirée servent à la communication du JOB COMEDY CLUB.</p>
   <p class="small">Mon entreprise et mon poste apparaîtront dans la liste de la soirée, pour que les spectateurs puissent postuler ou recommander quelqu'un. Mes coordonnées servent uniquement au suivi des recrutements. Pour les consulter ou les faire supprimer : <a href="mailto:contact@jobcomedyclub.com">contact@jobcomedyclub.com</a>.</p>
@@ -75,12 +77,13 @@
   }).catch(function(){soiree('La soirée ne se charge pas. Rechargez la page, ou levez la main : on s\'occupe de vous.');});
   g('btn').addEventListener('click',function(){
     g('msg').hidden=true;
-    var d={type:'engage',seance:C,site:v('site')};
+    var d={type:'engage',seance:C,engagement:g('engagement').checked,site:v('site')};
     ['entreprise','poste','p_prenom','p_nom','p_tel','p_mail'].forEach(function(k){d[k]=v(k);});
     if(!d.entreprise||!d.poste)return ko('Merci d\'indiquer votre entreprise et le poste.');
     if(!d.p_prenom||!d.p_nom)return ko('Merci d\'indiquer votre prénom et votre nom.');
     if(d.p_tel.replace(/\D/g,'').length<9)return ko('Votre téléphone semble incorrect.');
     if(!/^[^@\s<>]+@[^@\s<>]+\.[a-z]{2,}$/i.test(d.p_mail))return ko('Votre mail semble incorrect.');
+    if(!d.engagement)return ko('Merci de cocher l\'engagement de 25 €.');
     var b=g('btn'),n=b.textContent;b.disabled=true;b.textContent='Envoi en cours…';
     function rendre(){b.disabled=false;b.textContent=n;}
     function fini(){g('fin-t').textContent=AP?'Aperçu : rien n\'a été envoyé.':'Levez la main tout de suite : vous allez monter sur scène.';g('form').hidden=true;g('fin').hidden=false;g('fin').focus();window.scrollTo(0,0);}
