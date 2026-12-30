@@ -170,7 +170,7 @@ footer{margin-top:30px;padding:24px 18px 34px;border-top:1px solid #e5e5e5;text-
 .hero{display:block;width:100%;max-height:230px;object-fit:contain;margin:6px auto 10px;border-radius:6px}details.toutes{margin-top:18px}details.toutes summary{cursor:pointer;font-weight:700;color:var(--rouge)}
 .postits{display:flex;justify-content:center;gap:10px;margin:14px 0 18px}.postits span{flex:1 1 0;min-height:96px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 8px;background:#ffe14d;font-family:'Caveat',cursive;font-weight:700;font-size:1.2rem;line-height:1.1;color:#161616;box-shadow:2px 4px 8px rgba(0,0,0,.18)}.postits span:nth-child(1){transform:rotate(-3deg)}.postits span:nth-child(2){transform:rotate(2deg)}.postits span:nth-child(3){transform:rotate(-1.5deg)}
 /* 27/12/2026 (Thierry) : tarifs en deux pastilles, après l'explication de la soirée */
-.pastilles{display:flex;gap:18px;margin:6px 0 26px}.pp{width:150px;height:150px;max-width:46%;border-radius:50%;background:var(--rouge);color:#fff;border:4px solid #fff;outline:3px solid var(--rouge);transform:rotate(-5deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.pp b{font-family:'Oswald',sans-serif;font-weight:700;font-size:2.9rem;line-height:1.05}.pp span{font-weight:700;font-size:.92rem;line-height:1.2;padding:0 14px}.pp.red{background:var(--jaune);color:var(--noir);outline-color:var(--jaune);transform:rotate(4deg)}
+.pastilles{display:flex;flex-wrap:wrap;gap:18px;margin:6px 0 26px}.pp{width:150px;height:150px;max-width:46%;border-radius:50%;background:var(--rouge);color:#fff;border:4px solid #fff;outline:3px solid var(--rouge);transform:rotate(-5deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.pp b{font-family:'Oswald',sans-serif;font-weight:700;font-size:2.9rem;line-height:1.05}.pp span{font-weight:700;font-size:.92rem;line-height:1.2;padding:0 14px}.pp.red{background:var(--jaune);color:var(--noir);outline-color:var(--jaune);transform:rotate(4deg)}
 #avis-jcc{border:1px solid #ddd;border-radius:8px;padding:14px;text-align:center;margin:16px 0}#avis-jcc .m{font-size:2.4rem;font-weight:800}#avis-jcc .q{font-style:italic;margin-top:8px}#avis-jcc .a{font-size:.85rem;color:var(--muted)}#avis-jcc .e{color:#f5b800}#avj-f{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:0 0 6px}#avj-f label{display:inline-flex;align-items:center;gap:7px;padding:6px 0;font-weight:700;font-size:.95rem;cursor:pointer}#avj-f input{width:20px;height:20px;margin:0;accent-color:var(--rouge);cursor:pointer}
 .rangee{display:flex;gap:6px;margin:4px 0 20px;align-items:flex-start}.rangee img{min-width:0;width:100%;height:auto;display:block;border-radius:5px;cursor:zoom-in}
 .pc .gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
@@ -242,9 +242,9 @@ footer{margin-top:30px;padding:24px 18px 34px;border-top:1px solid #e5e5e5;text-
 <section id="reseau"><style>#reseau .duo{margin-top:20px;gap:14px}#reseau .duo>div.sp{grid-column:1/-1;border-color:var(--noir)}#reseau .duo>div.sp b{background:var(--noir);color:#fff}#reseau .pq{display:inline-block;margin:13px 14px 0;padding:6px 12px;border-radius:16px;background:#fff3c4;color:var(--noir);font-weight:700;font-size:.9rem;line-height:1.3}</style>
   <h2>Sur scène, vous parlez aussi à ceux qui ne sont pas dans la salle.</h2>
   <div class="duo">
-    <div><b>Vous recrutez&nbsp;?</b><span class="pq">La seule soirée théâtre qui vous apporte votre recrue sur un plateau</span><strong>Jusqu'à 100 spectateurs, 3&nbsp;000&nbsp;contacts</strong><p>Qui n'a pas 30 personnes dans son carnet d'adresses&nbsp;? Un spectateur pense à son pote, son frère ou sa belle-sœur pour votre poste&nbsp;? Il vous le recommande. En cas d'embauche, vous réglez au JOB COMEDY CLUB 300&nbsp;€ HT, dont la moitié revient au spectateur.</p></div>
-    <div><b>Vous cherchez un emploi&nbsp;?</b><span class="pq">La seule soirée théâtre qui vous apporte un JOB et/ou de l'argent</span><strong>Des patrons, et leur réseau</strong><p>Vous êtes comptable&nbsp;? Le patron dans la salle n'en cherche pas. Mais à sa prochaine réunion au BNI ou à la CCI, si l'un de ses potes en cherche un, il pensera à vous. Il vous a vu sur scène.</p><p>Et si un des jobs présentés n'est pas pour vous&nbsp;? Recommandez un proche et gagnez 150&nbsp;€ en cas d'embauche.</p></div>
-    <div class="sp"><b>Vous venez juste voir la pièce&nbsp;?</b><span class="pq">La seule soirée théâtre qui vous rapporte de l'argent</span><p>Vous pouvez vous aussi recommander quelqu'un. 150&nbsp;€ pour vous en cas d'embauche.</p></div>
+    <div><b>Vous recrutez&nbsp;?</b><span class="pq">La seule soirée théâtre qui vous apporte votre recrue sur un plateau</span><strong>Jusqu'à 100 spectateurs, 3&nbsp;000&nbsp;contacts</strong><p>Qui n'a pas 30 personnes dans son carnet d'adresses&nbsp;? Un spectateur pense à son pote, son frère ou sa belle-sœur pour votre poste&nbsp;? Il vous le recommande.</p></div>
+    <div><b>Vous cherchez un emploi&nbsp;?</b><span class="pq">La seule soirée théâtre qui vous apporte un JOB</span><strong>Des patrons, et leur réseau</strong><p>Vous êtes comptable&nbsp;? Le patron dans la salle n'en cherche pas. Mais à sa prochaine réunion au BNI ou à la CCI, si l'un de ses potes en cherche un, il pensera à vous. Il vous a vu sur scène.</p><p>Et si un des jobs présentés n'est pas pour vous&nbsp;? Recommandez un proche.</p></div>
+    <div class="sp"><b>Vous venez juste voir la pièce&nbsp;?</b><p>Vous pouvez vous aussi recommander quelqu'un.</p></div>
   </div>
 </section>
 <section>
@@ -271,7 +271,8 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   <h2>Choisissez votre soirée</h2>
   <div class="pastilles">
     <div class="pp"><b id="prix-tete">25 €</b><span>la place</span></div>
-    <div class="pp red"><b>15 €</b><span>demandeur d'emploi</span></div>
+    <div class="pp"><b>50 €</b><span>billet + pitch sur scène</span></div>
+    <div class="pp red"><b>19 €</b><span>demandeur d'emploi</span></div>
   </div>
   <p class="etape">Votre ville</p>
   <div class="vchoix" id="villes"><span class="vide">Chargement…</span></div>
@@ -315,15 +316,14 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
             <option>Je viens juste voir la pièce</option>
           </select></div>
         <p id="t-prix" hidden></p>
-        <p id="t-etud">Demandeur d'emploi : 15 € avec le badge « Je cherche un poste de… »</p>
+        <p id="t-etud">Demandeur d'emploi : 19 € avec le badge « Je cherche un poste de… »</p>
       </div>
       <div class="field" id="z-ent" hidden><label for="f-ent">Votre entreprise</label><input id="f-ent" maxlength="80" autocomplete="organization"></div>
       <div class="field" id="z-ligne"><label for="f-ligne">Complétez votre badge en une ligne</label><input id="f-ligne" maxlength="90" placeholder="Ex. : commercial"></div>
       <label class="chk" id="z-scene" hidden><input type="checkbox" id="f-scene"><span id="t-scene"></span></label>
-      <label class="chk" id="z-prime" hidden><input type="checkbox" id="f-prime"><span>Si j'embauche un spectateur, ou une personne qu'il m'a recommandée, dans les 6 mois qui suivent la soirée, je m'engage à régler 300 € HT au JOB COMEDY CLUB.</span></label>
       <div class="tarifs" id="z-tarifs" hidden>
         <label class="tarif"><input type="radio" name="tarif" value="partenaire" checked> <span class="prix" id="p-normal">25 €</span> Employeur &amp; accompagnant</label>
-        <label class="tarif" id="z-reduit" hidden><input type="radio" name="tarif" value="reduit"> <span class="prix">15 €</span> <span id="t-reduit">Demandeur d'emploi</span></label>
+        <label class="tarif" id="z-reduit" hidden><input type="radio" name="tarif" value="reduit"> <span class="prix">19 €</span> <span id="t-reduit">Demandeur d'emploi</span></label>
       </div>
       <div class="field"><label for="f-qty" id="l-qty">Nombre de places</label><input id="f-qty" type="number" min="1" value="1" inputmode="numeric"></div>
       <details class="code" id="z-code"><summary>J'ai un code</summary><input id="f-code" autocomplete="off" placeholder="Votre code"><p id="t-code" hidden style="margin:6px 0 0;color:var(--muted)"></p></details>
@@ -347,7 +347,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   </div>
 </div>
 
-<script src="rappel.js?v=2"></script>
+<script src="rappel.js?v=3"></script>
 <script>
 (function(){
   /* Planning : lu dans seances.json (alimenté par l'onglet « Premières ») — toute nouvelle séance OVR ou TOUS CHÔMEURS ? y apparaît d'elle-même */
@@ -443,23 +443,25 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') fermer(); });
 
   function prixN(){ return 25; }
+  /* 30/12/2026 (Thierry) : demandeur d'emploi 19 € ; « Billet + Pitch » 50 € pour le recruteur qui monte sur scène (les autres places de la réservation restent au tarif normal). Plus de 300 € à l'embauche ni de prime de cooptation. Exceptions au prix de 25 € : codes ANDRH et SCENE25 (déjà invités à ce prix). Même règle dans le robot de paiement. */
+  var PRIX_J=19, PRIX_P=50;
+  function surScene(){ return !CAD()&&g('f-etiq').value===REC&&g('f-scene').checked; }
+  function pitch(){ return surScene()&&!/^(ANDRH|SCENE25$)/.test(g('f-code').value.toUpperCase().replace(/[^A-Z0-9]/g,'')); }
   function tarif(){ return (document.querySelector('input[name=tarif]:checked')||{}).value||'partenaire'; }
-  function majT(){ g('total').hidden=!CAD()&&!g('f-etiq').value; var q=Math.max(1,parseInt(g('f-qty').value,10)||1); g('p-normal').textContent=prixN()+' €'; g('total').textContent='Total : '+(q*(tarif()==='reduit'?15:prixN()))+' €'; }
+  function majT(){ g('total').hidden=!CAD()&&!g('f-etiq').value; var q=Math.max(1,parseInt(g('f-qty').value,10)||1); g('p-normal').textContent=prixN()+' €'; g('total').textContent='Total : '+(q*(tarif()==='reduit'?PRIX_J:prixN())+(pitch()?PRIX_P-prixN():0))+' €'; }
   [].forEach.call(document.querySelectorAll('input[name=tarif]'),function(r){ r.addEventListener('change',function(){ majT(); }); });
   g('f-qty').addEventListener('input',majT);
   g('f-etiq').addEventListener('change',function(){ var v=this.value; g('z-ligne').hidden=(v==='Je viens juste voir la pièce');
-    var sc={'Je recrute un/une…':'Je souhaite monter sur scène 3 minutes pour présenter mon offre d\'emploi (gratuit, 10 créneaux par soirée)','Je cherche un poste de…':'Je souhaite monter sur scène une minute pour me présenter aux employeurs (gratuit, 10 créneaux par soirée)'}[v];
+    var sc={'Je recrute un/une…':'Je souhaite monter sur scène 3 minutes pour présenter mon offre d\'emploi (Billet + Pitch : 50 € au lieu de 25 €, 10 créneaux par soirée)','Je cherche un poste de…':'Je souhaite monter sur scène une minute pour me présenter aux employeurs (gratuit, 10 créneaux par soirée)'}[v];
     /* 27/12/2026 (Thierry) : l'encadré ne garde que les avantages du badge choisi (les deux publics si aucun) */
     g('z-ent').hidden=(v!==REC); g('z-scene').hidden=!sc; g('z-scene').dataset.vu=sc?'1':''; g('f-scene').checked=false; if(sc) g('t-scene').textContent=sc; majR(); });
-  /* 26/12/2026 (Thierry) : recruteur qui monte sur scène = engagement en cas d'embauche : 300 € HT au JOB COMEDY CLUB, qui en partage la moitié avec le spectateur si le candidat a été recommandé */
-  function majPrime(){ var o=!CAD()&&g('f-etiq').value===REC&&g('f-scene').checked; g('z-prime').hidden=!o; if(!o) g('f-prime').checked=false; }
-  ['f-scene','f-etiq','f-cad'].forEach(function(i){ g(i).addEventListener('change',majPrime); });
+  g('f-scene').addEventListener('change',function(){ majR(); }); g('f-code').addEventListener('input',function(){ majR(); });
   var REC='Je recrute un/une…', JOB='Je cherche un poste de…', MSG_R='Le tarif demandeur d\'emploi est réservé au badge « Je cherche un poste de… ».';
   function majR(){ if(g('f-cad')&&g('f-cad').checked){ majT(); return; } var job=(g('f-etiq').value===JOB), r=document.querySelector('input[name=tarif][value=reduit]'), n=document.querySelector('input[name=tarif][value=partenaire]');
     g('z-reduit').hidden=!job;
     if(job){ r.checked=true; g('msg').className='msg'; }
     else { n.checked=true; if(g('msg').textContent===MSG_R) g('msg').className='msg'; }
-    var v=g('f-etiq').value; g('t-prix').hidden=!v; g('t-prix').innerHTML='Votre place : <b>'+(job?15:prixN())+' €</b>'+(job?'demandeur d\'emploi':''); g('t-etud').hidden=job||v===REC;
+    var v=g('f-etiq').value; g('t-prix').hidden=!v; g('t-prix').innerHTML='Votre place : <b>'+(job?PRIX_J:pitch()?PRIX_P:prixN())+' €</b>'+(job?'demandeur d\'emploi':pitch()?'Billet + Pitch':''); g('t-etud').hidden=job||v===REC;
     majT(); }
   function net(x){ return String(x||'').replace(/\s+/g,' ').trim(); }
   function show(k,t){ var m=g('msg'); m.className='msg '+k; m.innerHTML=t; }
@@ -467,20 +469,19 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   g('btn').addEventListener('click',function(){
     if(CAD()){ payerCadeau(); return; }
     if(!S) return;
-    var d={seance:S.code, tarif:tarif(), qty:Math.max(1,parseInt(g('f-qty').value,10)||1), prenom:g('f-prenom').value.trim(), nom:g('f-nom').value.trim(), email:g('f-email').value.trim(), portable:g('f-tel').value.trim(), code:g('f-code').value.trim().toUpperCase(), statut:(tarif()==='reduit'?'Demandeur d\'emploi'/* valeur exigée par le robot de paiement */:''), source:'jobcomedyclub', etiquette:g('f-etiq').value+(g('f-scene').checked&&!g('z-scene').hidden?' · veut monter sur scène'+(!g('z-prime').hidden&&g('f-prime').checked?' · prime recommandation acceptée (300 € HT si embauche)':''):''), etiquette_ligne:net(g('f-ligne').value), entreprise:(g('f-etiq').value===REC?net(g('f-ent').value):''), reco:(window.lireReco?(lireReco()||''):''), ext_pack:0, ext_reuje:0, ext_tjej:0};
+    var d={seance:S.code, tarif:tarif(), qty:Math.max(1,parseInt(g('f-qty').value,10)||1), prenom:g('f-prenom').value.trim(), nom:g('f-nom').value.trim(), email:g('f-email').value.trim(), portable:g('f-tel').value.trim(), code:g('f-code').value.trim().toUpperCase(), statut:(tarif()==='reduit'?'Demandeur d\'emploi'/* valeur exigée par le robot de paiement */:''), source:'jobcomedyclub', etiquette:g('f-etiq').value+(g('f-scene').checked&&!g('z-scene').hidden?' · veut monter sur scène'+(pitch()?' · Billet + Pitch':''):''), etiquette_ligne:net(g('f-ligne').value), entreprise:(g('f-etiq').value===REC?net(g('f-ent').value):''), reco:(window.lireReco?(lireReco()||''):''), ext_pack:0, ext_reuje:0, ext_tjej:0};
     if(!d.prenom||!d.nom){ show('ko','Merci d\'indiquer votre prénom et votre nom.'); return; }
     if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(d.email)){ show('ko','Votre adresse email semble incorrecte.'); return; }
     if(!d.portable){ show('ko','Merci d\'indiquer votre portable.'); return; }
     if(!d.etiquette){ show('ko','Merci de choisir votre badge.'); return; }
     if(g('f-etiq').value===REC&&!d.entreprise){ show('ko','Merci d\'indiquer le nom de votre entreprise.'); return; }
-    var SC=!g('z-prime').hidden; /* entreprise qui monte sur scène */
+    var SC=surScene(); /* entreprise qui monte sur scène */
     if(SC&&!d.etiquette_ligne){ show('ko','Pour monter sur scène, merci d\'indiquer le poste que vous recrutez, dans « Complétez votre badge en une ligne ».'); return; }
-    if(!g('z-prime').hidden&&!g('f-prime').checked){ show('ko','Pour monter sur scène, merci de cocher l\'engagement en cas d\'embauche.'); return; }
     if(d.tarif==='reduit'&&g('f-etiq').value!==JOB){ show('ko',MSG_R); return; }
     g('btn').disabled=true; show('ok','Préparation du paiement sécurisé…');
     /* Origine + étiquette tracées dans l'onglet « Origines réservations » (colonnes K et L) */
     var trace=JSON.stringify({action:'append',spreadsheetId:'1CqFrk0RgkO9xJuglSTPz3dgcd-tbU33VrYaM0lt_BJg',range:"'Origines réservations'!A:L",valueInputOption:'RAW',values:[[new Date().toLocaleString('fr-FR',{timeZone:'Europe/Paris'}),d.email.toLowerCase(),S.code,'jobcomedyclub','',new URLSearchParams(location.search).get('src')||'',location.pathname+location.search,document.referrer||'',d.reco,'',d.etiquette,[d.entreprise,d.etiquette_ligne].filter(Boolean).join(' — ')]]});
-    /* 27/12/2026 (Thierry) : l'engagement d'une entreprise qui monte sur scène doit être enregistré AVANT le paiement (2 essais), sinon on ne la fait pas payer. Pour les autres, la trace ne bloque jamais. */
+    /* 27/12/2026 (Thierry) : le passage d'une entreprise qui monte sur scène doit être enregistré AVANT le paiement (2 essais), sinon on ne la fait pas payer. Pour les autres, la trace ne bloque jamais. */
     function noter(){ var c=window.AbortController?new AbortController():null, t=c&&setTimeout(function(){c.abort();},15000);
       return fetch('https://thierryb.app.n8n.cloud/webhook/sheets-gateway',{method:'POST',headers:{'Content-Type':'application/json'},body:trace,signal:c?c.signal:undefined}).then(function(x){return x.json();})
         .then(function(x){ clearTimeout(t); if(Array.isArray(x)) x=x[0]; if(!(x&&x.updates&&x.updates.updatedRows>=1)) throw new Error('trace'); }); }

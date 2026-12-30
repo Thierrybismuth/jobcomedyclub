@@ -9,7 +9,7 @@ window.jccRappel=function(o){
     +(o.tc?'Vous êtes interviewé par Thierry, pour vous mettre à l\'aise :-)':'Vous êtes interviewé sur scène, pour vous mettre à l\'aise :-)')+'</div>';
   if(tot) h+='<div style="border:3px solid #c8102e;border-radius:12px;padding:14px 16px;margin:16px 0;text-align:left;color:#161616"><b style="font-size:1.1em;color:#c8102e">Vous avez réservé tôt : vos 3 avantages</b><br><b>1. Le Carré Or :</b> vous êtes assis dans les 4 premiers rangs.<br><b>2. Un cadeau vous attend à l\'entrée'+(b?' :':'.')+'</b> '+(!b?'':rec?'le jeu ON VOUS RAPPELLERA, qui vous aide à créer votre fiche de poste en équipe.':'à choisir sur place dans le pack souvenir.<br><img src="images/surprise/pack-souvenir.jpg" alt="Le pack souvenir" style="display:block;width:100%;max-width:260px;height:auto;margin:8px 0;border-radius:8px">')+(b&&!rec?'':'<br>')
     +(o.scene?'<b>3. Votre place sur scène est assurée.</b>'
-     :rec?'<b>3. Votre place sur scène est assurée :</b> pour la prendre, appelez le 06 10 70 30 90 (300 € HT seulement en cas d\'embauche).'
+     :rec?'<b>3. Votre place sur scène est assurée :</b> pour la prendre, appelez le 06 10 70 30 90 (option pitch : 25 € de plus).'
      :job?'<b>3. Votre place sur scène est assurée :</b> si vous voulez vous présenter aux employeurs, appelez le 06 10 70 30 90.'
      :'<b>3. Les entreprises qui recrutent :</b> vous en êtes informé au fil de l\'eau.')+'</div>';
   return h;
