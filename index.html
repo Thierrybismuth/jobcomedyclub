@@ -189,6 +189,15 @@ footer{margin-top:30px;padding:24px 18px 34px;border-top:1px solid #e5e5e5;text-
 <body>
 <div class="wrap">
 <header>
+  <!-- 30/12/2026 (Thierry) : accès partenaires — un code = une page partenaire. Nouveau partenaire : ajouter une ligne dans PAGES. -->
+  <style>.acp{text-align:right;margin:-16px 0 14px}.acp button{font:700 .88rem 'DM Sans',sans-serif;border:2px solid var(--noir);border-radius:4px;background:#fff;color:var(--noir);padding:7px 12px;cursor:pointer}.acp form{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}.acp input{width:190px;min-width:0;padding:8px 10px;border:1px solid #999;border-radius:4px;font:1rem 'DM Sans',sans-serif}.acp form button{background:var(--rouge);border-color:var(--rouge);color:#fff}.acp p{color:#c62828;font-size:.88rem;margin-top:6px}</style>
+  <div class="acp"><button type="button" id="acp-b" aria-expanded="false" aria-controls="acp-f">Accès partenaires</button>
+    <form id="acp-f" hidden><input id="acp-c" aria-label="Votre mot de passe partenaire" placeholder="Votre mot de passe" autocomplete="off" autocapitalize="characters"><button type="submit">Entrer</button></form><p id="acp-m" role="status" hidden></p></div>
+  <script>(function(){var PAGES={FASUP69:'fasup-lyon.html'},b=document.getElementById('acp-b'),f=document.getElementById('acp-f'),c=document.getElementById('acp-c'),m=document.getElementById('acp-m');
+    b.addEventListener('click',function(){f.hidden=!f.hidden;m.hidden=true;b.setAttribute('aria-expanded',String(!f.hidden));if(!f.hidden)c.focus();});
+    f.addEventListener('submit',function(e){e.preventDefault();var k=c.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(!Object.prototype.hasOwnProperty.call(PAGES,k)){m.textContent='Mot de passe inconnu. Une question ? 06 10 70 30 90';m.hidden=false;return;}
+      try{localStorage.setItem('jcc-acces-'+k,String(Date.now()));}catch(_){m.textContent='Votre navigateur bloque l\'accès. Appelez le 06 10 70 30 90';m.hidden=false;return;}location.href=PAGES[k];});
+    if(/[?&]partenaires/.test(location.search))b.click();})();</script>
   <div class="logo" role="img" aria-label="JOB COMEDY CLUB"><div class="job">JOB</div><div class="cc">comedy<br>club</div></div>
   <p class="tag">Et si votre prochaine soirée théâtre changeait votre vie <span class="pro">(pro)</span> ?</p>
   <p class="sous-tag">Une soirée emploi au théâtre : des employeurs et des candidats sur scène, une pièce qui parle d'entreprise, puis un verre pour se fixer des rendez-vous.</p>

@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <script>if(location.protocol==='http:'&&/jobcomedyclub\.com$/.test(location.hostname))location.replace('https:'+location.href.slice(5));</script>
+<script>/* 30/12/2026 (Thierry) : page ouverte uniquement par « Accès partenaires » de l'accueil (mot de passe FASUP69, valable 30 jours sur l'appareil) */
+(function(){var t=0;try{t=+localStorage.getItem('jcc-acces-FASUP69')||0;}catch(_){}if(Date.now()-t>30*864e5){document.documentElement.style.display='none';location.replace('./?partenaires');}})();</script>
 <title>JOB COMEDY CLUB · FASUP' Lyon</title>
 <meta property="og:type" content="website"><meta property="og:site_name" content="JOB COMEDY CLUB"><meta property="og:title" content="JOB COMEDY CLUB · FASUP' Lyon">
 <meta property="og:description" content="Mercredi 27 janvier 2027, au théâtre Le Croiseur : les élèves de FASUP' et les entreprises partenaires montent sur scène.">
@@ -65,12 +67,8 @@ footer{margin-top:26px;padding:22px 18px 32px;border-top:1px solid #e5e5e5;text-
 
 <div id="resa">
   <h2>Réservez votre place</h2>
-  <div id="z-code">
-    <p style="margin-bottom:10px">10 places pour les entreprises partenaires, 10 places pour les élèves. Vous êtes invité par FASUP' et le JOB COMEDY CLUB.</p>
-    <div class="field"><label for="code">Votre code FASUP'</label><input id="code" autocomplete="off" autocapitalize="characters"></div>
-    <button class="go" id="ouvrir" type="button">Continuer &rarr;</button>
-  </div>
-  <div id="z-form" hidden>
+  <p style="margin-bottom:14px">10 places pour les entreprises partenaires, 10 places pour les élèves. Vous êtes invité par FASUP' et le JOB COMEDY CLUB.</p>
+  <div id="z-form">
     <div class="choix">
       <button type="button" data-p="E"><b>Je suis une entreprise partenaire</b><small>1 place + 3 minutes sur scène</small><small class="r" id="r-E"></small></button>
       <button type="button" class="c" data-p="C"><b>Je suis élève de FASUP'</b><small>1 place + 1 minute sur scène</small><small class="r" id="r-C"></small></button>
@@ -104,10 +102,7 @@ footer{margin-top:26px;padding:22px 18px 32px;border-top:1px solid #e5e5e5;text-
   function appel(o){ return fetch(API+'billetterie-paiement',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)}).then(function(r){return r.json();}); }
   function places(){ appel({action:'dispo-code',code:CODE}).then(function(r){ ['E','C'].forEach(function(p){ var n=(r.dispo||{})[CODE+p]; if(typeof n!=='number') return; RESTE[p]=n;
       g('r-'+p).textContent=n>1?'Il reste '+n+' places':n===1?'Il reste 1 place':'Complet'; document.querySelector('[data-p="'+p+'"]').disabled=n<1; }); }).catch(function(){}); }
-  function ouvrir(){ if(g('code').value.toUpperCase().replace(/[^A-Z0-9]/g,'')!==CODE){ show('ko','Ce code n\'est pas le bon. Demandez-le à FASUP\', ou appelez le 06 10 70 30 90.'); return; }
-    g('msg').className='msg'; g('z-code').hidden=true; g('z-form').hidden=false; places(); }
-  g('ouvrir').addEventListener('click',ouvrir);
-  g('code').addEventListener('keydown',function(e){ if(e.key==='Enter') ouvrir(); });
+  places();
   [].forEach.call(document.querySelectorAll('[data-p]'),function(b){ b.addEventListener('click',function(){ P=b.dataset.p;
     [].forEach.call(document.querySelectorAll('[data-p]'),function(x){ x.classList.toggle('on',x===b); });
     g('z-ent').hidden=P!=='E'; g('l-ligne').textContent=P==='E'?'Je recrute un/une…':'Je cherche une alternance de…'; g('ligne').placeholder='Ex. : commercial'; g('z-champs').hidden=false; g('msg').className='msg'; }); });
