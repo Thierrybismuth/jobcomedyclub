@@ -268,10 +268,16 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
 
 <section id="planning">
   <h2>Choisissez votre soirée</h2>
+  <style>.tq{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.35rem;line-height:1.2;margin:0 0 12px}.pp.grat b{font-size:2.15rem}.pp.grat span{font-size:.84rem;padding:0 10px}</style>
+  <p class="tq">Employeur &amp; accompagnant</p>
   <div class="pastilles">
     <div class="pp"><b id="prix-tete">25 €</b><span>la place</span></div>
-    <div class="pp"><b>50 €</b><span>billet + pitch sur scène</span></div>
-    <div class="pp red"><b>19 €</b><span>demandeur d'emploi</span></div>
+    <div class="pp"><b>50 €</b><span>la place + pitch sur scène</span></div>
+  </div>
+  <p class="tq">En recherche d'emploi</p>
+  <div class="pastilles">
+    <div class="pp red"><b>19 €</b><span>la place</span></div>
+    <div class="pp red grat"><b>Gratuit</b><span>votre pitch sur scène, si vous le souhaitez</span></div>
   </div>
   <p class="etape">Votre ville</p>
   <div class="vchoix" id="villes"><span class="vide">Chargement…</span></div>
@@ -315,14 +321,14 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
             <option>Je viens juste voir la pièce</option>
           </select></div>
         <p id="t-prix" hidden></p>
-        <p id="t-etud">Demandeur d'emploi : 19 € avec le badge « Je cherche un poste de… »</p>
+        <p id="t-etud">En recherche d'emploi : 19 € avec le badge « Je cherche un poste de… »</p>
       </div>
       <div class="field" id="z-ent" hidden><label for="f-ent">Votre entreprise</label><input id="f-ent" maxlength="80" autocomplete="organization"></div>
       <div class="field" id="z-ligne"><label for="f-ligne">Complétez votre badge en une ligne</label><input id="f-ligne" maxlength="90" placeholder="Ex. : commercial"></div>
       <label class="chk" id="z-scene" hidden><input type="checkbox" id="f-scene"><span id="t-scene"></span></label>
       <div class="tarifs" id="z-tarifs" hidden>
         <label class="tarif"><input type="radio" name="tarif" value="partenaire" checked> <span class="prix" id="p-normal">25 €</span> Employeur &amp; accompagnant</label>
-        <label class="tarif" id="z-reduit" hidden><input type="radio" name="tarif" value="reduit"> <span class="prix">19 €</span> <span id="t-reduit">Demandeur d'emploi</span></label>
+        <label class="tarif" id="z-reduit" hidden><input type="radio" name="tarif" value="reduit"> <span class="prix">19 €</span> <span id="t-reduit">En recherche d'emploi</span></label>
       </div>
       <div class="field"><label for="f-qty" id="l-qty">Nombre de places</label><input id="f-qty" type="number" min="1" value="1" inputmode="numeric"></div>
       <details class="code" id="z-code"><summary>J'ai un code</summary><input id="f-code" autocomplete="off" placeholder="Votre code"><p id="t-code" hidden style="margin:6px 0 0;color:var(--muted)"></p></details>
@@ -455,12 +461,12 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
     /* 27/12/2026 (Thierry) : l'encadré ne garde que les avantages du badge choisi (les deux publics si aucun) */
     g('z-ent').hidden=(v!==REC); g('z-scene').hidden=!sc; g('z-scene').dataset.vu=sc?'1':''; g('f-scene').checked=false; if(sc) g('t-scene').textContent=sc; majR(); });
   g('f-scene').addEventListener('change',function(){ majR(); }); g('f-code').addEventListener('input',function(){ majR(); });
-  var REC='Je recrute un/une…', JOB='Je cherche un poste de…', MSG_R='Le tarif demandeur d\'emploi est réservé au badge « Je cherche un poste de… ».';
+  var REC='Je recrute un/une…', JOB='Je cherche un poste de…', MSG_R='Le tarif « En recherche d\'emploi » est réservé au badge « Je cherche un poste de… ».';
   function majR(){ if(g('f-cad')&&g('f-cad').checked){ majT(); return; } var job=(g('f-etiq').value===JOB), r=document.querySelector('input[name=tarif][value=reduit]'), n=document.querySelector('input[name=tarif][value=partenaire]');
     g('z-reduit').hidden=!job;
     if(job){ r.checked=true; g('msg').className='msg'; }
     else { n.checked=true; if(g('msg').textContent===MSG_R) g('msg').className='msg'; }
-    var v=g('f-etiq').value; g('t-prix').hidden=!v; g('t-prix').innerHTML='Votre place : <b>'+(job?PRIX_J:pitch()?PRIX_P:prixN())+' €</b>'+(job?'demandeur d\'emploi':pitch()?'Billet + Pitch':''); g('t-etud').hidden=job||v===REC;
+    var v=g('f-etiq').value; g('t-prix').hidden=!v; g('t-prix').innerHTML='Votre place : <b>'+(job?PRIX_J:pitch()?PRIX_P:prixN())+' €</b>'+(job?'en recherche d\'emploi':pitch()?'Billet + Pitch':''); g('t-etud').hidden=job||v===REC;
     majT(); }
   function net(x){ return String(x||'').replace(/\s+/g,' ').trim(); }
   function show(k,t){ var m=g('msg'); m.className='msg '+k; m.innerHTML=t; }
@@ -501,7 +507,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
   function modeCad(){ var c=CAD();
     g('z-cad').hidden=!c; g('z-badge').hidden=c; g('z-tarifs').hidden=!c; g('z-ligne').hidden=c||(g('f-etiq').value==='Je viens juste voir la pièce'); g('z-scene').hidden=c||g('z-scene').dataset.vu!=='1'; g('z-code').hidden=c; g('z-ent').hidden=c||g('f-etiq').value!==REC;
     g('r-titre').textContent=c?'Vos billets open':'Réservez vos places';
-    g('t-reduit').innerHTML=c?'Tarif demandeur d\'emploi <small>(il ou elle cherche un job)</small>':'Demandeur d\'emploi';
+    g('t-reduit').innerHTML=c?'En recherche d\'emploi <small>(il ou elle cherche un job)</small>':'En recherche d\'emploi';
     g('l-qty').textContent=c?'Nombre de billets':'Nombre de places';
     g('btn').innerHTML=c?'Offrir et payer en ligne &rarr;':'Réserver et payer en ligne &rarr;';
     g('msg').className='msg';
@@ -540,7 +546,7 @@ function avDiapo(box,T,rend){ var i=0,tm,x0=null; function e(s){return String(s=
       F.innerHTML=P.length>1?P.map(function(x){ return '<label><input type="checkbox" checked value="'+esc(x)+'">'+esc(x)+'</label>'; }).join(''):'';
       var C=[].slice.call(F.querySelectorAll('input'));
       function rendu(){ var ok=C.filter(function(c){return c.checked;}).map(function(c){return c.value;}), S=ok.length===C.length?L:L.filter(function(a){return ok.indexOf(a.pc)>=0;});
-        var moy=S.reduce(function(a,b){return a+b.n;},0)/S.length, T=S.filter(function(a){return a.n>=4&&a.t.length>=3;}).reverse();
+        var moy=S.reduce(function(a,b){return a+b.n;},0)/S.length, T=S.filter(function(a){return a.n>=4&&a.t.length>=3&&!/à poil/i.test(a.t)/* 02/01/2027 (Thierry) : avis masqué, sa note reste comptée */;}).reverse();
         g('avj-m').textContent=moy.toFixed(1).replace('.',','); g('avj-n').textContent='Note moyenne donnée par '+S.length+' spectateurs';
         var o=g('avj-q'), b=o.cloneNode(false); o.parentNode.replaceChild(b,o); clearInterval(window.avTm);
         if(T.length) avDiapo(b,T,function(a){ return '<span class="e">'+(a.n===5?'★★★★★':'★★★★')+'</span><br>« '+esc(a.t)+' »<div class="a"><b>'+esc(a.p)+'</b> · '+esc(a.v)+(a.pc?' · '+esc(a.pc):'')+'</div>'; }); }
